@@ -10,8 +10,6 @@ import com.amadeus.aud.libraries.engine.data.repositories.core.AudDataRepository
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.LandingZoneFunctionalTypesRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ScopesRepository;
 import com.amadeus.aud.libraries.models.core.db.ApplicationId;
-import com.amadeus.aud.libraries.models.core.db.BlackListedCIDR;
-import com.amadeus.aud.libraries.models.core.db.BlackListedURL;
 import com.amadeus.aud.libraries.models.core.db.Blacklist;
 import com.amadeus.aud.libraries.models.core.db.BlockedPort;
 import com.amadeus.aud.libraries.models.core.db.ConnectionApprovalComponentSkip;
@@ -30,8 +28,6 @@ import com.amadeus.aud.libraries.models.core.db.TargetType;
 import com.amadeus.aud.libraries.models.core.db.ZoneType;
 import com.amadeus.aud.libraries.models.core.db.base.BaseInstance;
 import com.amadeus.aud.libraries.yaml.models.V1ApplicationID;
-import com.amadeus.aud.libraries.yaml.models.V1BlackListedCIDR;
-import com.amadeus.aud.libraries.yaml.models.V1BlackListedURL;
 import com.amadeus.aud.libraries.yaml.models.V1Blacklist;
 import com.amadeus.aud.libraries.yaml.models.V1BlacklistSpec;
 import com.amadeus.aud.libraries.yaml.models.V1BlockedPort;
@@ -82,16 +78,6 @@ class SimpleCoreDbServicesTest {
               blacklist("blacklist", fixture.scope.getName()),
               blacklist("orphan-blacklist", "missing-scope")));
       fixture.addData(
-          V1BlackListedURL.class,
-          List.of(
-              new V1BlackListedURL().metadata(metadata("blocked-url", fixture.scope.getName())),
-              new V1BlackListedURL().metadata(metadata("orphan-url", "missing-scope"))));
-      fixture.addData(
-          V1BlackListedCIDR.class,
-          List.of(
-              new V1BlackListedCIDR().metadata(metadata("blocked-cidr", fixture.scope.getName())),
-              new V1BlackListedCIDR().metadata(metadata("orphan-cidr", "missing-scope"))));
-      fixture.addData(
           V1FirewallVendor.class,
           List.of(
               new V1FirewallVendor().metadata(metadata("vendor", fixture.scope.getName())),
@@ -106,8 +92,6 @@ class SimpleCoreDbServicesTest {
       configure(new ApplicationIdService()).init(fixture.version);
       configure(new BlockedPortService()).init(fixture.version);
       configure(new BlacklistService()).init(fixture.version);
-      configure(new BlackListedURLService()).init(fixture.version);
-      configure(new BlackListedCIDRService()).init(fixture.version);
       configure(new FirewallVendorService()).init(fixture.version);
       configure(new ServiceTagService()).init(fixture.version);
 
@@ -116,16 +100,11 @@ class SimpleCoreDbServicesTest {
           fixture.version.getApplicationIdsRepository().get("application-id");
       BlockedPort blockedPort = fixture.version.getBlockedPortsRepository().get("blocked-port");
       Blacklist blacklist = fixture.version.getBlacklistsRepository().get("blacklist");
-      BlackListedURL blockedUrl = fixture.version.getBlackListedURLsRepository().get("blocked-url");
-      BlackListedCIDR blockedCidr =
-          fixture.version.getBlackListedCIDRsRepository().get("blocked-cidr");
       FirewallVendor vendor = fixture.version.getFirewallVendorsRepository().get("vendor");
       ServiceTag serviceTag = fixture.version.getServiceTagsRepository().get("service-tag");
       assertThat(fixture.scope.getApplicationIds()).contains(applicationId);
       assertThat(fixture.scope.getBlockedPorts()).contains(blockedPort);
       assertThat(fixture.scope.getBlacklists()).contains(blacklist);
-      assertThat(fixture.scope.getBlackListedURLs()).contains(blockedUrl);
-      assertThat(fixture.scope.getBlackListedCIDRs()).contains(blockedCidr);
       assertThat(fixture.scope.getFirewallVendors()).contains(vendor);
       assertThat(fixture.scope.getServiceTags()).contains(serviceTag);
       assertThat(fixture.version.getApplicationIdsRepository().get("orphan-app-id").getScope())
@@ -133,10 +112,6 @@ class SimpleCoreDbServicesTest {
       assertThat(fixture.version.getBlockedPortsRepository().get("orphan-blocked-port").getScope())
           .isNull();
       assertThat(fixture.version.getBlacklistsRepository().get("orphan-blacklist").getScope())
-          .isNull();
-      assertThat(fixture.version.getBlackListedURLsRepository().get("orphan-url").getScope())
-          .isNull();
-      assertThat(fixture.version.getBlackListedCIDRsRepository().get("orphan-cidr").getScope())
           .isNull();
       assertThat(fixture.version.getFirewallVendorsRepository().get("orphan-vendor").getScope())
           .isNull();

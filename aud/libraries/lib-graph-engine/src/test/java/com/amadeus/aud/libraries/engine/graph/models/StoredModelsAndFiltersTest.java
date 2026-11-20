@@ -51,19 +51,18 @@ class StoredModelsAndFiltersTest {
 
       // Act
       List<com.amadeus.aud.libraries.engine.graph.models.dto.Edge> page =
-          StoredEdgeFilters.filterAndPage(List.of(first, second), 0, 1, edge -> true);
+          StoredEdgeFilters.filterAndPage(List.of(first, second), 0, 1, _ -> true);
 
       // Assert
       assertThat(page)
           .singleElement()
-          .satisfies(
-              (com.amadeus.aud.libraries.engine.graph.models.dto.Edge edge) -> {
-                assertThat(edge.getName()).isEqualTo("edge-1");
-                assertThat(edge.getDependencyInstanceId()).isEqualTo("dep-1");
-                assertThat(edge.getServiceId()).isEqualTo("service-1");
-                assertThat(edge.getSourceNodeId()).isEqualTo("src-1");
-                assertThat(edge.getTargetNodeId()).isEqualTo("dst-1");
-              });
+          .satisfies((com.amadeus.aud.libraries.engine.graph.models.dto.Edge edge) -> {
+            assertThat(edge.getName()).isEqualTo("edge-1");
+            assertThat(edge.getDependencyInstanceId()).isEqualTo("dep-1");
+            assertThat(edge.getServiceId()).isEqualTo("service-1");
+            assertThat(edge.getSourceNodeId()).isEqualTo("src-1");
+            assertThat(edge.getTargetNodeId()).isEqualTo("dst-1");
+          });
       assertThat(
               StoredEdgeFilters.matchesTargets(first, List.of("target-a"), EdgeDirection.OUTBOUND))
           .isTrue();
@@ -85,7 +84,7 @@ class StoredModelsAndFiltersTest {
       assertThat(StoredEdgeFilters.matchesTargets(first, null, EdgeDirection.ANY)).isTrue();
       assertThat(StoredEdgeFilters.matchesPlatforms(first, List.of(), EdgeDirection.ANY)).isTrue();
       assertThat(StoredEdgeFilters.matchesLandingZones(first, null, EdgeDirection.ANY)).isTrue();
-      assertThat(StoredEdgeFilters.filterAndPage(List.of(first, second), 1, 1, edge -> true))
+      assertThat(StoredEdgeFilters.filterAndPage(List.of(first, second), 1, 1, _ -> true))
           .extracting(com.amadeus.aud.libraries.engine.graph.models.dto.Edge::getName)
           .containsExactly("edge-2");
       assertThat(
@@ -288,7 +287,7 @@ class StoredModelsAndFiltersTest {
       StoredNode second = new StoredNode("ci-2", "lz-b", "platform-b", "target-b");
 
       // Act
-      List<Node> page = StoredNodeFilters.filterAndPage(List.of(first, second), 0, 2, node -> true);
+      List<Node> page = StoredNodeFilters.filterAndPage(List.of(first, second), 0, 2, _ -> true);
 
       // Assert
       assertThat(page)
@@ -301,7 +300,7 @@ class StoredModelsAndFiltersTest {
       assertThat(StoredNodeFilters.matchesLandingZones(first, List.of("missing"))).isFalse();
       assertThat(StoredNodeFilters.matchesTargets(first, null)).isTrue();
       assertThat(StoredNodeFilters.matchesPlatforms(first, List.of())).isTrue();
-      assertThat(StoredNodeFilters.filterAndPage(List.of(first, second), 1, 1, node -> true))
+      assertThat(StoredNodeFilters.filterAndPage(List.of(first, second), 1, 1, _ -> true))
           .containsExactly(new Node("ci-2", "lz-b", "platform-b", "target-b"));
       assertThat(StoredNodeFilters.matchesTargets(first, List.of("missing"))).isFalse();
       assertThat(StoredNodeFilters.matchesPlatforms(first, List.of("missing"))).isFalse();
@@ -311,7 +310,7 @@ class StoredModelsAndFiltersTest {
               StoredNodeFilters.filterAndPage(
                   List.of(first, second), 0, 1, node -> "ci-2".equals(node.componentInstanceId())))
           .containsExactly(new Node("ci-2", "lz-b", "platform-b", "target-b"));
-      assertThat(StoredNodeFilters.filterAndPage(List.of(first, second), 0, 0, node -> true))
+      assertThat(StoredNodeFilters.filterAndPage(List.of(first, second), 0, 0, _ -> true))
           .isEmpty();
     }
   }

@@ -30,14 +30,12 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
 
-/**
- * Service to load the requirements from Azure Storage Account.
- *
- * <p>This service retrieves the requirements YAML file from a specified container and version,
- * processes it, and stores it in an AudRequirementsRepository.
- *
- * <p>It can also dump the YAML file to the file system if the dumpYaml flag is set to true.
- */
+/// Service to load the requirements from Azure Storage Account.
+///
+/// This service retrieves the requirements YAML file from a specified container and version,
+/// processes it, and stores it in an AudRequirementsRepository.
+///
+/// It can also dump the YAML file to the file system if the dumpYaml flag is set to true.
 @StorageAccountQualifier
 @Singleton
 public final class AudRequirementsStorageAccountService
@@ -100,19 +98,18 @@ public final class AudRequirementsStorageAccountService
     DumpConfig dumpConfig =
         this.config
             .dump()
-            .orElseGet(
-                () ->
-                    new DumpConfig() {
-                      @Override
-                      public boolean enabled() {
-                        return false;
-                      }
+            .orElseGet(() ->
+                new DumpConfig() {
+                  @Override
+                  public boolean enabled() {
+                    return false;
+                  }
 
-                      @Override
-                      public Optional<String> basePath() {
-                        return Optional.of("");
-                      }
-                    });
+                  @Override
+                  public Optional<String> basePath() {
+                    return Optional.of("");
+                  }
+                });
     boolean dumpBlobEnabled = dumpConfig.enabled();
     String dumpBlobPath = dumpConfig.basePath().orElse(".");
 
@@ -123,18 +120,17 @@ public final class AudRequirementsStorageAccountService
         .emitOn(Infrastructure.getDefaultExecutor())
         .onItem()
         .transform(
-            Unchecked.function(
-                (String response) -> {
-                  if (dumpBlobEnabled) {
-                    Path path = Path.of(dumpBlobPath, blobName);
-                    if (jsonPreferred) {
-                      jsonService.dump(response, path);
-                    } else {
-                      yamlService.dump(response, path);
-                    }
-                  }
-                  return processResponses(version, new String[] {response}, jsonPreferred);
-                }));
+            Unchecked.function((String response) -> {
+              if (dumpBlobEnabled) {
+                Path path = Path.of(dumpBlobPath, blobName);
+                if (jsonPreferred) {
+                  jsonService.dump(response, path);
+                } else {
+                  yamlService.dump(response, path);
+                }
+              }
+              return processResponses(version, new String[] {response}, jsonPreferred);
+            }));
   }
 
   public Uni<BlockBlobItem> save(String version, String content, String blobName) {
@@ -156,14 +152,12 @@ public final class AudRequirementsStorageAccountService
     return repository;
   }
 
-  /**
-   * Import content into the appropriate data structure.
-   *
-   * @param content The content to import (JSON or YAML)
-   * @param jsonPreferred Whether to parse as JSON or YAML
-   * @return The imported data
-   * @throws IOException If an error occurs during import
-   */
+  /// Import content into the appropriate data structure.
+  ///
+  /// @param content The content to import (JSON or YAML)
+  /// @param jsonPreferred Whether to parse as JSON or YAML
+  /// @return The imported data
+  /// @throws IOException If an error occurs during import
   private Requirements importData(String content, boolean jsonPreferred) throws IOException {
     if (jsonPreferred) {
       return jsonObjectMapper.readValue(content, Requirements.class);

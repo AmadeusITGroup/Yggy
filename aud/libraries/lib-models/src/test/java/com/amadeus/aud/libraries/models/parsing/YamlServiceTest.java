@@ -8,8 +8,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.amadeus.aud.libraries.yaml.models.ModelElement;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
 import com.amadeus.aud.libraries.yaml.models.V1Component;
+import com.amadeus.aud.libraries.yaml.models.V1CustomResourceDefinition;
 import com.amadeus.aud.libraries.yaml.models.V1ScopeReleaseNote;
 import com.amadeus.aud.libraries.yaml.models.V1ScopeVersionMapping;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentMap;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class YamlServiceTest {
   private static final YamlService SUT = configuredYamlService(true);
@@ -47,6 +48,49 @@ class YamlServiceTest {
         aud_version: 9.8.7
       """;
 
+  @Test
+  void retainsCrdRecordsWhenLoadingYamlJsonAndCheckerFiles(@TempDir Path directory)
+      throws IOException {
+    String yaml =
+        """
+        ---
+        api_version: v1
+        kind: CustomResourceDefinition
+        metadata:
+          name: example
+          scope: unit
+        spec:
+          kind: Example
+          versions:
+            - name: v1
+              schema:
+                type: object
+        """;
+    Map<Class<? extends ModelElement>, List<ModelElement>> yamlData =
+        SUT.importFromReader(new StringReader(yaml));
+    V1CustomResourceDefinition definition =
+        (V1CustomResourceDefinition) yamlData.get(V1CustomResourceDefinition.class).getFirst();
+    JsonService jsonService = new JsonService();
+    String json = jsonService.getMapper().writeValueAsString(List.of(definition));
+
+    Map<Class<? extends ModelElement>, List<ModelElement>> jsonData =
+        jsonService.importFromReader(new StringReader(json));
+    Path file = directory.resolve("definition.yaml");
+    Files.writeString(file, yaml, StandardCharsets.US_ASCII);
+    Map<Class<? extends ModelElement>, List<ModelElement>> checkerData = new HashMap<>();
+    YamlService.importFromFile(
+        (YAMLFactory) SUT.getMapper().getFactory(), SUT.getMapper(), file, checkerData);
+
+    assertThat(definition.getApiVersion()).isEqualTo("v1");
+    assertThat(definition.getSpec().kind()).isEqualTo("Example");
+    assertThat(jsonData.get(V1CustomResourceDefinition.class)).containsExactly(definition);
+    assertThat(checkerData.get(V1CustomResourceDefinition.class))
+        .singleElement()
+        .satisfies(resource ->
+            assertThat(resource.getMetadata().getLabels())
+                .containsEntry(YamlService.LOCATION_LABEL, file + ":2"));
+  }
+
   @Nested
   class ImportFromStringTests {
     @Test
@@ -61,7 +105,7 @@ class YamlServiceTest {
       // Assert
       assertThat(result).containsOnlyKeys(V1ScopeVersionMapping.class);
       V1ScopeVersionMapping mapping =
-          (V1ScopeVersionMapping) result.get(V1ScopeVersionMapping.class).get(0);
+          (V1ScopeVersionMapping) result.get(V1ScopeVersionMapping.class).getFirst();
       assertThat(mapping.getApiVersion()).isEqualTo("v1");
       assertThat(mapping.getMetadata().getName()).isEqualTo("single");
       assertThat(mapping.getMetadata().getScope()).isEqualTo("unit");
@@ -86,7 +130,7 @@ class YamlServiceTest {
           .extracting(element -> element.getMetadata().getName())
           .containsExactly("duplicate", "duplicate");
       V1ScopeReleaseNote releaseNote =
-          (V1ScopeReleaseNote) result.get(V1ScopeReleaseNote.class).get(0);
+          (V1ScopeReleaseNote) result.get(V1ScopeReleaseNote.class).getFirst();
       assertThat(releaseNote.getMetadata().getName()).isEqualTo("release");
       assertThat(releaseNote.getSpec()).isNotNull();
       assertThat(releaseNote.getSpec().getScopeVersion()).isEqualTo("3.0.0");
@@ -193,7 +237,7 @@ class YamlServiceTest {
       // Assert
       List<ModelElement> elements = result.get(V1Component.class);
       assertThat(elements).hasSize(3);
-      V1Component trueValue = (V1Component) elements.get(0);
+      V1Component trueValue = (V1Component) elements.getFirst();
       V1Component falseValue = (V1Component) elements.get(1);
       V1Component fallbackValue = (V1Component) elements.get(2);
       assertThat(trueValue.getSpec().getIsHosting()).isTrue();
@@ -352,7 +396,7 @@ class YamlServiceTest {
                   "- list",
                   "- document")
               + "\r\n";
-      Map<Class<? extends V1Base>, List<V1Base>> destination = new HashMap<>();
+      Map<Class<? extends ModelElement>, List<ModelElement>> destination = new HashMap<>();
       deleteOutput(input);
 
       try {
@@ -364,12 +408,12 @@ class YamlServiceTest {
 
         // Assert
         assertThat(destination).containsOnlyKeys(V1ScopeReleaseNote.class);
-        List<V1Base> releaseNotes = destination.get(V1ScopeReleaseNote.class);
+        List<ModelElement> releaseNotes = destination.get(V1ScopeReleaseNote.class);
         assertThat(releaseNotes)
             .extracting(element -> element.getMetadata().getName())
             .containsExactly("checker", "no-spec");
 
-        V1Base checker = releaseNotes.get(0);
+        ModelElement checker = releaseNotes.getFirst();
         assertThat(checker.getMetadata().getLabels())
             .containsEntry(YamlService.METADATA_KEYS_LABEL, "name,scope,comment")
             .containsEntry(
@@ -378,7 +422,7 @@ class YamlServiceTest {
             .containsEntry(YamlService.NULL_LIST_ELEMENTS_LABEL, "spec.prs")
             .containsEntry(YamlService.LOCATION_LABEL, input + ":4");
 
-        V1Base noSpec = releaseNotes.get(1);
+        ModelElement noSpec = releaseNotes.get(1);
         assertThat(noSpec.getMetadata().getLabels())
             .containsEntry(YamlService.METADATA_KEYS_LABEL, "name,scope")
             .containsEntry(YamlService.SPEC_KEYS_LABEL, "")
@@ -394,7 +438,7 @@ class YamlServiceTest {
     void checkerAcceptsAsciiCommentsAndBlankLinesWithoutDocuments() throws Exception {
       // Arrange
       Path input = outputPath("yamlCheckerComments", "comments.yml");
-      Map<Class<? extends V1Base>, List<V1Base>> destination = new HashMap<>();
+      Map<Class<? extends ModelElement>, List<ModelElement>> destination = new HashMap<>();
       deleteOutput(input);
 
       try {
@@ -415,7 +459,7 @@ class YamlServiceTest {
     void checkerAcceptsCommentEndingAtEndOfFile() throws Exception {
       // Arrange
       Path input = outputPath("yamlCheckerEndOfFileComment", "comments.yml");
-      Map<Class<? extends V1Base>, List<V1Base>> destination = new HashMap<>();
+      Map<Class<? extends ModelElement>, List<ModelElement>> destination = new HashMap<>();
       deleteOutput(input);
 
       try {
@@ -436,7 +480,7 @@ class YamlServiceTest {
     void checkerAcceptsEmptyFile() throws Exception {
       // Arrange
       Path input = outputPath("yamlCheckerEmpty", "empty.yml");
-      Map<Class<? extends V1Base>, List<V1Base>> destination = new HashMap<>();
+      Map<Class<? extends ModelElement>, List<ModelElement>> destination = new HashMap<>();
       deleteOutput(input);
 
       try {
@@ -457,20 +501,19 @@ class YamlServiceTest {
     void checkerRejectsMissingDocumentMarkerAfterTabsAndCarriageReturn() throws Exception {
       // Arrange
       Path input = outputPath("yamlCheckerMissingMarker", "missing.yml");
-      Map<Class<? extends V1Base>, List<V1Base>> destination = new HashMap<>();
+      Map<Class<? extends ModelElement>, List<ModelElement>> destination = new HashMap<>();
       deleteOutput(input);
 
       try {
         SUT.dump("\t\rinvalid: document", input);
 
         // Act and assert
-        assertThatThrownBy(
-                () ->
-                    YamlService.importFromFile(
-                        (YAMLFactory) SUT.getMapper().getFactory(),
-                        SUT.getMapper(),
-                        input,
-                        destination))
+        assertThatThrownBy(() ->
+                YamlService.importFromFile(
+                    (YAMLFactory) SUT.getMapper().getFactory(),
+                    SUT.getMapper(),
+                    input,
+                    destination))
             .isInstanceOf(YamlService.MissingDocumentStartException.class)
             .hasMessage(
                 "Yaml file must start with a document-start marker '---' on its first non-comment line.");
@@ -484,20 +527,19 @@ class YamlServiceTest {
     void checkerReportsFirstNonAsciiByteLocation() throws Exception {
       // Arrange
       Path input = outputPath("yamlCheckerNonAscii", "non-ascii.yml");
-      Map<Class<? extends V1Base>, List<V1Base>> destination = new HashMap<>();
+      Map<Class<? extends ModelElement>, List<ModelElement>> destination = new HashMap<>();
       deleteOutput(input);
 
       try {
         SUT.dump("# ascii\r\n---\r\nname: café\r\n", input);
 
         // Act and assert
-        assertThatThrownBy(
-                () ->
-                    YamlService.importFromFile(
-                        (YAMLFactory) SUT.getMapper().getFactory(),
-                        SUT.getMapper(),
-                        input,
-                        destination))
+        assertThatThrownBy(() ->
+                YamlService.importFromFile(
+                    (YAMLFactory) SUT.getMapper().getFactory(),
+                    SUT.getMapper(),
+                    input,
+                    destination))
             .isInstanceOfSatisfying(
                 YamlService.NonAsciiYamlException.class,
                 (YamlService.NonAsciiYamlException exception) -> {

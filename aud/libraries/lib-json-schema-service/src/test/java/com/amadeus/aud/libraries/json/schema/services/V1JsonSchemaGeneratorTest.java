@@ -3,9 +3,10 @@ package com.amadeus.aud.libraries.json.schema.services;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.amadeus.aud.libraries.json.schema.ports.SchemaPort;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.V1Component;
 import com.amadeus.aud.libraries.yaml.models.V1ConnectionSpec;
+import com.amadeus.aud.libraries.yaml.models.V1CustomResourceDefinition;
 import com.amadeus.aud.libraries.yaml.models.V1OutboundSNATSpec;
 import com.amadeus.aud.libraries.yaml.models.V1Scope;
 import com.amadeus.aud.libraries.yaml.models.utils.DefaultKindMapper;
@@ -25,14 +26,14 @@ class V1JsonSchemaGeneratorTest {
   void generatesRootSchemaForEveryMappedKind() {
     JsonNode schema = sut.get();
     ArrayNode branches = (ArrayNode) schema.path("oneOf");
-    Map<String, Class<? extends V1Base>> mappings = new DefaultKindMapper().mappings();
+    Map<String, Class<? extends BaseResource<?>>> mappings = new DefaultKindMapper().mappings();
 
     assertThat(schema.path("$schema").asText())
         .isEqualTo("https://json-schema.org/draft/2020-12/schema");
     assertThat(schema.has("components")).isFalse();
     assertThat(branches.size()).isEqualTo(mappings.size());
 
-    for (Map.Entry<String, Class<? extends V1Base>> mapping : mappings.entrySet()) {
+    for (Map.Entry<String, Class<? extends BaseResource<?>>> mapping : mappings.entrySet()) {
       JsonNode branch = findBranch(branches, mapping.getKey());
       assertThat(branch).isNotNull();
       assertThat(branch.path("type").asText()).isEqualTo("object");
@@ -45,6 +46,23 @@ class V1JsonSchemaGeneratorTest {
           .isTrue();
       assertThat(schema.path("$defs").has(mapping.getValue().getSimpleName())).isTrue();
     }
+  }
+
+  @Test
+  void preservesTheCrdRecordVersionAndRequiredSpecInTheSchema() {
+    JsonNode definition =
+        sut.get().path("$defs").path(V1CustomResourceDefinition.class.getSimpleName());
+
+    assertThat(definition.path("properties").path("apiVersion").path("pattern").asText())
+        .isEqualTo("^v1$");
+    assertThat(definition.path("properties").path("api_version").path("pattern").asText())
+        .isEqualTo("^v1$");
+    assertThat(definition.path("required").toString()).contains("kind", "metadata", "spec");
+    assertThat(definition.path("properties").path("spec").path("$ref").asText())
+        .isEqualTo("#/$defs/V1CustomResourceDefinitionSpec");
+    JsonNode spec = sut.get().path("$defs").path("V1CustomResourceDefinitionSpec");
+    assertThat(spec.path("required").toString()).contains("kind", "versions");
+    assertThat(spec.path("properties").path("versions").path("minItems").asInt()).isEqualTo(1);
   }
 
   @Test
@@ -119,11 +137,10 @@ class V1JsonSchemaGeneratorTest {
 
     definitions.properties().stream()
         .filter(entry -> entry.getKey().endsWith("Spec"))
-        .forEach(
-            entry ->
-                assertThat(entry.getValue().path("additionalProperties").asBoolean())
-                    .as(entry.getKey())
-                    .isFalse());
+        .forEach(entry ->
+            assertThat(entry.getValue().path("additionalProperties").asBoolean())
+                .as(entry.getKey())
+                .isFalse());
   }
 
   @Test

@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** Stateless utility methods for filtering, paginating, and converting {@link StoredEdge}s. */
+/// Stateless utility methods for filtering, paginating, and converting [StoredEdge]s.
 public final class StoredEdgeFilters {
 
   private StoredEdgeFilters() {}

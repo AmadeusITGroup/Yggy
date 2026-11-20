@@ -5,12 +5,42 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import com.amadeus.aud.libraries.yaml.models.V1Base;
+import com.amadeus.aud.libraries.yaml.models.V1CustomResourceDefinition;
+import com.amadeus.aud.libraries.yaml.models.V1CustomResourceDefinitionSpec;
 import com.amadeus.aud.libraries.yaml.models.V1Metadata;
 import java.net.URI;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class MessageTest {
+  @Test
+  void createsMessagesForResourceRecords() {
+    V1Metadata metadata =
+        new V1Metadata()
+            .name("definition")
+            .scope("scope")
+            .putLabelsItem(LOCATION_LABEL, "/crd.yaml");
+    V1CustomResourceDefinition resource =
+        new V1CustomResourceDefinition(
+            "v1",
+            "CustomResourceDefinition",
+            metadata,
+            new V1CustomResourceDefinitionSpec("Example", List.of()));
+
+    List<Message> messages =
+        List.of(
+            Message.errorWithDetails("code", "error", resource),
+            Message.warningWithDetails("code", "warning", resource),
+            Message.infoWithDetails("code", "info", resource));
+
+    assertThat(messages)
+        .allSatisfy((Message message) -> {
+          assertThat(message.details())
+              .isEqualTo(new Details("scope", "CustomResourceDefinition", "definition"));
+          assertThat(message.links()).containsExactly(URI.create("file:///crd.yaml"));
+        });
+  }
+
   @Test
   void errorWithDetailsWithoutLocation() {
     String code = "code";

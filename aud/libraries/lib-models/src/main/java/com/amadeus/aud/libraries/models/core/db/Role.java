@@ -11,7 +11,7 @@ import java.util.Set;
 @Entity
 public class Role extends AbstractBase<V1Role> {
 
-  /** The scopes that use this role */
+  /// The scopes that use this role
   @ManyToMany(targetEntity = Scope.class, mappedBy = "roles")
   private Set<Scope> scopes;
 

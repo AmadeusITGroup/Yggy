@@ -52,13 +52,12 @@ class UriFromObjectTypeTest {
 
     String expectedUri = URI_PREFIX + enumValue.getUri();
     assertThat(response.data())
-        .anySatisfy(
-            (UriItem item) -> {
-              if (item.uri().equals(expectedUri)) {
-                assertThat(item.title()).isEqualTo(enumValue.getTitle());
-                assertThat(item.category()).contains(enumValue.getCategory());
-              }
-            });
+        .anySatisfy((UriItem item) -> {
+          if (item.uri().equals(expectedUri)) {
+            assertThat(item.title()).isEqualTo(enumValue.getTitle());
+            assertThat(item.category()).contains(enumValue.getCategory());
+          }
+        });
   }
 
   static Stream<Arguments> provideEnumValues() {
@@ -93,27 +92,24 @@ class UriFromObjectTypeTest {
     Response<List<UriItem>> response = uriFromObjectType.getUris().await().indefinitely();
 
     assertThat(response.data())
-        .anySatisfy(
-            (UriItem item) -> {
-              if ("Application IDs".equals(item.title())) {
-                assertThat(item.uri()).isEqualTo(URI_PREFIX + "applicationids");
-                assertThat(item.category()).isEqualTo("Application");
-              }
-            })
-        .anySatisfy(
-            (UriItem item) -> {
-              if ("Scopes".equals(item.title())) {
-                assertThat(item.uri()).isEqualTo(URI_PREFIX + "scopes");
-                assertThat(item.category()).isEqualTo("Governance");
-              }
-            })
-        .anySatisfy(
-            (UriItem item) -> {
-              if ("Landing Zones".equals(item.title())) {
-                assertThat(item.uri()).isEqualTo(URI_PREFIX + "landingzones");
-                assertThat(item.category()).isEqualTo("Network");
-              }
-            });
+        .anySatisfy((UriItem item) -> {
+          if ("Application IDs".equals(item.title())) {
+            assertThat(item.uri()).isEqualTo(URI_PREFIX + "applicationids");
+            assertThat(item.category()).isEqualTo("Application");
+          }
+        })
+        .anySatisfy((UriItem item) -> {
+          if ("Scopes".equals(item.title())) {
+            assertThat(item.uri()).isEqualTo(URI_PREFIX + "scopes");
+            assertThat(item.category()).isEqualTo("Governance");
+          }
+        })
+        .anySatisfy((UriItem item) -> {
+          if ("Landing Zones".equals(item.title())) {
+            assertThat(item.uri()).isEqualTo(URI_PREFIX + "landingzones");
+            assertThat(item.category()).isEqualTo("Network");
+          }
+        });
   }
 
   @Test

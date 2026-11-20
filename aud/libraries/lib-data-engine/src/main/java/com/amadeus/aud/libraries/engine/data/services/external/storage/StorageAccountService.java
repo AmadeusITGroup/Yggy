@@ -12,12 +12,10 @@ import io.smallrye.mutiny.converters.uni.UniReactorConverters;
 import io.smallrye.mutiny.infrastructure.Infrastructure;
 import jakarta.annotation.Nullable;
 
-/**
- * Service for accessing and processing data from Azure Blob Storage.
- *
- * <p>Provides common functionality for retrieving and processing data from Azure Blob Storage,
- * including version management, blob retrieval, and basic data processing.
- */
+/// Service for accessing and processing data from Azure Blob Storage.
+///
+/// Provides common functionality for retrieving and processing data from Azure Blob Storage,
+/// including version management, blob retrieval, and basic data processing.
 public class StorageAccountService {
   private final BlobServiceAsyncClient blobServiceAsyncClient;
   private final BlobService blobService;
@@ -29,14 +27,12 @@ public class StorageAccountService {
     this.dataProcessingService = new DataProcessingService();
   }
 
-  /**
-   * Initialize objects from a specific version or the latest version.
-   *
-   * @param version The version to load, or null for the latest
-   * @param containerName The container name to load from
-   * @param dataProcessor The processor to handle the loaded data
-   * @return A Uni emitting the repository with the loaded data
-   */
+  /// Initialize objects from a specific version or the latest version.
+  ///
+  /// @param version The version to load, or null for the latest
+  /// @param containerName The container name to load from
+  /// @param dataProcessor The processor to handle the loaded data
+  /// @return A Uni emitting the repository with the loaded data
   public <R> Uni<R> initObjects(
       @Nullable String version,
       String containerName,
@@ -48,13 +44,11 @@ public class StorageAccountService {
     return load(version, containerName, dataProcessor, jsonPreferred);
   }
 
-  /**
-   * Load the latest version of data.
-   *
-   * @param containerName The container name to load from
-   * @param dataProcessor The processor to handle the loaded data
-   * @return A Uni emitting the repository with the loaded data
-   */
+  /// Load the latest version of data.
+  ///
+  /// @param containerName The container name to load from
+  /// @param dataProcessor The processor to handle the loaded data
+  /// @return A Uni emitting the repository with the loaded data
   @LogExecutionTime
   public <R> Uni<R> loadLatest(
       String containerName, StorageAccountDataProcessor<R> dataProcessor, boolean jsonPreferred) {
@@ -70,21 +64,18 @@ public class StorageAccountService {
                 .collectList()
                 .mapNotNull(VersionUtils::findLatestVersion))
         .onItem()
-        .transformToUni(
-            (String version) ->
-                load(version, containerName, dataProcessor, jsonPreferred)
-                    .onItem()
-                    .invoke(blob -> Log.debugf("Latest version is %s", version)));
+        .transformToUni((String version) ->
+            load(version, containerName, dataProcessor, jsonPreferred)
+                .onItem()
+                .invoke(_ -> Log.debugf("Latest version is %s", version)));
   }
 
-  /**
-   * Load data from a specific version.
-   *
-   * @param version The version to load
-   * @param containerName The container name to load from
-   * @param dataProcessor The processor to handle the loaded data
-   * @return A Uni emitting the repository with the loaded data
-   */
+  /// Load data from a specific version.
+  ///
+  /// @param version The version to load
+  /// @param containerName The container name to load from
+  /// @param dataProcessor The processor to handle the loaded data
+  /// @return A Uni emitting the repository with the loaded data
   @LogExecutionTime
   public <R> Uni<R> load(
       String version,
@@ -103,37 +94,30 @@ public class StorageAccountService {
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultExecutor())
         .onFailure()
-        .invoke(
-            e ->
-                Log.errorf(
-                    "Failed to save object (%s) to Storage Account for version %s. Error: %s",
-                    fullBlobName, version, e));
+        .invoke(e ->
+            Log.errorf(
+                "Failed to save object (%s) to Storage Account for version %s. Error: %s",
+                fullBlobName, version, e));
   }
 
-  /**
-   * Calculate hash values for a set of responses.
-   *
-   * @param repository The repository to store the hash values in
-   * @param responses The responses to hash
-   */
+  /// Calculate hash values for a set of responses.
+  ///
+  /// @param repository The repository to store the hash values in
+  /// @param responses The responses to hash
   public void calculateHashes(BaseRepository<?> repository, String[] responses) {
     dataProcessingService.calculateHashes(repository, responses);
   }
 
-  /**
-   * Get the blob service instance.
-   *
-   * @return The blob service instance
-   */
+  /// Get the blob service instance.
+  ///
+  /// @return The blob service instance
   public BlobService getBlobService() {
     return blobService;
   }
 
-  /**
-   * Get the data processing service instance.
-   *
-   * @return The data processing service instance
-   */
+  /// Get the data processing service instance.
+  ///
+  /// @return The data processing service instance
   public DataProcessingService getDataProcessingService() {
     return dataProcessingService;
   }

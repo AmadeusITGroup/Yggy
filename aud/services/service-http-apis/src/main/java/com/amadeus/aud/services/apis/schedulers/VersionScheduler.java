@@ -22,6 +22,6 @@ public class VersionScheduler {
   void checkNewVersion() {
     Log.debugf("Checking if there is a new version of the requirements.");
 
-    audService.checkForNewVersion().subscribe().with((Version newVersion) -> {});
+    audService.checkForNewVersion().subscribe().with((Version _) -> {});
   }
 }

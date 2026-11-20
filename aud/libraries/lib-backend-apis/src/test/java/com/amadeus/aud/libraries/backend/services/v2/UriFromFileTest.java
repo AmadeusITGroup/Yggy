@@ -43,15 +43,13 @@ class UriFromFileTest {
     assertThat(response).isNotNull();
     assertThat(response.data())
         .hasSize(2)
-        .satisfies(
-            (List<? extends UriItem> uris) -> {
-              assertThat(response.data())
-                  .first()
-                  .isEqualTo(new UriItem("Scopes", "/scopes", "Governance", null));
-              assertThat(response.data().get(1))
-                  .isEqualTo(
-                      new UriItem("Approvals", "/connection-approvals", "Applications", null));
-            });
+        .satisfies((List<? extends UriItem> _) -> {
+          assertThat(response.data())
+              .first()
+              .isEqualTo(new UriItem("Scopes", "/scopes", "Governance", null));
+          assertThat(response.data().get(1))
+              .isEqualTo(new UriItem("Approvals", "/connection-approvals", "Applications", null));
+        });
   }
 
   @Test
@@ -87,14 +85,13 @@ class UriFromFileTest {
     assertThat(response).isNotNull();
     assertThat(response.data())
         .hasSize(2)
-        .satisfies(
-            (List<? extends UriItem> uris) -> {
-              assertThat(response.data())
-                  .first()
-                  .isEqualTo(new UriItem("Valid", "/valid-uri", "Test", "hello"));
-              assertThat(response.data().get(1))
-                  .isEqualTo(new UriItem("Another Valid", "/another-valid", "Test", null));
-            });
+        .satisfies((List<? extends UriItem> _) -> {
+          assertThat(response.data())
+              .first()
+              .isEqualTo(new UriItem("Valid", "/valid-uri", "Test", "hello"));
+          assertThat(response.data().get(1))
+              .isEqualTo(new UriItem("Another Valid", "/another-valid", "Test", null));
+        });
   }
 
   @ParameterizedTest(name = "{0}")
@@ -102,11 +99,11 @@ class UriFromFileTest {
       delimiter = '|',
       textBlock =
           """
-      Blank title should skip item        | ''      | /blank-title | Test  | Valid | /valid | Test
-      Blank URI should skip item          | Blank URI | '' | Test  | Valid | /valid | Test
-      Null URI should skip item           | Null URI| null         | Test  | Valid | /valid | Test
-      Blank category should skip item     | No Category | /no-category | ''  | Valid | /valid | Test
-      """)
+          Blank title should skip item        | ''      | /blank-title | Test  | Valid | /valid | Test
+          Blank URI should skip item          | Blank URI | '' | Test  | Valid | /valid | Test
+          Null URI should skip item           | Null URI| null         | Test  | Valid | /valid | Test
+          Blank category should skip item     | No Category | /no-category | ''  | Valid | /valid | Test
+          """)
   void testsWithInvalidFieldsShouldSkipItem(
       String testName,
       String invalidTitle,
@@ -120,21 +117,21 @@ class UriFromFileTest {
     String json =
         String.format(
             """
-        {
-            "data": [
-                {
-                    "title": "%s",
-                    "uri": %s,
-                    "category": "%s"
-                },
-                {
-                    "title": "%s",
-                    "uri": "%s",
-                    "category": "%s"
-                }
-            ]
-        }
-        """,
+            {
+                "data": [
+                    {
+                        "title": "%s",
+                        "uri": %s,
+                        "category": "%s"
+                    },
+                    {
+                        "title": "%s",
+                        "uri": "%s",
+                        "category": "%s"
+                    }
+                ]
+            }
+            """,
             invalidTitle, uriValue, invalidCategory, validTitle, validUri, validCategory);
     UriFromFile uriFromFile = new UriFromFile(OBJECT_MAPPER);
     loadJsonAndInitialize(json, uriFromFile);
@@ -144,12 +141,11 @@ class UriFromFileTest {
     assertThat(response.data())
         .as(testName)
         .singleElement()
-        .satisfies(
-            (UriItem item) -> {
-              assertThat(item.title()).isEqualTo(validTitle);
-              assertThat(item.uri()).isEqualTo(validUri);
-              assertThat(item.category()).isEqualTo(validCategory);
-            });
+        .satisfies((UriItem item) -> {
+          assertThat(item.title()).isEqualTo(validTitle);
+          assertThat(item.uri()).isEqualTo(validUri);
+          assertThat(item.category()).isEqualTo(validCategory);
+        });
   }
 
   @Test

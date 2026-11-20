@@ -12,8 +12,8 @@
   <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <unittests.instruction.coverage>0.84</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.99</unittests.branch.coverage>
+    <unittests.instruction.coverage>1.00</unittests.instruction.coverage>
+    <unittests.branch.coverage>1.00</unittests.branch.coverage>
     <!--
       This module is a library consumed by service-http-apis, not a runnable
       service, so it has no quarkus-maven-plugin `build` goal on purpose.
@@ -23,16 +23,27 @@
 
   <dependencies>
     <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-azure-nsg-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-azure-nsg-service</artifactId>
+      <version>${project.version}</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-cache</artifactId>
+    </dependency>
+    <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-jackson</artifactId>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-rest</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-cache</artifactId>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -46,19 +57,7 @@
     <dependency>
       <groupId>org.junit.platform</groupId>
       <artifactId>junit-platform-launcher</artifactId>
-      <version>${junit.version}</version>
       <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-azure-nsg-api</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-azure-nsg-service</artifactId>
-      <version>${project.version}</version>
-      <scope>runtime</scope>
     </dependency>
   </dependencies>
 

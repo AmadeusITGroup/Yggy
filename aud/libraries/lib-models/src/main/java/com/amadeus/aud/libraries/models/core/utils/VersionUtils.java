@@ -53,12 +53,10 @@ public final class VersionUtils {
         version % MINOR_MULTIPLIER);
   }
 
-  /**
-   * Find the latest version from a list of versions.
-   *
-   * @param versions The list of available versions
-   * @return The latest version, or null if no valid versions found
-   */
+  /// Find the latest version from a list of versions.
+  ///
+  /// @param versions The list of available versions
+  /// @return The latest version, or null if no valid versions found
   public static String findLatestVersion(List<String> versions) {
     String latestVersion = null;
     long latestVersionLong = Long.MIN_VALUE;
@@ -69,7 +67,7 @@ public final class VersionUtils {
           latestVersionLong = versionLong;
           latestVersion = version;
         }
-      } catch (IllegalArgumentException e) {
+      } catch (IllegalArgumentException _) {
         Log.warnf("Skipping invalid version: %s", version);
       }
     }

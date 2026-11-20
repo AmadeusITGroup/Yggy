@@ -7,7 +7,7 @@ import jakarta.annotation.Nullable;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1Device */
+/// V1Device
 @JsonPropertyOrder({V1Device.JSON_PROPERTY_DEVICE_TYPE, V1Device.JSON_PROPERTY_NAME})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class V1Device {
@@ -24,11 +24,9 @@ public class V1Device {
     return this;
   }
 
-  /**
-   * type of the device
-   *
-   * @return deviceType
-   */
+  /// type of the device
+  ///
+  /// @return deviceType
   @Schema(description = "type of the device")
   @JsonProperty(value = JSON_PROPERTY_DEVICE_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -47,11 +45,9 @@ public class V1Device {
     return this;
   }
 
-  /**
-   * name of the device
-   *
-   * @return name
-   */
+  /// name of the device
+  ///
+  /// @return name
   @Schema(description = "name of the device")
   @JsonProperty(value = JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -65,7 +61,7 @@ public class V1Device {
     this.name = name;
   }
 
-  /** Return true if this v1.Device object is equal to o. */
+  /// Return true if this v1.Device object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -94,9 +90,8 @@ public class V1Device {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

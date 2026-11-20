@@ -4,10 +4,7 @@ import com.amadeus.aud.libraries.models.core.db.ComponentInstance;
 import jakarta.annotation.Nullable;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Mutable builder for constructing a {@link Graph}. Supports concurrent writes via {@link
- * ConcurrentHashMap}.
- */
+/// Mutable builder for constructing a [Graph]. Supports concurrent writes via [ConcurrentHashMap].
 public class GraphBuilder {
   private final String versionNumber;
   private final boolean storeFullLink;
@@ -55,7 +52,7 @@ public class GraphBuilder {
     return versionNumber;
   }
 
-  /** Builds an immutable {@link Graph} from the current state. */
+  /// Builds an immutable [Graph] from the current state.
   public Graph build() {
     return Graph.create(versionNumber, nodes, edges);
   }

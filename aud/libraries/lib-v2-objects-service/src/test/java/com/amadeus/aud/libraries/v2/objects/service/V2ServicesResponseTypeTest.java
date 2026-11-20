@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Singleton;
 import java.io.File;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.net.URL;
@@ -35,7 +36,7 @@ class V2ServicesResponseTypeTest {
 
     for (Class<?> serviceClass : serviceClasses) {
       for (Method method : serviceClass.getDeclaredMethods()) {
-        if (!java.lang.reflect.Modifier.isPublic(method.getModifiers())) {
+        if (!Modifier.isPublic(method.getModifiers())) {
           continue;
         }
 

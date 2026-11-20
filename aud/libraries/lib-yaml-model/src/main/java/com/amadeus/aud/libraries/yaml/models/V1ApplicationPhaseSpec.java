@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ApplicationPhase specifciation */
+/// ApplicationPhase specifciation
 @Schema(description = "ApplicationPhase specifciation")
 @JsonPropertyOrder({
   V1ApplicationPhaseSpec.JSON_PROPERTY_MACRO_PHASE,
@@ -29,11 +29,9 @@ public class V1ApplicationPhaseSpec {
     return this;
   }
 
-  /**
-   * Name of macro Phase
-   *
-   * @return macroPhase
-   */
+  /// Name of macro Phase
+  ///
+  /// @return macroPhase
   @Schema(description = "Name of macro Phase")
   @JsonProperty(value = JSON_PROPERTY_MACRO_PHASE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -52,11 +50,9 @@ public class V1ApplicationPhaseSpec {
     return this;
   }
 
-  /**
-   * is it Customer Facing?
-   *
-   * @return isCustomerFacing
-   */
+  /// is it Customer Facing?
+  ///
+  /// @return isCustomerFacing
   @NotNull
   @Schema(required = true, description = "is it Customer Facing?")
   @JsonProperty(value = JSON_PROPERTY_IS_CUSTOMER_FACING, required = true)
@@ -71,7 +67,7 @@ public class V1ApplicationPhaseSpec {
     this.isCustomerFacing = isCustomerFacing;
   }
 
-  /** Return true if this v1.ApplicationPhaseSpec object is equal to o. */
+  /// Return true if this v1.ApplicationPhaseSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -100,9 +96,8 @@ public class V1ApplicationPhaseSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

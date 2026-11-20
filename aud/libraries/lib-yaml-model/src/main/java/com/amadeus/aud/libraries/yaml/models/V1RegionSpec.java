@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1RegionSpec */
+/// V1RegionSpec
 @JsonPropertyOrder({V1RegionSpec.JSON_PROPERTY_PROVIDER, V1RegionSpec.JSON_PROPERTY_CONTINENT})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class V1RegionSpec {
@@ -24,11 +24,9 @@ public class V1RegionSpec {
     return this;
   }
 
-  /**
-   * Name of the provider.
-   *
-   * @return provider
-   */
+  /// Name of the provider.
+  ///
+  /// @return provider
   @NotNull
   @Schema(required = true, description = "Name of the provider.")
   @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
@@ -48,11 +46,9 @@ public class V1RegionSpec {
     return this;
   }
 
-  /**
-   * Name of continent.
-   *
-   * @return continent
-   */
+  /// Name of continent.
+  ///
+  /// @return continent
   @NotNull
   @Schema(required = true, description = "Name of continent.")
   @JsonProperty(value = JSON_PROPERTY_CONTINENT, required = true)
@@ -67,7 +63,7 @@ public class V1RegionSpec {
     this.continent = continent;
   }
 
-  /** Return true if this v1.RegionSpec object is equal to o. */
+  /// Return true if this v1.RegionSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -96,9 +92,8 @@ public class V1RegionSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

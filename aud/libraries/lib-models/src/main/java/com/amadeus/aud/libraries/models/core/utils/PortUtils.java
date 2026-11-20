@@ -14,11 +14,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * This class is used to create a range of Ports from a string. We can have a range of ports or a
- * single port. We can also have all ports, which is represented by "*". Ports range from what is
- * defined in the ALL_PORTS_RANGE constant.
- */
+/// This class is used to create a range of Ports from a string. We can have a range of ports or a
+/// single port. We can also have all ports, which is represented by "*". Ports range from what is
+/// defined in the ALL_PORTS_RANGE constant.
 public final class PortUtils {
   public static final String ALL = "1-65535";
   public static final String ALL_WILDCARD = "*";
@@ -152,13 +150,11 @@ public final class PortUtils {
     return result;
   }
 
-  /**
-   * This function takes in a string, which is in a ranged form i.e. "1,2,3-6,8" and converts it to
-   * and expanded form i.e. [1,2,3,4,5,6,8]
-   *
-   * @param range String of ranges to be expanded i.e. "1,2,3-6,8"
-   * @return Set of strings. Expanded ranges i.e. [1,2,3,4,5,6,8]
-   */
+  /// This function takes in a string, which is in a ranged form i.e. "1,2,3-6,8" and converts it to
+  /// and expanded form i.e. [1,2,3,4,5,6,8]
+  ///
+  /// @param range String of ranges to be expanded i.e. "1,2,3-6,8"
+  /// @return Set of strings. Expanded ranges i.e. [1,2,3,4,5,6,8]
   public static @Nullable Set<String> expand(@Nullable String range) {
     if (range == null) {
       return null;
@@ -196,13 +192,11 @@ public final class PortUtils {
     return result;
   }
 
-  /**
-   * This function takes in a set of strings representing individual ports and converts it to a
-   * collapsed form i.e. [1,2,3,4,5,6,8] to "1-6,8"
-   *
-   * @param ports Set of strings representing individual ports i.e. [1,2,3,4,5,6,8]
-   * @return String of collapsed ranges i.e. "1-6,8"
-   */
+  /// This function takes in a set of strings representing individual ports and converts it to a
+  /// collapsed form i.e. [1,2,3,4,5,6,8] to "1-6,8"
+  ///
+  /// @param ports Set of strings representing individual ports i.e. [1,2,3,4,5,6,8]
+  /// @return String of collapsed ranges i.e. "1-6,8"
   public static String collapse(@Nullable Set<String> ports) {
     if (ports == null || ports.isEmpty()) {
       return "";
@@ -240,13 +234,11 @@ public final class PortUtils {
     return collapsed.toString();
   }
 
-  /**
-   * Find duplicate or overlapping ports in a list of port strings.
-   *
-   * @param ports must be a list a string, each string being either a single port (e.g. "80") or a
-   *     range of ports (e.g. "1000-2000"). No comma-separated values allowed.
-   * @return duplicate or overlapping ports as a list of strings.
-   */
+  /// Find duplicate or overlapping ports in a list of port strings.
+  ///
+  /// @param ports must be a list a string, each string being either a single port (e.g. "80") or a
+  ///   range of ports (e.g. "1000-2000"). No comma-separated values allowed.
+  /// @return duplicate or overlapping ports as a list of strings.
   public static @Nullable List<String> findDuplicates(Iterable<String> ports) {
     RangeSet<Integer> seen = TreeRangeSet.create();
     RangeSet<Integer> duplicates = TreeRangeSet.create();

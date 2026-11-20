@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Endpoint */
+/// Endpoint
 @JsonPropertyOrder({
   Endpoint.JSON_PROPERTY_TYPE,
   Endpoint.JSON_PROPERTY_VALUE,
@@ -32,11 +32,9 @@ public class Endpoint {
     return this;
   }
 
-  /**
-   * Get type
-   *
-   * @return type
-   */
+  /// Get type
+  ///
+  /// @return type
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
@@ -56,11 +54,9 @@ public class Endpoint {
     return this;
   }
 
-  /**
-   * Get value
-   *
-   * @return value
-   */
+  /// Get value
+  ///
+  /// @return value
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
@@ -80,11 +76,9 @@ public class Endpoint {
     return this;
   }
 
-  /**
-   * Get description
-   *
-   * @return description
-   */
+  /// Get description
+  ///
+  /// @return description
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_DESCRIPTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -98,7 +92,7 @@ public class Endpoint {
     this.description = description;
   }
 
-  /** Return true if this Endpoint object is equal to o. */
+  /// Return true if this Endpoint object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -129,9 +123,8 @@ public class Endpoint {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

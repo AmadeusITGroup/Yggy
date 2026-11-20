@@ -14,6 +14,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.google.common.collect.RangeSet;
 import io.quarkus.jackson.JacksonMixin;
+import jakarta.annotation.Nullable;
+import java.time.LocalDate;
 import java.util.Set;
 
 @JsonPropertyOrder({
@@ -27,6 +29,7 @@ import java.util.Set;
   ServiceMixin.JSON_PROPERTY_COMPONENT,
   ServiceMixin.JSON_PROPERTY_DEPRECATED_STATUS,
   ServiceMixin.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  ServiceMixin.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM,
   ServiceMixin.JSON_PROPERTY_IS_PRIVATE,
   ServiceMixin.JSON_PROPERTY_IS_PCI,
   ServiceMixin.JSON_PROPERTY_IS_PII,
@@ -44,6 +47,7 @@ public interface ServiceMixin extends AbstractBaseMixin<V1Service> {
   String JSON_PROPERTY_COMPONENT = "component";
   String JSON_PROPERTY_DEPRECATED_STATUS = "deprecated_status";
   String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecated_message";
+  String JSON_PROPERTY_DEPRECATION_BLOCKING_FROM = "deprecation_blocking_from";
   String JSON_PROPERTY_IS_PRIVATE = "is_private";
   String JSON_PROPERTY_IS_PCI = "is_pci";
   String JSON_PROPERTY_IS_PII = "is_pii";
@@ -68,6 +72,10 @@ public interface ServiceMixin extends AbstractBaseMixin<V1Service> {
 
   @JsonProperty(JSON_PROPERTY_DEPRECATED_MESSAGE)
   String getDeprecatedMessage();
+
+  @JsonProperty(JSON_PROPERTY_DEPRECATION_BLOCKING_FROM)
+  @Nullable
+  LocalDate getDeprecationBlockingFrom();
 
   @JsonProperty(JSON_PROPERTY_IS_PRIVATE)
   boolean isPrivate();

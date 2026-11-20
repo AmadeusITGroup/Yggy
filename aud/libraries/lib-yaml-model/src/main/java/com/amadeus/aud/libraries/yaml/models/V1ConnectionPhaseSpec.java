@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Connection Phase specification */
+/// Connection Phase specification
 @Schema(description = "Connection Phase specification")
 @JsonPropertyOrder({
   V1ConnectionPhaseSpec.JSON_PROPERTY_DESTINATION_PHASE,
@@ -21,7 +21,7 @@ public class V1ConnectionPhaseSpec {
   public static final String JSON_PROPERTY_DESTINATION_PHASE = "destinationPhase";
   private String destinationPhase;
 
-  /** The value of the control, if permitted */
+  /// The value of the control, if permitted
   public enum ControlEnum {
     GREEN(String.valueOf("green")),
 
@@ -69,11 +69,9 @@ public class V1ConnectionPhaseSpec {
     return this;
   }
 
-  /**
-   * Name of the destination macro-phase
-   *
-   * @return destinationPhase
-   */
+  /// Name of the destination macro-phase
+  ///
+  /// @return destinationPhase
   @NotNull
   @Schema(required = true, description = "Name of the destination macro-phase")
   @JsonProperty(value = JSON_PROPERTY_DESTINATION_PHASE, required = true)
@@ -93,11 +91,9 @@ public class V1ConnectionPhaseSpec {
     return this;
   }
 
-  /**
-   * The value of the control, if permitted
-   *
-   * @return control
-   */
+  /// The value of the control, if permitted
+  ///
+  /// @return control
   @NotNull
   @Schema(required = true, description = "The value of the control, if permitted")
   @JsonProperty(value = JSON_PROPERTY_CONTROL, required = true)
@@ -117,11 +113,9 @@ public class V1ConnectionPhaseSpec {
     return this;
   }
 
-  /**
-   * Name of the source macro-phase
-   *
-   * @return sourcePhase
-   */
+  /// Name of the source macro-phase
+  ///
+  /// @return sourcePhase
   @NotNull
   @Schema(required = true, description = "Name of the source macro-phase")
   @JsonProperty(value = JSON_PROPERTY_SOURCE_PHASE, required = true)
@@ -136,7 +130,7 @@ public class V1ConnectionPhaseSpec {
     this.sourcePhase = sourcePhase;
   }
 
-  /** Return true if this v1.ConnectionPhaseSpec object is equal to o. */
+  /// Return true if this v1.ConnectionPhaseSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -167,9 +161,8 @@ public class V1ConnectionPhaseSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

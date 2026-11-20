@@ -29,7 +29,7 @@ class BomFromAudRepositoryTest {
   private AudDataRepository audDataRepository;
   private BomFromAudRepository bomFromAudRepository;
 
-  /** A Version whose repositories are all empty and registered. */
+  /// A Version whose repositories are all empty and registered.
   private static Version emptyVersion() throws ReflectiveOperationException {
     Version newVersion = new Version();
     for (Field field : newVersion.getClass().getDeclaredFields()) {
@@ -384,7 +384,7 @@ class BomFromAudRepositoryTest {
     assertThat(bomFromAudRepository.list(Component.class, "AUD")).hasSize(1);
   }
 
-  /** A BOM initialised from {@link #version} the normal way, so the scope index is used. */
+  /// A BOM initialised from [#version] the normal way, so the scope index is used.
   private BomFromAudRepository initializedBom(Version builtVersion) {
     VersionBuilder builder = mock(VersionBuilder.class);
     when(builder.buildVersion(any(), any())).thenReturn(builtVersion);
@@ -407,10 +407,8 @@ class BomFromAudRepositoryTest {
     assertThat(bom.list(Component.class, null)).containsExactlyInAnyOrder(aud1, acs1);
   }
 
-  /**
-   * Pins the documented contract: a built Version is a snapshot, so changes made to it after
-   * initialisation are not seen by scoped lists. Changing this is a deliberate decision.
-   */
+  /// Pins the documented contract: a built Version is a snapshot, so changes made to it after
+  /// initialisation are not seen by scoped lists. Changing this is a deliberate decision.
   @Test
   void indexedListIgnoresChangesMadeToTheVersionAfterInitialisation() {
     Component before = componentInScope("before", "AUD");

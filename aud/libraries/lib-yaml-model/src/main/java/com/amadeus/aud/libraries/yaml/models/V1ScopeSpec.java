@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Scope specification */
+/// Scope specification
 @Schema(description = "Scope specification")
 @JsonPropertyOrder({
   V1ScopeSpec.JSON_PROPERTY_IS_DELETED,
@@ -34,11 +34,9 @@ public class V1ScopeSpec {
     return this;
   }
 
-  /**
-   * scope deleted Boolean
-   *
-   * @return isDeleted
-   */
+  /// scope deleted Boolean
+  ///
+  /// @return isDeleted
   @Schema(description = "scope deleted Boolean")
   @JsonProperty(value = JSON_PROPERTY_IS_DELETED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -57,11 +55,9 @@ public class V1ScopeSpec {
     return this;
   }
 
-  /**
-   * Get deletionDate
-   *
-   * @return deletionDate
-   */
+  /// Get deletionDate
+  ///
+  /// @return deletionDate
   @Schema(description = "Date when the scope was deleted.")
   @JsonProperty(value = JSON_PROPERTY_DELETION_DATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -88,11 +84,9 @@ public class V1ScopeSpec {
     return this;
   }
 
-  /**
-   * List of roles authorized in the scope
-   *
-   * @return roles
-   */
+  /// List of roles authorized in the scope
+  ///
+  /// @return roles
   @Schema(description = "List of roles authorized in the scope")
   @JsonProperty(value = JSON_PROPERTY_ROLES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -106,7 +100,7 @@ public class V1ScopeSpec {
     this.roles = roles;
   }
 
-  /** Return true if this v1ScopeSpec object is equal to o. */
+  /// Return true if this v1ScopeSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -137,9 +131,8 @@ public class V1ScopeSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

@@ -101,7 +101,7 @@ class GraphCoreServiceTest {
 
     List<SpanData> spans = awaitFinishedSpans(2);
 
-    assertThat(spans.get(0).getTraceId()).isNotEqualTo(spans.get(1).getTraceId());
+    assertThat(spans.getFirst().getTraceId()).isNotEqualTo(spans.get(1).getTraceId());
     assertThat(spans).allMatch(span -> !span.getParentSpanContext().isValid());
   }
 

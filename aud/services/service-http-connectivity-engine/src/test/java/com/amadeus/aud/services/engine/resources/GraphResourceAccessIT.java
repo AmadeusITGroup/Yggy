@@ -92,6 +92,53 @@ class GraphResourceAccessIT {
   }
 
   @Test
+  void dependencyInstanceCountsRequireAScope() {
+    given()
+        .auth()
+        .oauth2(accessToken("reader", EngineRoles.AUTH_ENGINE_READ_ROLE))
+        .when()
+        .get("/api/v1/versions/0.0.0/graph/statistics/dependency-instances")
+        .then()
+        .statusCode(400);
+  }
+
+  @Test
+  void dependencyInstanceCountsRejectBlankScopes() {
+    given()
+        .auth()
+        .oauth2(accessToken("reader", EngineRoles.AUTH_ENGINE_READ_ROLE))
+        .queryParam("scope", " ")
+        .when()
+        .get("/api/v1/versions/0.0.0/graph/statistics/dependency-instances")
+        .then()
+        .statusCode(400);
+  }
+
+  @Test
+  void readRoleCanRequestDependencyInstanceCounts() {
+    given()
+        .auth()
+        .oauth2(accessToken("reader", EngineRoles.AUTH_ENGINE_READ_ROLE))
+        .queryParam("scope", "owner")
+        .when()
+        .get("/api/v1/versions/0.0.0/graph/statistics/dependency-instances")
+        .then()
+        .statusCode(404);
+  }
+
+  @Test
+  void writeRoleCannotRequestDependencyInstanceCounts() {
+    given()
+        .auth()
+        .oauth2(accessToken("writer", EngineRoles.AUTH_ENGINE_WRITE_ROLE))
+        .queryParam("scope", "owner")
+        .when()
+        .get("/api/v1/versions/0.0.0/graph/statistics/dependency-instances")
+        .then()
+        .statusCode(403);
+  }
+
+  @Test
   void malformedVersionReturnsBadRequest() {
     given()
         .auth()

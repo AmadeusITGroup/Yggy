@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Unified blacklist specification for FQDN or CIDR */
+/// Unified blacklist specification for FQDN or CIDR
 @Schema(description = "Unified blacklist specification for FQDN or CIDR")
 @JsonPropertyOrder({
   V1BlacklistSpec.JSON_PROPERTY_SOURCE_COMPONENT,
@@ -51,7 +51,7 @@ public class V1BlacklistSpec {
 
   private List<String> sourceTargets;
 
-  /** Gets or Sets destinationApplicationProtocols */
+  /// Gets or Sets destinationApplicationProtocols
   public enum DestinationApplicationProtocolsEnum {
     HTTP(String.valueOf("http")),
 
@@ -133,11 +133,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * Source component name or &#39;*&#39; for all
-   *
-   * @return sourceComponent
-   */
+  /// Source component name or &#39;*&#39; for all
+  ///
+  /// @return sourceComponent
   @NotNull
   @Schema(required = true, description = "Source component name or '*' for all")
   @JsonProperty(value = JSON_PROPERTY_SOURCE_COMPONENT, required = true)
@@ -165,11 +163,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * FQDN list (supports *.domain or *), mutually exclusive with destination_host_cidrs
-   *
-   * @return destinationHostFqdns
-   */
+  /// FQDN list (supports *.domain or *), mutually exclusive with destination_host_cidrs
+  ///
+  /// @return destinationHostFqdns
   @Schema(
       description =
           "FQDN list (supports *.domain or *), mutually exclusive with destination_host_cidrs")
@@ -198,11 +194,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * CIDR list (e.g., 10.0.0.0/8 or *), mutually exclusive with destination_host_fqdns
-   *
-   * @return destinationHostCidrs
-   */
+  /// CIDR list (e.g., 10.0.0.0/8 or *), mutually exclusive with destination_host_fqdns
+  ///
+  /// @return destinationHostCidrs
   @Schema(
       description =
           "CIDR list (e.g., 10.0.0.0/8 or *), mutually exclusive with destination_host_fqdns")
@@ -231,11 +225,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * Security zones (list, &#39;*&#39; for all, &#39;+&#39; for all except CDE)
-   *
-   * @return sourceZones
-   */
+  /// Security zones (list, &#39;*&#39; for all, &#39;+&#39; for all except CDE)
+  ///
+  /// @return sourceZones
   @NotNull
   @Schema(
       required = true,
@@ -265,11 +257,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * Macrophases (list or &#39;*&#39; for all)
-   *
-   * @return sourceMacrophases
-   */
+  /// Macrophases (list or &#39;*&#39; for all)
+  ///
+  /// @return sourceMacrophases
   @NotNull
   @Schema(required = true, description = "Macrophases (list or '*' for all)")
   @JsonProperty(value = JSON_PROPERTY_SOURCE_MACROPHASES, required = true)
@@ -297,11 +287,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * Targets (list or &#39;*&#39; for all)
-   *
-   * @return sourceTargets
-   */
+  /// Targets (list or &#39;*&#39; for all)
+  ///
+  /// @return sourceTargets
   @NotNull
   @Schema(required = true, description = "Targets (list or '*' for all)")
   @JsonProperty(value = JSON_PROPERTY_SOURCE_TARGETS, required = true)
@@ -331,11 +319,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * Application protocols (http, https, etc. Optional)
-   *
-   * @return destinationApplicationProtocols
-   */
+  /// Application protocols (http, https, etc. Optional)
+  ///
+  /// @return destinationApplicationProtocols
   @Schema(description = "Application protocols (http, https, etc. Optional)")
   @JsonProperty(value = JSON_PROPERTY_DESTINATION_APPLICATION_PROTOCOLS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -365,11 +351,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * TCP, UDP, or *
-   *
-   * @return destinationTransportProtocols
-   */
+  /// TCP, UDP, or *
+  ///
+  /// @return destinationTransportProtocols
   @NotNull
   @Schema(required = true, description = "TCP, UDP, or *")
   @JsonProperty(value = JSON_PROPERTY_DESTINATION_TRANSPORT_PROTOCOLS, required = true)
@@ -398,11 +382,9 @@ public class V1BlacklistSpec {
     return this;
   }
 
-  /**
-   * Port ranges (e.g., 443, 0-65535, *)
-   *
-   * @return destinationPortRanges
-   */
+  /// Port ranges (e.g., 443, 0-65535, *)
+  ///
+  /// @return destinationPortRanges
   @NotNull
   @Schema(required = true, description = "Port ranges (e.g., 443, 0-65535, *)")
   @JsonProperty(value = JSON_PROPERTY_DESTINATION_PORT_RANGES, required = true)
@@ -480,9 +462,8 @@ public class V1BlacklistSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

@@ -68,27 +68,26 @@ public class HttpAccessLogFilter {
           requestHeaders,
           HttpHeaders.ACCEPT_ENCODING,
           request.getHeader(HttpHeaders.ACCEPT_ENCODING));
-      context.addEndHandler(
-          (AsyncResult<Void> result) -> {
-            HttpServerResponse response = context.response();
-            Map<String, String> responseHeaders = new LinkedHashMap<>();
-            addHeader(
-                responseHeaders,
-                HttpHeaders.CONTENT_ENCODING,
-                response.headers().get(HttpHeaders.CONTENT_ENCODING));
-            addHeader(
-                responseHeaders,
-                HttpHeaders.CONTENT_TYPE,
-                response.headers().get(HttpHeaders.CONTENT_TYPE));
-            HttpAccessLog event =
-                new HttpAccessLog(
-                    method, response.getStatusCode(), uri, proto, requestHeaders, responseHeaders);
-            if (result.succeeded()) {
-              LOG.infof("%s", event);
-            } else {
-              LOG.warnf(result.cause(), "HTTP response did not complete: %s", event);
-            }
-          });
+      context.addEndHandler((AsyncResult<Void> result) -> {
+        HttpServerResponse response = context.response();
+        Map<String, String> responseHeaders = new LinkedHashMap<>();
+        addHeader(
+            responseHeaders,
+            HttpHeaders.CONTENT_ENCODING,
+            response.headers().get(HttpHeaders.CONTENT_ENCODING));
+        addHeader(
+            responseHeaders,
+            HttpHeaders.CONTENT_TYPE,
+            response.headers().get(HttpHeaders.CONTENT_TYPE));
+        HttpAccessLog event =
+            new HttpAccessLog(
+                method, response.getStatusCode(), uri, proto, requestHeaders, responseHeaders);
+        if (result.succeeded()) {
+          LOG.infof("%s", event);
+        } else {
+          LOG.warnf(result.cause(), "HTTP response did not complete: %s", event);
+        }
+      });
     }
     context.next();
   }

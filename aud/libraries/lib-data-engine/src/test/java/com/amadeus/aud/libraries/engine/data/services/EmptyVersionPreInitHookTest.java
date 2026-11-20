@@ -32,11 +32,10 @@ class EmptyVersionPreInitHookTest {
     when(scopesService.load("1.0.0", "/scopes", null, false))
         .thenReturn(
             Uni.createFrom()
-                .deferred(
-                    () -> {
-                      subscribed.set(true);
-                      return Uni.createFrom().item(repository);
-                    }));
+                .deferred(() -> {
+                  subscribed.set(true);
+                  return Uni.createFrom().item(repository);
+                }));
     EmptyVersionPreInitHook hook =
         new EmptyVersionPreInitHook(scopesServiceFactory, audScopesConfig);
 

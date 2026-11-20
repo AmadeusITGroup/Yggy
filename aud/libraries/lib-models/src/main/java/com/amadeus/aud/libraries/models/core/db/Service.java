@@ -17,6 +17,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Transient;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -98,6 +99,11 @@ public class Service extends AbstractBase<V1Service> implements WithDeprecation 
   @Override
   public @Nullable String getDeprecatedMessage() {
     return getData().getSpec().getDeprecatedMessage();
+  }
+
+  @Override
+  public @Nullable LocalDate getDeprecationBlockingFrom() {
+    return getData().getSpec().getDeprecationBlockingFrom();
   }
 
   public boolean isPrivate() {

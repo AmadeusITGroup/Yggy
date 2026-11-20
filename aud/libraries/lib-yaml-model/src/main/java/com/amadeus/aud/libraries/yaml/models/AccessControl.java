@@ -8,10 +8,8 @@ import jakarta.validation.Valid;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/**
- * Access Control specification on AUD object or on its scope; may include &#x60;deny&#x60; and
- * &#x60;allow&#x60; sections; &#x60;deny&#x60; always takes precedence over &#x60;allow&#x60;
- */
+/// Access Control specification on AUD object or on its scope; may include &#x60;deny&#x60; and
+/// &#x60;allow&#x60; sections; &#x60;deny&#x60; always takes precedence over &#x60;allow&#x60;
 @Schema(
     description =
         "Access Control specification on AUD object or on its scope; may include `deny` and `allow` sections; `deny` always takes precedence over `allow`")
@@ -31,11 +29,9 @@ public class AccessControl {
     return this;
   }
 
-  /**
-   * Get deny
-   *
-   * @return deny
-   */
+  /// Get deny
+  ///
+  /// @return deny
   @Valid
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_DENY)
@@ -55,11 +51,9 @@ public class AccessControl {
     return this;
   }
 
-  /**
-   * Get allow
-   *
-   * @return allow
-   */
+  /// Get allow
+  ///
+  /// @return allow
   @Valid
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_ALLOW)
@@ -74,7 +68,7 @@ public class AccessControl {
     this.allow = allow;
   }
 
-  /** Return true if this AccessControl object is equal to o. */
+  /// Return true if this AccessControl object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -103,9 +97,8 @@ public class AccessControl {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

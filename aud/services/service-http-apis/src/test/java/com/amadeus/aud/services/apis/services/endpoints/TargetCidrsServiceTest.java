@@ -66,9 +66,8 @@ class TargetCidrsServiceTest {
 
   private void stubSuccessfulResponse() throws JsonProcessingException {
     when(audApiConfig.version()).thenReturn(API_VERSION);
-    doAnswer(
-            (InvocationOnMock invocation) ->
-                Response.status(Response.Status.OK).entity(invocation.getArgument(0)).build())
+    doAnswer((InvocationOnMock invocation) ->
+            Response.status(Response.Status.OK).entity(invocation.getArgument(0)).build())
         .when(service)
         .getOkResponse(any());
 
@@ -159,12 +158,8 @@ class TargetCidrsServiceTest {
       // When/Then
       // The exception gets wrapped in CompletionException by Unchecked.supplier()
       Throwable exception =
-          assertThatThrownBy(
-                  () ->
-                      service
-                          .getTargetCidrs(version, TEST_TARGET_NAME, uriInfo)
-                          .await()
-                          .indefinitely())
+          assertThatThrownBy(() ->
+                  service.getTargetCidrs(version, TEST_TARGET_NAME, uriInfo).await().indefinitely())
               .isInstanceOf(Exception.class)
               .actual();
 

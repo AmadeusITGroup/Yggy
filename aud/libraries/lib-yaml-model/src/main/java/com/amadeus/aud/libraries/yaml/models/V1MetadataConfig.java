@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Metadata to identify a resource config. */
+/// Metadata to identify a resource config.
 @Schema(description = "Metadata to identify a resource config.")
 @JsonPropertyOrder({
   V1MetadataConfig.JSON_PROPERTY_CONFIG_HOST,
@@ -30,11 +30,9 @@ public class V1MetadataConfig extends V1Metadata {
     return this;
   }
 
-  /**
-   * The instance hosting the configuration
-   *
-   * @return configHost
-   */
+  /// The instance hosting the configuration
+  ///
+  /// @return configHost
   @NotNull
   @Schema(required = true, description = "The instance hosting the configuration")
   @JsonProperty(value = JSON_PROPERTY_CONFIG_HOST, required = true)
@@ -54,11 +52,9 @@ public class V1MetadataConfig extends V1Metadata {
     return this;
   }
 
-  /**
-   * The landingzone of the instance hosting the configuration
-   *
-   * @return configHostLandingzone
-   */
+  /// The landingzone of the instance hosting the configuration
+  ///
+  /// @return configHostLandingzone
   @NotNull
   @Schema(
       required = true,
@@ -105,7 +101,7 @@ public class V1MetadataConfig extends V1Metadata {
     return this;
   }
 
-  /** Return true if this v1MetadataConfig object is equal to o. */
+  /// Return true if this v1MetadataConfig object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -138,9 +134,8 @@ public class V1MetadataConfig extends V1Metadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

@@ -63,7 +63,7 @@ public class CloudProtectedTargetsService extends BaseService {
       Set<FirewallGroup> firewallGroupSet = target.getFirewallGroups();
       if (target.isCloud()
           && !Constants.STR_AMADEUS.equals(target.getProvider().getName())
-          && firewallGroupSet != null) {
+          && !firewallGroupSet.isEmpty()) {
         Set<Map<String, String>> firewallGroupMap = new HashSet<>();
         for (FirewallGroup firewallGroup : firewallGroupSet) {
           firewallGroupMap.add(

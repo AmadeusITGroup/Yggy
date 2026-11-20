@@ -82,14 +82,12 @@ public final class AudRequirementsLocalFileService
     return repository;
   }
 
-  /**
-   * Import content into the appropriate data structure.
-   *
-   * @param content The content to import (JSON or YAML)
-   * @param jsonPreferred Whether to parse as JSON or YAML
-   * @return The imported data
-   * @throws IOException If an error occurs during import
-   */
+  /// Import content into the appropriate data structure.
+  ///
+  /// @param content The content to import (JSON or YAML)
+  /// @param jsonPreferred Whether to parse as JSON or YAML
+  /// @return The imported data
+  /// @throws IOException If an error occurs during import
   private Requirements importData(String content, boolean jsonPreferred) throws IOException {
     if (jsonPreferred) {
       return jsonObjectMapper.readValue(content, Requirements.class);

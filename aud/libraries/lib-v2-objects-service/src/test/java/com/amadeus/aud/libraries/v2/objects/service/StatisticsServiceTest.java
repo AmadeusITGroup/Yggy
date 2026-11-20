@@ -2,7 +2,10 @@ package com.amadeus.aud.libraries.v2.objects.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.amadeus.aud.libraries.backend.models.v2.Response;
@@ -17,12 +20,14 @@ import com.amadeus.aud.libraries.engine.graph.models.GraphStatistics;
 import com.amadeus.aud.libraries.engine.graph.services.storage.GraphEngineService;
 import com.amadeus.aud.libraries.models.core.db.Component;
 import com.amadeus.aud.libraries.models.core.db.Dependency;
+import com.amadeus.aud.libraries.models.core.db.DependencyInstance;
 import com.amadeus.aud.libraries.models.core.db.Scope;
 import com.amadeus.aud.libraries.models.core.db.Service;
 import com.amadeus.aud.libraries.yaml.models.Statistics;
 import com.amadeus.aud.libraries.yaml.models.StatisticsScope;
 import io.smallrye.mutiny.Uni;
 import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.ServiceUnavailableException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import org.junit.jupiter.api.BeforeEach;
@@ -144,6 +149,9 @@ class StatisticsServiceTest {
 
     assertThat(body.getScopes()).isNotNull();
     assertThat(body.getScopes()).hasSize(2);
+    assertThat(body.getScopes())
+        .allSatisfy(scope -> assertThat(scope.getDependencyInstanceLinkCounts()).isNull());
+    verify(graphEngineService, never()).getDependencyInstanceLinkCounts(anyString(), anyString());
   }
 
   @Test
@@ -201,18 +209,19 @@ class StatisticsServiceTest {
     assertThat(body.getGlobal().getComponents()).isOne();
     assertThat(body.getScopes())
         .singleElement()
-        .satisfies(
-            (StatisticsScope scopeStatistics) -> {
-              assertThat(scopeStatistics.getScope()).isEqualTo("default");
-              assertThat(scopeStatistics.getComponents()).isOne();
-              assertThat(scopeStatistics.getLinks()).isEqualTo(2);
-              assertThat(scopeStatistics.getNodes()).isEqualTo(4);
-            });
+        .satisfies((StatisticsScope scopeStatistics) -> {
+          assertThat(scopeStatistics.getScope()).isEqualTo("default");
+          assertThat(scopeStatistics.getComponents()).isOne();
+          assertThat(scopeStatistics.getLinks()).isEqualTo(2);
+          assertThat(scopeStatistics.getNodes()).isEqualTo(4);
+        });
   }
 
   @Test
   void getStatisticsForScopeMatchesNameIgnoringCase() {
     stubEmptyRepositories();
+    when(graphEngineService.getDependencyInstanceLinkCounts("1.0.0", "networking"))
+        .thenReturn(Uni.createFrom().item(Map.of()));
     when(graphEngineService.getGraphStatistics("1.0.0"))
         .thenReturn(
             Uni.createFrom()
@@ -226,7 +235,73 @@ class StatisticsServiceTest {
     assertThat(response.data().getScope()).isEqualTo("networking");
     assertThat(response.data().getLinks()).isEqualTo(3);
     assertThat(response.data().getNodes()).isEqualTo(4);
+    assertThat(response.data().getDependencyInstanceLinkCounts()).isEmpty();
     assertThat(response.metadata()).isNull();
+  }
+
+  @Test
+  void scopedCountsIncludeDependencyOwnersWithoutGraphNodes() {
+    stubEmptyRepositories();
+    Scope owner = new Scope();
+    owner.setName("owner");
+    DependencyInstance instance = new DependencyInstance();
+    instance.setUniqueIdFrom("lz***dependency");
+    instance.setScope(owner);
+    when(version.getDependencyInstancesRepository().getData())
+        .thenReturn(new ConcurrentHashMap<>(Map.of(instance.id(), instance)));
+    when(graphEngineService.getGraphStatistics("1.0.0"))
+        .thenReturn(
+            Uni.createFrom()
+                .item(new GraphStatistics(Map.of("owner", 2L), Map.of("other", 2L), 2L, 2L)));
+    Map<String, Long> counts = Map.of(instance.id(), 2L);
+    when(graphEngineService.getDependencyInstanceLinkCounts("1.0.0", "owner"))
+        .thenReturn(Uni.createFrom().item(counts));
+
+    StatisticsScope statistics =
+        service.getStatisticsForScope(version, "OWNER").await().indefinitely().data();
+
+    assertThat(statistics.getScope()).isEqualTo("owner");
+    assertThat(statistics.getDependencyInstances()).isOne();
+    assertThat(statistics.getLinks()).isEqualTo(2);
+    assertThat(statistics.getNodes()).isZero();
+    assertThat(statistics.getDependencyInstanceLinkCounts()).isEqualTo(counts);
+    verify(graphEngineService).getDependencyInstanceLinkCounts("1.0.0", "owner");
+  }
+
+  @Test
+  void scopedCountsIncludeZeroLinkInstancesWithoutGraphData() {
+    stubEmptyRepositories();
+    Scope owner = new Scope();
+    owner.setName("owner");
+    DependencyInstance unused = new DependencyInstance();
+    unused.setUniqueIdFrom("lz***unused");
+    unused.setScope(owner);
+    when(version.getDependencyInstancesRepository().getData())
+        .thenReturn(new ConcurrentHashMap<>(Map.of(unused.id(), unused)));
+    when(graphEngineService.getGraphStatistics("1.0.0")).thenReturn(Uni.createFrom().nullItem());
+    when(graphEngineService.getDependencyInstanceLinkCounts("1.0.0", "owner"))
+        .thenReturn(Uni.createFrom().item(Map.of(unused.id(), 0L)));
+
+    StatisticsScope statistics =
+        service.getStatisticsForScope(version, "owner").await().indefinitely().data();
+
+    assertThat(statistics.getLinks()).isZero();
+    assertThat(statistics.getNodes()).isZero();
+    assertThat(statistics.getDependencyInstanceLinkCounts()).containsEntry(unused.id(), 0L);
+  }
+
+  @Test
+  void scopedCountsPropagateGraphFailures() {
+    stubEmptyRepositories();
+    when(graphEngineService.getGraphStatistics("1.0.0"))
+        .thenReturn(
+            Uni.createFrom().item(new GraphStatistics(Map.of(), Map.of("owner", 1L), 1L, 0L)));
+    ServiceUnavailableException failure = new ServiceUnavailableException("counts unavailable");
+    when(graphEngineService.getDependencyInstanceLinkCounts("1.0.0", "owner"))
+        .thenReturn(Uni.createFrom().failure(failure));
+
+    assertThatThrownBy(() -> service.getStatisticsForScope(version, "owner").await().indefinitely())
+        .isSameAs(failure);
   }
 
   @Test
@@ -238,6 +313,7 @@ class StatisticsServiceTest {
             () -> service.getStatisticsForScope(version, "missing").await().indefinitely())
         .isInstanceOf(NotFoundException.class)
         .hasMessage("Scope not found: missing");
+    verify(graphEngineService, never()).getDependencyInstanceLinkCounts(anyString(), anyString());
   }
 
   private void stubEmptyRepositories() {

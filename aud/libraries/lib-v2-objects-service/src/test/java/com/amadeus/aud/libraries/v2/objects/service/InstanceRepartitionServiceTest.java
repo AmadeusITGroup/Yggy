@@ -46,10 +46,9 @@ class InstanceRepartitionServiceTest {
         .thenReturn(componentRepo);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service.computeInstanceRepartition(
-                    version, ObjectTypeListNamesEnum.COMPONENTS, "non-existent", "both"));
+        catchThrowable(() ->
+            service.computeInstanceRepartition(
+                version, ObjectTypeListNamesEnum.COMPONENTS, "non-existent", "both"));
 
     assertThat(thrown).isInstanceOf(NotFoundException.class);
     assertThat(thrown.getMessage()).contains("Entity not found: non-existent");
@@ -69,10 +68,9 @@ class InstanceRepartitionServiceTest {
         .thenReturn(targetRepo);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service.computeInstanceRepartition(
-                    version, ObjectTypeListNamesEnum.TARGETS, "target-1", "both"));
+        catchThrowable(() ->
+            service.computeInstanceRepartition(
+                version, ObjectTypeListNamesEnum.TARGETS, "target-1", "both"));
 
     assertThat(thrown).isInstanceOf(BadRequestException.class);
     assertThat(thrown.getMessage()).contains("Instance repartition not supported for object type");
@@ -165,10 +163,9 @@ class InstanceRepartitionServiceTest {
     data.put("comp-1", component);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service.computeInstanceRepartition(
-                    version, ObjectTypeListNamesEnum.COMPONENTS, "comp-1", "sideways"));
+        catchThrowable(() ->
+            service.computeInstanceRepartition(
+                version, ObjectTypeListNamesEnum.COMPONENTS, "comp-1", "sideways"));
 
     assertThat(thrown).isInstanceOf(BadRequestException.class);
     assertThat(thrown.getMessage()).contains("Unsupported instance repartition selector");
@@ -260,15 +257,13 @@ class InstanceRepartitionServiceTest {
     when(versionWithoutData.<Component>getRepository("component")).thenReturn(repository);
 
     Throwable missingRepository =
-        catchThrowable(
-            () ->
-                service.computeInstanceRepartition(
-                    versionWithoutRepository, ObjectTypeListNamesEnum.COMPONENTS, "component", ""));
+        catchThrowable(() ->
+            service.computeInstanceRepartition(
+                versionWithoutRepository, ObjectTypeListNamesEnum.COMPONENTS, "component", ""));
     Throwable missingData =
-        catchThrowable(
-            () ->
-                service.computeInstanceRepartition(
-                    versionWithoutData, ObjectTypeListNamesEnum.COMPONENTS, "component", "both"));
+        catchThrowable(() ->
+            service.computeInstanceRepartition(
+                versionWithoutData, ObjectTypeListNamesEnum.COMPONENTS, "component", "both"));
 
     assertThat(missingRepository).isInstanceOf(NotFoundException.class);
     assertThat(missingData).isInstanceOf(NotFoundException.class);

@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** DependencyInstance specification */
+/// DependencyInstance specification
 @Schema(description = "DependencyInstance specification")
 @JsonPropertyOrder({
   V1DependencyInstanceSpec.JSON_PROPERTY_DELEGATE_GOVERNANCE_TO,
@@ -50,7 +50,7 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
 })
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class V1DependencyInstanceSpec {
-  /** Gets or Sets delegateGovernanceTo */
+  /// Gets or Sets delegateGovernanceTo
   public enum DelegateGovernanceToEnum {
     OWNER("Owner"),
 
@@ -208,11 +208,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Get delegateGovernanceTo
-   *
-   * @return delegateGovernanceTo
-   */
+  /// Get delegateGovernanceTo
+  ///
+  /// @return delegateGovernanceTo
   @Schema(description = "Scope to which governance is delegated.")
   @JsonProperty(value = JSON_PROPERTY_DELEGATE_GOVERNANCE_TO)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -231,11 +229,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the component instance used for the VIA feature (transparent Transit NVA)
-   *
-   * @return viaComponentInstance
-   */
+  /// Name of the component instance used for the VIA feature (transparent Transit NVA)
+  ///
+  /// @return viaComponentInstance
   @Schema(
       description =
           "Name of the component instance used for the VIA feature (transparent Transit NVA)")
@@ -257,12 +253,10 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the component Instance LandingZone used for the VIA feature (transparent Transit NVA)
-   * (for future use)
-   *
-   * @return viaComponentInstanceLandingZone
-   */
+  /// Name of the component Instance LandingZone used for the VIA feature (transparent Transit NVA)
+  /// (for future use)
+  ///
+  /// @return viaComponentInstanceLandingZone
   @Schema(
       description =
           "Name of the component Instance LandingZone used for the VIA feature (transparent Transit NVA) (for future use)")
@@ -283,11 +277,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the service targetted on the VIA component
-   *
-   * @return viaService
-   */
+  /// Name of the service targetted on the VIA component
+  ///
+  /// @return viaService
   @Schema(description = "Name of the service targetted on the VIA component")
   @JsonProperty(value = JSON_PROPERTY_VIA_SERVICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -306,11 +298,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the source component instance
-   *
-   * @return componentInstance
-   */
+  /// Name of the source component instance
+  ///
+  /// @return componentInstance
   @Schema(description = "Name of the source component instance")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT_INSTANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -330,11 +320,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the source component Instance LandingZone (for future use)
-   *
-   * @return componentInstanceLandingZone
-   */
+  /// Name of the source component Instance LandingZone (for future use)
+  ///
+  /// @return componentInstanceLandingZone
   @Schema(description = "Name of the source component Instance LandingZone (for future use)")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT_INSTANCE_LANDING_ZONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -353,11 +341,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Generic source ? take into account all the instances of the source component
-   *
-   * @return isSourceAsComponent
-   */
+  /// Generic source ? take into account all the instances of the source component
+  ///
+  /// @return isSourceAsComponent
   @Schema(
       description = "Generic source ? take into account all the instances of the source component")
   @JsonProperty(value = JSON_PROPERTY_IS_SOURCE_AS_COMPONENT)
@@ -378,11 +364,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is the source instance limited to legacy on-premises systems
-   *
-   * @return isSourceLimitedToLegacyOnly
-   */
+  /// is the source instance limited to legacy on-premises systems
+  ///
+  /// @return isSourceLimitedToLegacyOnly
   @Schema(description = "is the source instance limited to legacy on-premises systems")
   @JsonProperty(value = JSON_PROPERTY_IS_SOURCE_LIMITED_TO_LEGACY_ONLY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -402,11 +386,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is source instance limited to the cloud systems (non legacy mainly)
-   *
-   * @return isSourceLimitedToCloudOnly
-   */
+  /// is source instance limited to the cloud systems (non legacy mainly)
+  ///
+  /// @return isSourceLimitedToCloudOnly
   @Schema(description = "is source instance limited to the cloud systems (non legacy mainly)")
   @JsonProperty(value = JSON_PROPERTY_IS_SOURCE_LIMITED_TO_CLOUD_ONLY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -426,11 +408,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is source instance limited to the landing zone of the dependency instance
-   *
-   * @return isSourceLimitedToLandingzone
-   */
+  /// is source instance limited to the landing zone of the dependency instance
+  ///
+  /// @return isSourceLimitedToLandingzone
   @Schema(description = "is source instance limited to the landing zone of the dependency instance")
   @JsonProperty(value = JSON_PROPERTY_IS_SOURCE_LIMITED_TO_LANDINGZONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -450,11 +430,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is source instance limited to the target of the dependency instance
-   *
-   * @return isSourceLimitedToTarget
-   */
+  /// is source instance limited to the target of the dependency instance
+  ///
+  /// @return isSourceLimitedToTarget
   @Schema(description = "is source instance limited to the target of the dependency instance")
   @JsonProperty(value = JSON_PROPERTY_IS_SOURCE_LIMITED_TO_TARGET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -474,11 +452,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is source instance limited to the continent of the dependency instance
-   *
-   * @return isSourceLimitedToContinent
-   */
+  /// is source instance limited to the continent of the dependency instance
+  ///
+  /// @return isSourceLimitedToContinent
   @Schema(description = "is source instance limited to the continent of the dependency instance")
   @JsonProperty(value = JSON_PROPERTY_IS_SOURCE_LIMITED_TO_CONTINENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -498,11 +474,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is source instance limited to the macrophase of the dependency instance
-   *
-   * @return isSourceLimitedToMacrophase
-   */
+  /// is source instance limited to the macrophase of the dependency instance
+  ///
+  /// @return isSourceLimitedToMacrophase
   @Schema(description = "is source instance limited to the macrophase of the dependency instance")
   @JsonProperty(value = JSON_PROPERTY_IS_SOURCE_LIMITED_TO_MACROPHASE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -522,11 +496,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is source instance limited to the selectors defined in the destination component instance
-   *
-   * @return isSourceLimitedToSelector
-   */
+  /// is source instance limited to the selectors defined in the destination component instance
+  ///
+  /// @return isSourceLimitedToSelector
   @Schema(
       description =
           "is source instance limited to the selectors defined in the destination component instance")
@@ -547,11 +519,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the dependency
-   *
-   * @return dependency
-   */
+  /// Name of the dependency
+  ///
+  /// @return dependency
   @Schema(description = "Name of the dependency")
   @JsonProperty(value = JSON_PROPERTY_DEPENDENCY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -571,11 +541,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the target Component Instance
-   *
-   * @return targetComponentInstance
-   */
+  /// Name of the target Component Instance
+  ///
+  /// @return targetComponentInstance
   @Schema(description = "Name of the target Component Instance")
   @JsonProperty(value = JSON_PROPERTY_TARGET_COMPONENT_INSTANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -595,11 +563,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the target Component Instance Landing Zone (for future use)
-   *
-   * @return targetComponentInstanceLandingZone
-   */
+  /// Name of the target Component Instance Landing Zone (for future use)
+  ///
+  /// @return targetComponentInstanceLandingZone
   @Schema(description = "Name of the target Component Instance Landing Zone (for future use)")
   @JsonProperty(value = JSON_PROPERTY_TARGET_COMPONENT_INSTANCE_LANDING_ZONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -619,11 +585,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Generic target ? take into account all the instances of the target component
-   *
-   * @return isTargetAsComponent
-   */
+  /// Generic target ? take into account all the instances of the target component
+  ///
+  /// @return isTargetAsComponent
   @Schema(
       description = "Generic target ? take into account all the instances of the target component")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_AS_COMPONENT)
@@ -644,11 +608,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is the target instance limited to legacy on-premises systems
-   *
-   * @return isTargetLimitedToLegacyOnly
-   */
+  /// is the target instance limited to legacy on-premises systems
+  ///
+  /// @return isTargetLimitedToLegacyOnly
   @Schema(description = "is the target instance limited to legacy on-premises systems")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_LEGACY_ONLY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -668,11 +630,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instance limited to the cloud systems (non legacy mainly)
-   *
-   * @return isTargetLimitedToCloudOnly
-   */
+  /// is target instance limited to the cloud systems (non legacy mainly)
+  ///
+  /// @return isTargetLimitedToCloudOnly
   @Schema(description = "is target instance limited to the cloud systems (non legacy mainly)")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_CLOUD_ONLY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -691,11 +651,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the target service
-   *
-   * @return targetService
-   */
+  /// Name of the target service
+  ///
+  /// @return targetService
   @Schema(description = "Name of the target service")
   @JsonProperty(value = JSON_PROPERTY_TARGET_SERVICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -722,11 +680,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * List of targeted services
-   *
-   * @return targetServices
-   */
+  /// List of targeted services
+  ///
+  /// @return targetServices
   @Schema(description = "List of targeted services")
   @JsonProperty(value = JSON_PROPERTY_TARGET_SERVICES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -746,11 +702,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source namespace
-   *
-   * @return isTargetLimitedToSourceNamespace
-   */
+  /// is target instances limited to the source namespace
+  ///
+  /// @return isTargetLimitedToSourceNamespace
   @Schema(description = "is target instances limited to the source namespace")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_NAMESPACE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -771,11 +725,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source paas
-   *
-   * @return isTargetLimitedToSourcePaas
-   */
+  /// is target instances limited to the source paas
+  ///
+  /// @return isTargetLimitedToSourcePaas
   @Schema(description = "is target instances limited to the source paas")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_PAAS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -795,11 +747,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source security zone
-   *
-   * @return isTargetLimitedToSourceSecurityzone
-   */
+  /// is target instances limited to the source security zone
+  ///
+  /// @return isTargetLimitedToSourceSecurityzone
   @Schema(description = "is target instances limited to the source security zone")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_SECURITYZONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -820,11 +770,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source applicationphase
-   *
-   * @return isTargetLimitedToSourceApplicationphase
-   */
+  /// is target instances limited to the source applicationphase
+  ///
+  /// @return isTargetLimitedToSourceApplicationphase
   @Schema(description = "is target instances limited to the source applicationphase")
   @JsonProperty(
       value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_APPLICATIONPHASE,
@@ -849,11 +797,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source landing zone
-   *
-   * @return isTargetLimitedToSourceLandingzone
-   */
+  /// is target instances limited to the source landing zone
+  ///
+  /// @return isTargetLimitedToSourceLandingzone
   @Schema(description = "is target instances limited to the source landing zone")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_LANDINGZONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -874,11 +820,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source target
-   *
-   * @return isTargetLimitedToSourceTarget
-   */
+  /// is target instances limited to the source target
+  ///
+  /// @return isTargetLimitedToSourceTarget
   @Schema(description = "is target instances limited to the source target")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_TARGET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -898,11 +842,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source continent
-   *
-   * @return isTargetLimitedToSourceContinent
-   */
+  /// is target instances limited to the source continent
+  ///
+  /// @return isTargetLimitedToSourceContinent
   @Schema(description = "is target instances limited to the source continent")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_CONTINENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -923,11 +865,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * is target instances limited to the source macrophase
-   *
-   * @return isTargetLimitedToSourceMacrophase
-   */
+  /// is target instances limited to the source macrophase
+  ///
+  /// @return isTargetLimitedToSourceMacrophase
   @Schema(description = "is target instances limited to the source macrophase")
   @JsonProperty(value = JSON_PROPERTY_IS_TARGET_LIMITED_TO_SOURCE_MACROPHASE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -957,11 +897,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * List of filtering on sources
-   *
-   * @return sourcesSelectors
-   */
+  /// List of filtering on sources
+  ///
+  /// @return sourcesSelectors
   @Schema(description = "List of filtering on sources")
   @JsonProperty(value = JSON_PROPERTY_SOURCES_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -990,11 +928,9 @@ public class V1DependencyInstanceSpec {
     return this;
   }
 
-  /**
-   * List of filtering on targets
-   *
-   * @return targetsSelectors
-   */
+  /// List of filtering on targets
+  ///
+  /// @return targetsSelectors
   @Schema(description = "List of filtering on targets")
   @JsonProperty(value = JSON_PROPERTY_TARGETS_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1008,7 +944,7 @@ public class V1DependencyInstanceSpec {
     this.targetsSelectors = targetsSelectors;
   }
 
-  /** Return true if this v1.DependencyInstanceSpec object is equal to o. */
+  /// Return true if this v1.DependencyInstanceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1211,9 +1147,8 @@ public class V1DependencyInstanceSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

@@ -149,7 +149,7 @@ class CloudProtectedTargetsServiceTest {
       assertThat(body.getCloudProtectedTargets()).hasSize(1);
 
       @SuppressWarnings("unchecked")
-      Map<String, Object> entry = (Map<String, Object>) body.getCloudProtectedTargets().get(0);
+      Map<String, Object> entry = (Map<String, Object>) body.getCloudProtectedTargets().getFirst();
       assertThat(entry).containsEntry("name", "cloud-prod-dc");
       @SuppressWarnings("unchecked")
       List<String> cidr = (List<String>) entry.get("cidrs");
@@ -206,7 +206,7 @@ class CloudProtectedTargetsServiceTest {
       Provider azureProvider = createProvider("AZURE");
 
       Target cloudTargetNoFW =
-          createTarget("cloud-azure-dc", true, azureProvider, List.of("172.16.0.0/12"), null);
+          createTarget("cloud-azure-dc", true, azureProvider, List.of("172.16.0.0/12"), Set.of());
 
       ConcurrentHashMap<String, Target> repositoryData = new ConcurrentHashMap<>();
       repositoryData.put("cloud-azure-dc", cloudTargetNoFW);
@@ -250,7 +250,7 @@ class CloudProtectedTargetsServiceTest {
               "internal-data-center", true, internalProvider, List.of("172.16.0.0/12"), fwGroup3);
 
       Target invalidTarget2 =
-          createTarget("cloud-test-aws", true, awsProvider, List.of("10.50.0.0/16"), null);
+          createTarget("cloud-test-aws", true, awsProvider, List.of("10.50.0.0/16"), Set.of());
 
       Set<FirewallGroup> fwGroup5 = new HashSet<>();
       fwGroup5.add(createFirewallGroup("fw-on-premises"));
@@ -276,12 +276,11 @@ class CloudProtectedTargetsServiceTest {
       Set<String> returnedNames =
           new HashSet<>(
               body.getCloudProtectedTargets().stream()
-                  .map(
-                      (Object t) -> {
-                        @SuppressWarnings("unchecked")
-                        Map<String, Object> entry = (Map<String, Object>) t;
-                        return (String) entry.get("name");
-                      })
+                  .map((Object t) -> {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> entry = (Map<String, Object>) t;
+                    return (String) entry.get("name");
+                  })
                   .toList());
 
       assertThat(returnedNames)

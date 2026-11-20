@@ -9,29 +9,28 @@ import io.smallrye.mutiny.Uni;
 import jakarta.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
-/**
- * Abstraction over the graph engine. Implementations (in-memory, PostgreSQL, remote REST client)
- * live in {@code lib-graph-engine}; consumers only depend on this interface.
- */
+/// Abstraction over the graph engine. Implementations (in-memory, PostgreSQL, remote REST client)
+/// live in `lib-graph-engine`; consumers only depend on this interface.
 public interface GraphEngineService {
 
-  /** Maximum page size used when retrieving all edges for a scope (target, platform, etc.). */
+  /// Maximum page size used when retrieving all edges for a scope (target, platform, etc.).
   int MAX_EDGE_PAGE_SIZE = 4_000_000;
 
-  /** Build (or refresh) the graph for the given version. */
+  /// Build (or refresh) the graph for the given version.
   Uni<Void> init(String versionNumber);
 
-  /** Return the cached graph for the given version, or {@code null} if not yet built. */
+  /// @deprecated Return the cached graph for the given version, or `null` if not yet built.
   @Deprecated(since = "Connectivity Engine", forRemoval = true)
   @Nullable
   Graph getGraph(String versionNumber);
 
-  /** Returns {@code true} when a non-empty graph is cached for the version. */
+  /// Returns `true` when a non-empty graph is cached for the version.
   boolean isReady(String versionNumber);
 
-  /** Version numbers for which a graph is currently cached. */
+  /// Version numbers for which a graph is currently cached.
   Set<String> getAvailableVersionNumbers();
 
   Uni<List<Edge>> getGraphEdgesByTargets(
@@ -65,42 +64,41 @@ public interface GraphEngineService {
 
   Uni<GraphStatistics> getGraphStatistics(String versionString);
 
+  /// Counts edges for each dependency instance owned by the scope, including zero-link instances.
+  Uni<Map<String, Long>> getDependencyInstanceLinkCounts(String versionString, String scope);
+
   Uni<List<Edge>> getGraphEdges(String versionNumber, int page, int size, EdgeDirection direction);
 
-  /**
-   * Fetch all edges matching the given targets by paginating automatically. Returns all matching
-   * edges regardless of {@link #MAX_EDGE_PAGE_SIZE}.
-   */
+  /// Fetch all edges matching the given targets by paginating automatically. Returns all matching
+  /// edges regardless of [#MAX_EDGE_PAGE_SIZE].
   default List<Edge> getAllEdgesByTargets(
       String versionString, List<String> targets, EdgeDirection direction) {
     return fetchAllEdges(
         (page, size) -> getGraphEdgesByTargets(versionString, page, size, targets, direction));
   }
 
-  /** Fetch all edges matching the given platforms by paginating automatically. */
+  /// Fetch all edges matching the given platforms by paginating automatically.
   default List<Edge> getAllEdgesByPlatforms(
       String versionString, List<String> platforms, EdgeDirection direction) {
     return fetchAllEdges(
         (page, size) -> getGraphEdgesByPlatforms(versionString, page, size, platforms, direction));
   }
 
-  /** Fetch all edges matching the given landing zones by paginating automatically. */
+  /// Fetch all edges matching the given landing zones by paginating automatically.
   default List<Edge> getAllEdgesByLandingZones(
       String versionString, List<String> landingZones, EdgeDirection direction) {
-    return fetchAllEdges(
-        (page, size) ->
-            getGraphEdgesByLandingZones(versionString, page, size, landingZones, direction));
+    return fetchAllEdges((page, size) ->
+        getGraphEdgesByLandingZones(versionString, page, size, landingZones, direction));
   }
 
-  /** Fetch all edges matching the given node IDs by paginating automatically. */
+  /// Fetch all edges matching the given node IDs by paginating automatically.
   default List<Edge> getAllEdgesByNodeIds(
       String versionString, List<String> sourceNodeIds, List<String> destinationNodeIds) {
-    return fetchAllEdges(
-        (page, size) ->
-            getGraphEdgesByNodeIds(versionString, page, size, sourceNodeIds, destinationNodeIds));
+    return fetchAllEdges((page, size) ->
+        getGraphEdgesByNodeIds(versionString, page, size, sourceNodeIds, destinationNodeIds));
   }
 
-  /** Fetch all edges matching the scope by paginating automatically. */
+  /// Fetch all edges matching the scope by paginating automatically.
   default List<Edge> getAllEdgesByScope(String versionString, String scope) {
     return fetchAllEdges((page, size) -> getGraphEdgesByScope(versionString, page, size, scope));
   }

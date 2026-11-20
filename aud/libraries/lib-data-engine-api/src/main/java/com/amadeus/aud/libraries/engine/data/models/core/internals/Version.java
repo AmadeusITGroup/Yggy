@@ -8,8 +8,6 @@ import com.amadeus.aud.libraries.engine.data.repositories.core.db.AccessRightsEn
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ApplicationIdsRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ApplicationPhasesRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.AutomaticTemplateInstancesRepository;
-import com.amadeus.aud.libraries.engine.data.repositories.core.db.BlackListedCIDRsRepository;
-import com.amadeus.aud.libraries.engine.data.repositories.core.db.BlackListedURLsRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.BlacklistsRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.BlockedPortsRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ComponentInstancesRepository;
@@ -19,6 +17,7 @@ import com.amadeus.aud.libraries.engine.data.repositories.core.db.ConnectionAppr
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ConnectionPhasesRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ConnectionsRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ContinentsRepository;
+import com.amadeus.aud.libraries.engine.data.repositories.core.db.CustomResourceDefinitionsRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.DependenciesRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.DependencyInstancesRepository;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.FirewallGroupsRepository;
@@ -47,8 +46,6 @@ import com.amadeus.aud.libraries.engine.data.repositories.core.db.ZoneTypesRepos
 import com.amadeus.aud.libraries.models.core.db.ApplicationId;
 import com.amadeus.aud.libraries.models.core.db.ApplicationPhase;
 import com.amadeus.aud.libraries.models.core.db.AutomaticTemplateInstance;
-import com.amadeus.aud.libraries.models.core.db.BlackListedCIDR;
-import com.amadeus.aud.libraries.models.core.db.BlackListedURL;
 import com.amadeus.aud.libraries.models.core.db.Blacklist;
 import com.amadeus.aud.libraries.models.core.db.BlockedPort;
 import com.amadeus.aud.libraries.models.core.db.Component;
@@ -58,6 +55,7 @@ import com.amadeus.aud.libraries.models.core.db.ConnectionApprovalComponentSkip;
 import com.amadeus.aud.libraries.models.core.db.ConnectionApprovalScopeSkip;
 import com.amadeus.aud.libraries.models.core.db.ConnectionPhase;
 import com.amadeus.aud.libraries.models.core.db.Continent;
+import com.amadeus.aud.libraries.models.core.db.CustomResourceDefinition;
 import com.amadeus.aud.libraries.models.core.db.Dependency;
 import com.amadeus.aud.libraries.models.core.db.DependencyInstance;
 import com.amadeus.aud.libraries.models.core.db.FirewallGroup;
@@ -262,22 +260,6 @@ public class Version {
     addRepository(blacklistsRepository);
   }
 
-  public BlackListedURLsRepository getBlackListedURLsRepository() {
-    return (BlackListedURLsRepository) getRepository(BlackListedURL.class);
-  }
-
-  public void setBlackListedURLsRepository(BlackListedURLsRepository blackListedURLsRepository) {
-    addRepository(blackListedURLsRepository);
-  }
-
-  public BlackListedCIDRsRepository getBlackListedCIDRsRepository() {
-    return (BlackListedCIDRsRepository) getRepository(BlackListedCIDR.class);
-  }
-
-  public void setBlackListedCIDRsRepository(BlackListedCIDRsRepository blackListedCIDRsRepository) {
-    addRepository(blackListedCIDRsRepository);
-  }
-
   public BlockedPortsRepository getBlockedPortsRepository() {
     return (BlockedPortsRepository) getRepository(BlockedPort.class);
   }
@@ -346,6 +328,15 @@ public class Version {
 
   public void setContinentsRepository(ContinentsRepository continentsRepository) {
     addRepository(continentsRepository);
+  }
+
+  public CustomResourceDefinitionsRepository getCustomResourceDefinitionsRepository() {
+    return (CustomResourceDefinitionsRepository) getRepository(CustomResourceDefinition.class);
+  }
+
+  public void setCustomResourceDefinitionsRepository(
+      CustomResourceDefinitionsRepository customResourceDefinitionsRepository) {
+    addRepository(customResourceDefinitionsRepository);
   }
 
   public DependenciesRepository getDependenciesRepository() {

@@ -124,12 +124,11 @@ public class ObjectByIdResource {
     return audService
         .getVersion(versionId)
         .onItem()
-        .transformToUni(
-            version ->
-                this.objectByIdService
-                    .getObjectByIdResponse(version, objectType, id, rawData)
-                    .onItem()
-                    .transform(response -> Response.ok(response).build()));
+        .transformToUni(version ->
+            this.objectByIdService
+                .getObjectByIdResponse(version, objectType, id, rawData)
+                .onItem()
+                .transform(response -> Response.ok(response).build()));
   }
 
   @GET
@@ -204,7 +203,8 @@ public class ObjectByIdResource {
             description =
                 """
                 Connectivity direction. Supported values are both, in, and out. \
-                Directional filtering only applies to source/target-bound object types.""",
+                Directional filtering only applies to source/target-bound object types.\
+                """,
             in = ParameterIn.QUERY,
             schema =
                 @Schema(
@@ -233,13 +233,12 @@ public class ObjectByIdResource {
     return audService
         .getVersion(versionId)
         .onItem()
-        .transformToUni(
-            version ->
-                this.connectivityDetailService
-                    .getConnectivityDetailResponse(
-                        version, objectType, id, direction, pci, pageNum, pageSize)
-                    .onItem()
-                    .transform(response -> Response.ok(response).build()));
+        .transformToUni(version ->
+            this.connectivityDetailService
+                .getConnectivityDetailResponse(
+                    version, objectType, id, direction, pci, pageNum, pageSize)
+                .onItem()
+                .transform(response -> Response.ok(response).build()));
   }
 
   @GET
@@ -265,31 +264,31 @@ public class ObjectByIdResource {
                             }),
                     example =
                         """
-            {
-              "data": {
-                "direct": {
-                  "componentinstances": [
-                    {
-                      "id": "External URLs for 1AE2E", "scope": "1AE2E", "name": "External URLs for 1AE2E"
-                    }
-                  ],
-                  "roles": [
-                    {
-                      "id": "Application", "scope": "GlobalDefinitions", "name": "Application"
-                    }
-                  ],
-                  "scopereleasenotes": [
-                    {
-                      "id": "1AE2E***1.0.62", "scope": "1AE2E", "name": "1AE2E"
-                    }
-                  ]
-                },
-                "inherited": {
-                   "componentinstances": []
-                }
-              }
-            }
-            """)),
+                        {
+                          "data": {
+                            "direct": {
+                              "componentinstances": [
+                                {
+                                  "id": "External URLs for 1AE2E", "scope": "1AE2E", "name": "External URLs for 1AE2E"
+                                }
+                              ],
+                              "roles": [
+                                {
+                                  "id": "Application", "scope": "GlobalDefinitions", "name": "Application"
+                                }
+                              ],
+                              "scopereleasenotes": [
+                                {
+                                  "id": "1AE2E***1.0.62", "scope": "1AE2E", "name": "1AE2E"
+                                }
+                              ]
+                            },
+                            "inherited": {
+                               "componentinstances": []
+                            }
+                          }
+                        }
+                        """)),
         @APIResponse(responseCode = "401", ref = "#/components/responses/UnauthorizedError"),
         @APIResponse(responseCode = "403", ref = "#/components/responses/ForbiddenError"),
         @APIResponse(responseCode = "404", ref = "#/components/responses/NotFoundError"),
@@ -325,20 +324,17 @@ public class ObjectByIdResource {
     return audService
         .getVersion(versionId)
         .onItem()
-        .transformToUni(
-            version ->
-                this.referencesService
-                    .getReferences(version, objectType, id)
-                    .onItem()
-                    .transform(
-                        refs ->
-                            Response.ok(
-                                    new com.amadeus.aud.libraries.backend.models.v2.Response<>(
-                                        refs,
-                                        new Metadata()
-                                            .withInitialColumns(
-                                                List.of("Name", "Scope", "Description"))))
-                                .build()));
+        .transformToUni(version ->
+            this.referencesService
+                .getReferences(version, objectType, id)
+                .onItem()
+                .transform(refs ->
+                    Response.ok(
+                            new com.amadeus.aud.libraries.backend.models.v2.Response<>(
+                                refs,
+                                new Metadata()
+                                    .withInitialColumns(List.of("Name", "Scope", "Description"))))
+                        .build()));
   }
 
   @GET
@@ -366,61 +362,61 @@ public class ObjectByIdResource {
                             }),
                     example =
                         """
-                        {
-                            "data": {
-                                "breakdowns": {
-                                    "continent": [
-                                        {
-                                            "count": 10,
-                                            "name": "Europe"
-                                        }
-                                    ],
-                                    "landingZone": [
-                                        {
-                                            "count": 1,
-                                            "name": "LZ-1"
-                                        },
-                                        {
-                                            "count": 4,
-                                            "name": "LZ-2"
-                                        }
-                                    ],
-                                    "macrophase": [
-                                        {
-                                            "count": 3,
-                                            "name": "PRD"
-                                        }
-                                    ],
-                                    "namespace": [
-                                        {
-                                            "count": 2,
-                                            "name": "NS-1"
-                                        }
-                                    ],
-                                    "paas": [
-                                        {
-                                            "count": 5,
-                                            "name": "PS-1"
-                                        }
-                                    ],
-                                    "securityZone": [
-                                        {
-                                            "count": 10,
-                                            "name": "N/A"
-                                        }
-                                    ],
-                                    "target": [
-                                        {
-                                            "count": 5,
-                                            "name": "TG-1"
-                                        }
-                                    ]
+                            {
+                                "data": {
+                                    "breakdowns": {
+                                        "continent": [
+                                            {
+                                                "count": 10,
+                                                "name": "Europe"
+                                            }
+                                        ],
+                                        "landingZone": [
+                                            {
+                                                "count": 1,
+                                                "name": "LZ-1"
+                                            },
+                                            {
+                                                "count": 4,
+                                                "name": "LZ-2"
+                                            }
+                                        ],
+                                        "macrophase": [
+                                            {
+                                                "count": 3,
+                                                "name": "PRD"
+                                            }
+                                        ],
+                                        "namespace": [
+                                            {
+                                                "count": 2,
+                                                "name": "NS-1"
+                                            }
+                                        ],
+                                        "paas": [
+                                            {
+                                                "count": 5,
+                                                "name": "PS-1"
+                                            }
+                                        ],
+                                        "securityZone": [
+                                            {
+                                                "count": 10,
+                                                "name": "N/A"
+                                            }
+                                        ],
+                                        "target": [
+                                            {
+                                                "count": 5,
+                                                "name": "TG-1"
+                                            }
+                                        ]
+                                    },
+                                    "total": 15
                                 },
-                                "total": 15
-                            },
-                            "metadata": {}
-                        }
-                    """)),
+                                "metadata": {}
+                            }
+                        """)),
         @APIResponse(
             responseCode = "400",
             description = "Bad request - invalid parameter values",
@@ -466,17 +462,14 @@ public class ObjectByIdResource {
     return audService
         .getVersion(versionId)
         .onItem()
-        .transformToUni(
-            version ->
-                this.instanceRepartitionService
-                    .getInstanceRepartition(
-                        version, ObjectTypeListNamesEnum.COMPONENTS, id, selector)
-                    .onItem()
-                    .transform(
-                        repartition ->
-                            Response.ok(
-                                    new com.amadeus.aud.libraries.backend.models.v2.Response<>(
-                                        repartition, new Metadata()))
-                                .build()));
+        .transformToUni(version ->
+            this.instanceRepartitionService
+                .getInstanceRepartition(version, ObjectTypeListNamesEnum.COMPONENTS, id, selector)
+                .onItem()
+                .transform(repartition ->
+                    Response.ok(
+                            new com.amadeus.aud.libraries.backend.models.v2.Response<>(
+                                repartition, new Metadata()))
+                        .build()));
   }
 }

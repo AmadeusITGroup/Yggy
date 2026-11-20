@@ -15,6 +15,7 @@ import com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection;
 import io.smallrye.mutiny.Uni;
 import jakarta.ws.rs.core.Response;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,13 +24,11 @@ import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * Every method under test dispatches through {@code Infrastructure.getDefaultWorkerPool()}, which
- * is shared across the whole JVM, and {@code isReady} deliberately reports {@code false} for any
- * failure. Run serially: under concurrent execution a saturated pool surfaces here as an
- * unexplained {@code false} rather than as a timeout. Same reason the service tests in
- * service-http-apis are annotated this way.
- */
+/// Every method under test dispatches through `Infrastructure.getDefaultWorkerPool()`, which is
+/// shared across the whole JVM, and `isReady` deliberately reports `false` for any failure. Run
+/// serially: under concurrent execution a saturated pool surfaces here as an unexplained `false`
+/// rather than as a timeout. Same reason the service tests in service-http-apis are annotated this
+/// way.
 @ExtendWith(MockitoExtension.class)
 @Execution(ExecutionMode.SAME_THREAD)
 class GraphEngineRemoteServiceTest {
@@ -224,11 +223,10 @@ class GraphEngineRemoteServiceTest {
             eq("1.0.0"),
             eq(0),
             eq(100),
-            org.mockito.ArgumentMatchers.argThat(
-                req ->
-                    req != null
-                        && List.of("src").equals(req.getSourceNodeIds())
-                        && List.of("dst").equals(req.getDestinationNodeIds()))))
+            org.mockito.ArgumentMatchers.argThat(req ->
+                req != null
+                    && List.of("src").equals(req.getSourceNodeIds())
+                    && List.of("dst").equals(req.getDestinationNodeIds()))))
         .thenReturn(Uni.createFrom().item(edges));
     when(graphEngineClient.getGraphStatistics("1.0.0"))
         .thenReturn(Uni.createFrom().item(statistics));
@@ -259,6 +257,31 @@ class GraphEngineRemoteServiceTest {
                 .indefinitely())
         .isEqualTo(edges);
     assertThat(sut.getGraphStatistics("1.0.0").await().indefinitely()).isEqualTo(statistics);
+  }
+
+  @Test
+  void delegatesDependencyInstanceLinkCountsWithoutTransferringEdges() {
+    GraphEngineRemoteService sut = new GraphEngineRemoteService(graphEngineClient);
+    Map<String, Long> expected = Map.of("lz***dependency", 3_000_000_000L, "lz***unused", 0L);
+    when(graphEngineClient.getDependencyInstanceLinkCounts("1.0.0", "scope"))
+        .thenReturn(Uni.createFrom().item(expected));
+
+    assertThat(sut.getDependencyInstanceLinkCounts("1.0.0", "scope").await().indefinitely())
+        .isEqualTo(expected);
+  }
+
+  @Test
+  void dependencyInstanceLinkCountsPropagateRemoteFailures() {
+    GraphEngineRemoteService sut =
+        new GraphEngineRemoteService(
+            graphEngineClient, GraphEngineRemoteService.RetryConfig.NO_RETRY);
+    RuntimeException failure = new RuntimeException("counts unavailable");
+    when(graphEngineClient.getDependencyInstanceLinkCounts("1.0.0", "scope"))
+        .thenReturn(Uni.createFrom().failure(failure));
+
+    assertThatThrownBy(
+            () -> sut.getDependencyInstanceLinkCounts("1.0.0", "scope").await().indefinitely())
+        .isSameAs(failure);
   }
 
   @Test

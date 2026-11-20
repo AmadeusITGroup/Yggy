@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ZoneInstance specification */
+/// ZoneInstance specification
 @Schema(description = "ZoneInstance specification")
 @JsonPropertyOrder({
   V1ZoneInstanceSpec.JSON_PROPERTY_ZONE_TYPE,
@@ -33,11 +33,9 @@ public class V1ZoneInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of Zone Type
-   *
-   * @return zoneType
-   */
+  /// Name of Zone Type
+  ///
+  /// @return zoneType
   @NotNull
   @Schema(required = true, description = "Name of Zone Type")
   @JsonProperty(value = JSON_PROPERTY_ZONE_TYPE, required = true)
@@ -57,11 +55,9 @@ public class V1ZoneInstanceSpec {
     return this;
   }
 
-  /**
-   * Create or not an NSG on Azure (for technical zone only)
-   *
-   * @return isNSGNeeded
-   */
+  /// Create or not an NSG on Azure (for technical zone only)
+  ///
+  /// @return isNSGNeeded
   @Schema(description = "Create or not an NSG on Azure (for technical zone only)")
   @JsonProperty(value = JSON_PROPERTY_IS_N_S_G_NEEDED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -80,11 +76,9 @@ public class V1ZoneInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the firewall Group
-   *
-   * @return firewallGroup
-   */
+  /// Name of the firewall Group
+  ///
+  /// @return firewallGroup
   @Schema(description = "Name of the firewall Group")
   @JsonProperty(value = JSON_PROPERTY_FIREWALL_GROUP)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -98,7 +92,7 @@ public class V1ZoneInstanceSpec {
     this.firewallGroup = firewallGroup;
   }
 
-  /** Return true if this v1.ZoneInstanceSpec object is equal to o. */
+  /// Return true if this v1.ZoneInstanceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -129,9 +123,8 @@ public class V1ZoneInstanceSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

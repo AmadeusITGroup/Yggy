@@ -4,8 +4,6 @@ import com.amadeus.aud.libraries.backend.models.AbstractBaseMixin;
 import com.amadeus.aud.libraries.models.core.db.ApplicationId;
 import com.amadeus.aud.libraries.models.core.db.ApplicationPhase;
 import com.amadeus.aud.libraries.models.core.db.AutomaticTemplateInstance;
-import com.amadeus.aud.libraries.models.core.db.BlackListedCIDR;
-import com.amadeus.aud.libraries.models.core.db.BlackListedURL;
 import com.amadeus.aud.libraries.models.core.db.Blacklist;
 import com.amadeus.aud.libraries.models.core.db.BlockedPort;
 import com.amadeus.aud.libraries.models.core.db.Component;
@@ -15,6 +13,7 @@ import com.amadeus.aud.libraries.models.core.db.ConnectionApprovalComponentSkip;
 import com.amadeus.aud.libraries.models.core.db.ConnectionApprovalScopeSkip;
 import com.amadeus.aud.libraries.models.core.db.ConnectionPhase;
 import com.amadeus.aud.libraries.models.core.db.Continent;
+import com.amadeus.aud.libraries.models.core.db.CustomResourceDefinition;
 import com.amadeus.aud.libraries.models.core.db.Dependency;
 import com.amadeus.aud.libraries.models.core.db.DependencyInstance;
 import com.amadeus.aud.libraries.models.core.db.FirewallGroup;
@@ -93,12 +92,6 @@ public interface ScopeMixin extends AbstractBaseMixin<V1Scope> {
 
   @JsonIgnore
   Set<Blacklist> getBlacklists();
-
-  @JsonIgnore
-  Set<BlackListedURL> getBlackListedURLs();
-
-  @JsonIgnore
-  Set<BlackListedCIDR> getBlackListedCIDRs();
 
   @JsonIgnore
   Set<BlockedPort> getBlockedPorts();
@@ -198,4 +191,7 @@ public interface ScopeMixin extends AbstractBaseMixin<V1Scope> {
 
   @JsonIgnore
   Set<ScopeReleaseNote> getScopeReleaseNotes();
+
+  @JsonIgnore
+  Set<CustomResourceDefinition> getCustomResourceDefinitions();
 }

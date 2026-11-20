@@ -12,8 +12,8 @@
   <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <unittests.instruction.coverage>0.60</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.60</unittests.branch.coverage>
+    <unittests.instruction.coverage>0.96</unittests.instruction.coverage>
+    <unittests.branch.coverage>0.93</unittests.branch.coverage>
   </properties>
 
   <dependencies>

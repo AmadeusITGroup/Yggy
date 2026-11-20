@@ -21,10 +21,8 @@ import java.util.List;
 import java.util.Map;
 import javax.sql.DataSource;
 
-/**
- * Handles PostgreSQL CSV COPY operations for bulk node inserts. Extracted from {@link
- * PostgresNodeRepository} to reduce class coupling (S1200).
- */
+/// Handles PostgreSQL CSV COPY operations for bulk node inserts. Extracted from
+/// [PostgresNodeRepository] to reduce class coupling (S1200).
 final class PostgresNodeCopyWriter {
 
   private static final int COPY_ESTIMATED_CHARS_PER_NODE = 50;
@@ -34,15 +32,13 @@ final class PostgresNodeCopyWriter {
     // utility class
   }
 
-  /**
-   * Ultra-high-performance batch insert for nodes using PostgreSQL COPY.
-   *
-   * @param dataSource the JDBC data source
-   * @param versionRank the version rank to tag inserted nodes with
-   * @param nodes the nodes to insert
-   * @param copyManagerFactory factory to create a CopyManager from a BaseConnection
-   * @return mapping from ComponentInstance to generated database ID
-   */
+  /// Ultra-high-performance batch insert for nodes using PostgreSQL COPY.
+  ///
+  /// @param dataSource the JDBC data source
+  /// @param versionRank the version rank to tag inserted nodes with
+  /// @param nodes the nodes to insert
+  /// @param copyManagerFactory factory to create a CopyManager from a BaseConnection
+  /// @return mapping from ComponentInstance to generated database ID
   static Map<ComponentInstance, Long> batchInsertNodesCopy(
       DataSource dataSource,
       int versionRank,
@@ -61,8 +57,9 @@ final class PostgresNodeCopyWriter {
 
       String copySQL =
           """
-                    COPY nodes (componentinstanceid, landingzonename, platformname,\
-                     targetname, scopeName, added_in_version_rank) FROM STDIN WITH (FORMAT CSV)""";
+          COPY nodes (componentinstanceid, landingzonename, platformname,\
+           targetname, scopeName, added_in_version_rank) FROM STDIN WITH (FORMAT CSV)\
+          """;
 
       org.postgresql.copy.CopyManager copyManager =
           copyManagerFactory.create((org.postgresql.core.BaseConnection) unwrappedConnection);
@@ -145,10 +142,8 @@ final class PostgresNodeCopyWriter {
     return nodeIdMap;
   }
 
-  /**
-   * Executes a PostgreSQL COPY CSV operation, streaming node data in chunks and verifying the
-   * inserted row count.
-   */
+  /// Executes a PostgreSQL COPY CSV operation, streaming node data in chunks and verifying the
+  /// inserted row count.
   private static void executeCsvCopyOperation(
       org.postgresql.copy.CopyManager copyManager,
       String copySQL,
@@ -170,8 +165,9 @@ final class PostgresNodeCopyWriter {
         throw new GraphSaveException(
             String.format(
                 """
-                                COPY node row count mismatch for version rank %d: expected %d, got %d. \
-                                Possible data corruption or driver error.""",
+                COPY node row count mismatch for version rank %d: expected %d, got %d. \
+                Possible data corruption or driver error.\
+                """,
                 versionRank, expectedRowCount, copiedRows));
       }
     } catch (SQLException | GraphSaveException e) {
@@ -180,7 +176,7 @@ final class PostgresNodeCopyWriter {
     }
   }
 
-  /** Functional interface for CopyManager creation (allows test mocking). */
+  /// Functional interface for CopyManager creation (allows test mocking).
   @FunctionalInterface
   interface CopyManagerFactory {
     org.postgresql.copy.CopyManager create(org.postgresql.core.BaseConnection connection)

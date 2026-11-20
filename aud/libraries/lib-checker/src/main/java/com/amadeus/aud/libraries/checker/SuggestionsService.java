@@ -13,15 +13,13 @@ public final class SuggestionsService {
     this.distance = new LevenshteinDistance(LEVENSHTEIN_DISTANCE_THRESHOLD);
   }
 
-  /**
-   * Find typo suggestions for an invalid reference.
-   *
-   * <p>This returns the first N matching suggestions, not the best N, as a performance
-   * optimization. Since this only runs on errors, early termination avoids computing Levenshtein
-   * distance for all values.
-   *
-   * <p>Beware: this can be slow, but it's only paid on errors
-   */
+  /// Find typo suggestions for an invalid reference.
+  ///
+  /// This returns the first N matching suggestions, not the best N, as a performance optimization.
+  /// Since this only runs on errors, early termination avoids computing Levenshtein distance for
+  /// all values.
+  ///
+  /// Beware: this can be slow, but it's only paid on errors
   public List<String> suggestions(String text, Iterable<String> knownValues) {
     List<String> typoSuggestions = new ArrayList<>();
     for (String value : knownValues) {

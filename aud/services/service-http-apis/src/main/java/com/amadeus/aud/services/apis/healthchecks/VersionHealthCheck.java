@@ -40,7 +40,7 @@ public class VersionHealthCheck implements HealthCheck {
         return dataReady.build();
       }
       return getDownResponse(dataReady);
-    } catch (TimeoutException e) {
+    } catch (TimeoutException _) {
       return getDownResponse(dataReady);
     } catch (Exception e) {
       Log.errorf(e, "Exception in calling VersionHealthCheck");

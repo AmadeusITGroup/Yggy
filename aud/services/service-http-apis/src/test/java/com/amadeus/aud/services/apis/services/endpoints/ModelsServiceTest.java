@@ -140,20 +140,16 @@ class ModelsServiceTest {
     @ValueSource(ints = {0, -1})
     @DisplayName("should throw BadRequestException for non-positive limit")
     void shouldThrowForNonPositiveLimit(int limit) {
-      assertThatThrownBy(
-              () ->
-                  service.getResponse(
-                      version, "application", Collections.emptyList(), uriInfo, limit))
+      assertThatThrownBy(() ->
+              service.getResponse(version, "application", Collections.emptyList(), uriInfo, limit))
           .isInstanceOf(BadRequestException.class);
     }
 
     @Test
     @DisplayName("should throw ServiceUnavailableException for a null version")
     void shouldThrowForNullVersion() {
-      assertThatThrownBy(
-              () ->
-                  service.generateResponse(
-                      null, "application", Collections.emptyList(), uriInfo, 10))
+      assertThatThrownBy(() ->
+              service.generateResponse(null, "application", Collections.emptyList(), uriInfo, 10))
           .isInstanceOf(ServiceUnavailableException.class);
     }
 
@@ -168,10 +164,8 @@ class ModelsServiceTest {
       when(version.getRepository("populated")).thenReturn(populatedRepository);
       when(version.getRepository("empty")).thenReturn(emptyRepository);
 
-      assertThatThrownBy(
-              () ->
-                  service.generateResponse(
-                      version, "unknown", Collections.emptyList(), uriInfo, 10))
+      assertThatThrownBy(() ->
+              service.generateResponse(version, "unknown", Collections.emptyList(), uriInfo, 10))
           .isInstanceOf(NotFoundException.class)
           .hasMessageContaining("Unknown object type")
           .hasMessageContaining("\"type\":\"empty\"")
@@ -266,12 +260,11 @@ class ModelsServiceTest {
 
       assertThat(values)
           .singleElement()
-          .satisfies(
-              (JsonNode node) -> {
-                assertThat(node.properties()).hasSize(1);
-                assertThat(node.get("name").asText()).isEqualTo("Alpha Application");
-                assertThat(node.has("missing")).isFalse();
-              });
+          .satisfies((JsonNode node) -> {
+            assertThat(node.properties()).hasSize(1);
+            assertThat(node.get("name").asText()).isEqualTo("Alpha Application");
+            assertThat(node.has("missing")).isFalse();
+          });
     }
 
     @Test

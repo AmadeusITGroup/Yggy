@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Rule to open security for Service Tags */
+/// Rule to open security for Service Tags
 @Schema(description = "Rule to open security for Service Tags")
 @JsonPropertyOrder({
   RuleOpenServiceTags.JSON_PROPERTY_NAME,
@@ -43,11 +43,9 @@ public class RuleOpenServiceTags {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -67,11 +65,9 @@ public class RuleOpenServiceTags {
     return this;
   }
 
-  /**
-   * Get serviceTag
-   *
-   * @return serviceTag
-   */
+  /// Get serviceTag
+  ///
+  /// @return serviceTag
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_SERVICE_TAG, required = true)
@@ -99,11 +95,9 @@ public class RuleOpenServiceTags {
     return this;
   }
 
-  /**
-   * Get ports
-   *
-   * @return ports
-   */
+  /// Get ports
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -123,11 +117,9 @@ public class RuleOpenServiceTags {
     return this;
   }
 
-  /**
-   * Get protocol
-   *
-   * @return protocol
-   */
+  /// Get protocol
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -155,11 +147,9 @@ public class RuleOpenServiceTags {
     return this;
   }
 
-  /**
-   * Get dstCidrs
-   *
-   * @return dstCidrs
-   */
+  /// Get dstCidrs
+  ///
+  /// @return dstCidrs
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_DST_CIDRS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -173,7 +163,7 @@ public class RuleOpenServiceTags {
     this.dstCidrs = dstCidrs;
   }
 
-  /** Return true if this RuleOpenServiceTags object is equal to o. */
+  /// Return true if this RuleOpenServiceTags object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -208,9 +198,8 @@ public class RuleOpenServiceTags {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

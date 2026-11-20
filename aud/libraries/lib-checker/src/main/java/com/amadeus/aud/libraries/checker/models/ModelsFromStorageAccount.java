@@ -19,15 +19,12 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * {@link Models} loaded from the latest AUD data, with the checked domains replaced by local data.
- *
- * <p>Deployment-specific data is added by {@link ModelsExtension} beans, see {@link
- * #loadLatestWithDomains}.
- *
- * <p>\@Unremovable, because used programmatically, and quarkus is eager to remove if from the jar
- * otherwise.
- */
+/// [Models] loaded from the latest AUD data, with the checked domains replaced by local data.
+///
+/// Deployment-specific data is added by [ModelsExtension] beans, see [#loadLatestWithDomains].
+///
+/// \@Unremovable, because used programmatically, and quarkus is eager to remove if from the jar
+/// otherwise.
 @Singleton
 @Unremovable
 public final class ModelsFromStorageAccount implements Models {
@@ -79,10 +76,8 @@ public final class ModelsFromStorageAccount implements Models {
     return found != null ? found : V1Scope.class;
   }
 
-  /**
-   * Loads the latest AUD data, replaces the elements of {@code domains} with {@code domainsData},
-   * then adds the elements of every {@link ModelsExtension}.
-   */
+  /// Loads the latest AUD data, replaces the elements of `domains` with `domainsData`, then adds
+  /// the elements of every [ModelsExtension].
   @Override
   public void loadLatestWithDomains(
       Set<String> domains, Map<Class<? extends ModelElement>, List<ModelElement>> domainsData) {
@@ -130,9 +125,9 @@ public final class ModelsFromStorageAccount implements Models {
         String scope = value.getMetadata().getScope();
         if (scope != null) {
           byScope
-              .computeIfAbsent(scope, (String k) -> new HashMap<>())
+              .computeIfAbsent(scope, (String _) -> new HashMap<>())
               .computeIfAbsent(
-                  entry.getKey(), (Class<? extends ModelElement> k) -> new ArrayList<>())
+                  entry.getKey(), (Class<? extends ModelElement> _) -> new ArrayList<>())
               .add(value);
         }
       }
@@ -237,13 +232,10 @@ public final class ModelsFromStorageAccount implements Models {
     return new ArrayList<>(scopeIndex().getOrDefault(domain.toString(), List.of()));
   }
 
-  /**
-   * Returns all elements grouped by scope, built on first use.
-   *
-   * <p>Rebuilt when the repository or its data map is replaced. In-place changes to the data map
-   * are not detected: the models are not modified once loading is done, and loading resets the
-   * index.
-   */
+  /// Returns all elements grouped by scope, built on first use.
+  ///
+  /// Rebuilt when the repository or its data map is replaced. In-place changes to the data map are
+  /// not detected: the models are not modified once loading is done, and loading resets the index.
   private synchronized Map<String, List<ModelElement>> scopeIndex() {
     ConcurrentMap<Class<? extends ModelElement>, List<? extends ModelElement>> data =
         this.repository.getData();
@@ -253,7 +245,7 @@ public final class ModelsFromStorageAccount implements Models {
         for (ModelElement item : modelElements) {
           String scope = item.getMetadata().getScope();
           if (scope != null) {
-            index.computeIfAbsent(scope, (String s) -> new ArrayList<>()).add(item);
+            index.computeIfAbsent(scope, (String _) -> new ArrayList<>()).add(item);
           }
         }
       }
@@ -268,7 +260,7 @@ public final class ModelsFromStorageAccount implements Models {
     return repository;
   }
 
-  /** Names of the elements of the domain type: {@code V1Scope}, unless an extension changes it. */
+  /// Names of the elements of the domain type: `V1Scope`, unless an extension changes it.
   @Override
   public List<String> allDomainNames() {
     List<String> list = new ArrayList<>();

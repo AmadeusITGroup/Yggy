@@ -12,22 +12,18 @@ public record DeviceTypeGroup(
     @JsonProperty("device_type") String deviceType,
     @JsonProperty("device_names") List<String> deviceNames) {
 
-  /**
-   * Groups a flat list of {@link SecurityLayerResult} by device type, sorting names
-   * case-insensitively within each group. Device types are ordered alphabetically.
-   */
+  /// Groups a flat list of [SecurityLayerResult] by device type, sorting names case-insensitively
+  /// within each group. Device types are ordered alphabetically.
   public static List<DeviceTypeGroup> fromSecurityLayers(List<SecurityLayerResult> layers) {
     Map<String, List<String>> grouped = new TreeMap<>();
     for (SecurityLayerResult r : layers) {
-      grouped.computeIfAbsent(r.deviceType(), k -> new ArrayList<>()).add(r.deviceName());
+      grouped.computeIfAbsent(r.deviceType(), _ -> new ArrayList<>()).add(r.deviceName());
     }
     return toGroups(grouped);
   }
 
-  /**
-   * Groups a raw device list (device_type + name) by device type, filtering out entries without a
-   * name, sorting names case-insensitively. Null input returns null.
-   */
+  /// Groups a raw device list (device_type + name) by device type, filtering out entries without a
+  /// name, sorting names case-insensitively. Null input returns null.
   public static @Nullable List<DeviceTypeGroup> fromV1Devices(
       @Nullable List<? extends V1Device> devices) {
     if (devices == null) {
@@ -36,7 +32,7 @@ public record DeviceTypeGroup(
     Map<String, List<String>> grouped = new TreeMap<>();
     for (V1Device d : devices) {
       if (d != null && d.getName() != null) {
-        grouped.computeIfAbsent(d.getDeviceType(), k -> new ArrayList<>()).add(d.getName());
+        grouped.computeIfAbsent(d.getDeviceType(), _ -> new ArrayList<>()).add(d.getName());
       }
     }
     return toGroups(grouped);

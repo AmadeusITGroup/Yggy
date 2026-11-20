@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({
   SecurityRule.JSON_PROPERTY_NAME,
@@ -72,11 +72,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -96,11 +94,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get uid
-   *
-   * @return uid
-   */
+  /// Get uid
+  ///
+  /// @return uid
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_UID, required = true)
@@ -120,11 +116,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get scope
-   *
-   * @return scope
-   */
+  /// Get scope
+  ///
+  /// @return scope
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
@@ -144,11 +138,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get owner
-   *
-   * @return owner
-   */
+  /// Get owner
+  ///
+  /// @return owner
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_OWNER, required = true)
@@ -168,11 +160,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get dependencyInstanceName
-   *
-   * @return dependencyInstanceName
-   */
+  /// Get dependencyInstanceName
+  ///
+  /// @return dependencyInstanceName
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_DEPENDENCY_INSTANCE_NAME, required = true)
@@ -192,11 +182,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get dependencyInstanceHash
-   *
-   * @return dependencyInstanceHash
-   */
+  /// Get dependencyInstanceHash
+  ///
+  /// @return dependencyInstanceHash
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_DEPENDENCY_INSTANCE_HASH, required = true)
@@ -216,11 +204,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get dependencyInstanceId
-   *
-   * @return dependencyInstanceId
-   */
+  /// Get dependencyInstanceId
+  ///
+  /// @return dependencyInstanceId
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_DEPENDENCY_INSTANCE_ID, required = true)
@@ -240,11 +226,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get srcObjectGroup
-   *
-   * @return srcObjectGroup
-   */
+  /// Get srcObjectGroup
+  ///
+  /// @return srcObjectGroup
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -265,11 +249,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get dstObjectGroup
-   *
-   * @return dstObjectGroup
-   */
+  /// Get dstObjectGroup
+  ///
+  /// @return dstObjectGroup
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -298,11 +280,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get ports
-   *
-   * @return ports
-   */
+  /// Get ports
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -322,11 +302,9 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get protocol
-   *
-   * @return protocol
-   */
+  /// Get protocol
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -347,7 +325,7 @@ public class SecurityRule extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this SecurityRule object is equal to o. */
+  /// Return true if this SecurityRule object is equal to o.
   @Override
   public boolean equals(@jakarta.annotation.Nullable Object o) {
     if (this == o) {
@@ -414,9 +392,8 @@ public class SecurityRule extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

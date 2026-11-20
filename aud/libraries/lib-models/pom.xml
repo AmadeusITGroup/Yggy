@@ -12,32 +12,32 @@
   <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <!-- JVM 21: due to being a dependency in cli-checker -->
-    <maven.compiler.release>21</maven.compiler.release>
-
-    <unittests.instruction.coverage>0.12</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.11</unittests.branch.coverage>
+    <unittests.instruction.coverage>0.24</unittests.instruction.coverage>
+    <unittests.branch.coverage>0.22</unittests.branch.coverage>
 
     <java-uuid-generator.version>5.2.0</java-uuid-generator.version>
   </properties>
 
   <dependencies>
     <dependency>
-      <groupId>jakarta.annotation</groupId>
-      <artifactId>jakarta.annotation-api</artifactId>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-common</artifactId>
+      <version>${project.version}</version>
+      <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>jakarta.validation</groupId>
-      <artifactId>jakarta.validation-api</artifactId>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-yaml-model</artifactId>
+      <version>${project.version}</version>
     </dependency>
-    <dependency>
-      <groupId>jakarta.persistence</groupId>
-      <artifactId>jakarta.persistence-api</artifactId>
-    </dependency>
-
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-annotations</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>com.fasterxml.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-yaml</artifactId>
     </dependency>
 
     <dependency>
@@ -45,14 +45,10 @@
       <artifactId>jackson-datatype-jsr310</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.fasterxml.jackson.dataformat</groupId>
-      <artifactId>jackson-dataformat-yaml</artifactId>
-    </dependency>
-
-    <dependency>
-      <groupId>org.jboss.logging</groupId>
-      <artifactId>jboss-logging</artifactId>
-      <scope>provided</scope>
+      <groupId>com.fasterxml.uuid</groupId>
+      <artifactId>java-uuid-generator</artifactId>
+      <version>${java-uuid-generator.version}</version>
+      <scope>compile</scope>
     </dependency>
 
     <dependency>
@@ -61,20 +57,15 @@
     </dependency>
 
     <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-yaml-model</artifactId>
-      <version>${project.version}</version>
+      <groupId>com.networknt</groupId>
+      <artifactId>json-schema-validator</artifactId>
     </dependency>
+
     <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-common</artifactId>
-      <version>${project.version}</version>
-      <scope>compile</scope>
+      <groupId>commons-net</groupId>
+      <artifactId>commons-net</artifactId>
     </dependency>
-    <dependency>
-      <groupId>org.hibernate.orm</groupId>
-      <artifactId>hibernate-core</artifactId>
-    </dependency>
+
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-core</artifactId>
@@ -84,14 +75,25 @@
       <artifactId>quarkus-hibernate-orm-panache</artifactId>
     </dependency>
     <dependency>
-      <groupId>commons-net</groupId>
-      <artifactId>commons-net</artifactId>
+      <groupId>jakarta.annotation</groupId>
+      <artifactId>jakarta.annotation-api</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.fasterxml.uuid</groupId>
-      <artifactId>java-uuid-generator</artifactId>
-      <version>${java-uuid-generator.version}</version>
-      <scope>compile</scope>
+      <groupId>jakarta.persistence</groupId>
+      <artifactId>jakarta.persistence-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.validation</groupId>
+      <artifactId>jakarta.validation-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jboss.logging</groupId>
+      <artifactId>jboss-logging</artifactId>
+      <scope>provided</scope>
     </dependency>
   </dependencies>
   <build>

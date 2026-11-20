@@ -271,27 +271,25 @@ class AudOpenReportServiceTest {
 
       assertThat(rule.getSrcObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract srcOg) -> {
-                assertThat(srcOg.getName()).isEqualTo("src-object-group");
-                assertThat(srcOg.getUid()).isEqualTo("src-uid");
-                assertThat(srcOg.getZoneType()).isEqualTo("internal");
-                assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(srcOg.getEndpoints()).hasSize(1);
-                assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract srcOg) -> {
+            assertThat(srcOg.getName()).isEqualTo("src-object-group");
+            assertThat(srcOg.getUid()).isEqualTo("src-uid");
+            assertThat(srcOg.getZoneType()).isEqualTo("internal");
+            assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(srcOg.getEndpoints()).hasSize(1);
+            assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
 
       assertThat(rule.getDstObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract dstOg) -> {
-                assertThat(dstOg.getName()).isEqualTo("dst-object-group");
-                assertThat(dstOg.getUid()).isEqualTo("dst-uid");
-                assertThat(dstOg.getZoneType()).isEqualTo("internal");
-                assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(dstOg.getEndpoints()).hasSize(1);
-                assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract dstOg) -> {
+            assertThat(dstOg.getName()).isEqualTo("dst-object-group");
+            assertThat(dstOg.getUid()).isEqualTo("dst-uid");
+            assertThat(dstOg.getZoneType()).isEqualTo("internal");
+            assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(dstOg.getEndpoints()).hasSize(1);
+            assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
     }
 
     @Test
@@ -384,27 +382,25 @@ class AudOpenReportServiceTest {
 
       assertThat(rule.getSrcObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract srcOg) -> {
-                assertThat(srcOg.getName()).isEqualTo("src-object-group");
-                assertThat(srcOg.getUid()).isEqualTo("src-uid");
-                assertThat(srcOg.getZoneType()).isEqualTo("internal");
-                assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(srcOg.getEndpoints()).hasSize(1);
-                assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract srcOg) -> {
+            assertThat(srcOg.getName()).isEqualTo("src-object-group");
+            assertThat(srcOg.getUid()).isEqualTo("src-uid");
+            assertThat(srcOg.getZoneType()).isEqualTo("internal");
+            assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(srcOg.getEndpoints()).hasSize(1);
+            assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
 
       assertThat(rule.getDstObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract dstOg) -> {
-                assertThat(dstOg.getName()).isEqualTo("dst-object-group");
-                assertThat(dstOg.getUid()).isEqualTo("dst-uid");
-                assertThat(dstOg.getZoneType()).isEqualTo("internal");
-                assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(dstOg.getEndpoints()).hasSize(1);
-                assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract dstOg) -> {
+            assertThat(dstOg.getName()).isEqualTo("dst-object-group");
+            assertThat(dstOg.getUid()).isEqualTo("dst-uid");
+            assertThat(dstOg.getZoneType()).isEqualTo("internal");
+            assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(dstOg.getEndpoints()).hasSize(1);
+            assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
     }
 
     @Test
@@ -489,27 +485,25 @@ class AudOpenReportServiceTest {
 
       assertThat(rule.getSrcObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract srcOg) -> {
-                assertThat(srcOg.getName()).isEqualTo("src-object-group");
-                assertThat(srcOg.getUid()).isEqualTo("src-uid");
-                assertThat(srcOg.getZoneType()).isEqualTo("internal");
-                assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(srcOg.getEndpoints()).hasSize(1);
-                assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract srcOg) -> {
+            assertThat(srcOg.getName()).isEqualTo("src-object-group");
+            assertThat(srcOg.getUid()).isEqualTo("src-uid");
+            assertThat(srcOg.getZoneType()).isEqualTo("internal");
+            assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(srcOg.getEndpoints()).hasSize(1);
+            assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
 
       assertThat(rule.getDstObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract dstOg) -> {
-                assertThat(dstOg.getName()).isEqualTo("dst-object-group");
-                assertThat(dstOg.getUid()).isEqualTo("dst-uid");
-                assertThat(dstOg.getZoneType()).isEqualTo("internal");
-                assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(dstOg.getEndpoints()).hasSize(1);
-                assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract dstOg) -> {
+            assertThat(dstOg.getName()).isEqualTo("dst-object-group");
+            assertThat(dstOg.getUid()).isEqualTo("dst-uid");
+            assertThat(dstOg.getZoneType()).isEqualTo("internal");
+            assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(dstOg.getEndpoints()).hasSize(1);
+            assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
     }
 
     @Test
@@ -589,27 +583,25 @@ class AudOpenReportServiceTest {
 
       assertThat(rule.getSrcObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract srcOg) -> {
-                assertThat(srcOg.getName()).isEqualTo("src-object-group");
-                assertThat(srcOg.getUid()).isEqualTo("src-uid");
-                assertThat(srcOg.getZoneType()).isEqualTo("internal");
-                assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(srcOg.getEndpoints()).hasSize(1);
-                assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract srcOg) -> {
+            assertThat(srcOg.getName()).isEqualTo("src-object-group");
+            assertThat(srcOg.getUid()).isEqualTo("src-uid");
+            assertThat(srcOg.getZoneType()).isEqualTo("internal");
+            assertThat(srcOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(srcOg.getEndpoints()).hasSize(1);
+            assertThat(srcOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
 
       assertThat(rule.getDstObjectGroup())
           .isNotNull()
-          .satisfies(
-              (ObjectGroupExtract dstOg) -> {
-                assertThat(dstOg.getName()).isEqualTo("dst-object-group");
-                assertThat(dstOg.getUid()).isEqualTo("dst-uid");
-                assertThat(dstOg.getZoneType()).isEqualTo("internal");
-                assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
-                assertThat(dstOg.getEndpoints()).hasSize(1);
-                assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
-              });
+          .satisfies((ObjectGroupExtract dstOg) -> {
+            assertThat(dstOg.getName()).isEqualTo("dst-object-group");
+            assertThat(dstOg.getUid()).isEqualTo("dst-uid");
+            assertThat(dstOg.getZoneType()).isEqualTo("internal");
+            assertThat(dstOg.getType()).isEqualTo(ObjectGroupExtract.TypeEnum.ADDRESS_GROUP);
+            assertThat(dstOg.getEndpoints()).hasSize(1);
+            assertThat(dstOg.getEndpoints().getFirst().getValue()).isEqualTo("10.10.10.10/32");
+          });
     }
   }
 }

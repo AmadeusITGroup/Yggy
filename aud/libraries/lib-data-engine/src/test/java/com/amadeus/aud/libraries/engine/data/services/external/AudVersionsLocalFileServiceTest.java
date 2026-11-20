@@ -85,11 +85,10 @@ class AudVersionsLocalFileServiceTest {
 
       assertThat(versions).extracting(SingleVersion::version).containsExactly("2.0.0", "1.2.3");
       assertThat(versions)
-          .allSatisfy(
-              (SingleVersion version) -> {
-                assertThat(version.timestamp()).isNull();
-                assertThat(version.links()).isZero();
-              });
+          .allSatisfy((SingleVersion version) -> {
+            assertThat(version.timestamp()).isNull();
+            assertThat(version.links()).isZero();
+          });
     }
 
     @Test

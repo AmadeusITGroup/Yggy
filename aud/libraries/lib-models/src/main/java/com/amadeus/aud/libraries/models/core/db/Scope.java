@@ -20,14 +20,13 @@ public class Scope extends AbstractBase<V1Scope> {
 
   @OneToOne private Requirement requirement;
 
-  /**
-   * Roles that are used by this scope This points to the {@code Role} object unlike the {@code
-   * scope.getSpec().getRoles()} is a {@code List<String>}
-   */
+  /// Roles that are used by this scope This points to the `Role` object unlike the ```
+  ///
+  /// scope.getSpec().getRoles() ``` is a `List<String>`
   @ManyToMany(targetEntity = Role.class, cascade = CascadeType.PERSIST)
   private Set<Role> roles;
 
-  /** Roles that are defined in this scope */
+  /// Roles that are defined in this scope
   @OneToMany(mappedBy = "scope", cascade = CascadeType.PERSIST)
   private Set<Role> definedRoles;
 
@@ -38,12 +37,6 @@ public class Scope extends AbstractBase<V1Scope> {
 
   @OneToMany(mappedBy = "scope", cascade = CascadeType.PERSIST)
   private Set<Blacklist> blacklists;
-
-  @OneToMany(mappedBy = "scope", cascade = CascadeType.PERSIST)
-  private Set<BlackListedURL> blackListedURLs;
-
-  @OneToMany(mappedBy = "scope", cascade = CascadeType.PERSIST)
-  private Set<BlackListedCIDR> blackListedCIDRs;
 
   @OneToMany(mappedBy = "scope", cascade = CascadeType.PERSIST)
   private Set<MacroPhase> macroPhases;
@@ -145,6 +138,9 @@ public class Scope extends AbstractBase<V1Scope> {
 
   @OneToMany(mappedBy = "scope")
   private Set<ConnectionApprovalScopeSkip> connectionApprovalScopeSkips;
+
+  @OneToMany(mappedBy = "scope")
+  private Set<CustomResourceDefinition> customResourceDefinitions;
 
   public Scope() {
     super();
@@ -281,50 +277,6 @@ public class Scope extends AbstractBase<V1Scope> {
       this.blacklists = new HashSet<>();
     }
     this.blacklists.addAll(blacklists);
-  }
-
-  public Set<BlackListedURL> getBlackListedURLs() {
-    return blackListedURLs;
-  }
-
-  public void setBlackListedURLs(Set<BlackListedURL> blackListedURLs) {
-    this.blackListedURLs = blackListedURLs;
-  }
-
-  public void addBlackListedURL(BlackListedURL blackListedURL) {
-    if (this.blackListedURLs == null) {
-      this.blackListedURLs = new HashSet<>();
-    }
-    this.blackListedURLs.add(blackListedURL);
-  }
-
-  public void addBlackListedURLs(Set<BlackListedURL> blackListedURLs) {
-    if (this.blackListedURLs == null) {
-      this.blackListedURLs = new HashSet<>();
-    }
-    this.blackListedURLs.addAll(blackListedURLs);
-  }
-
-  public Set<BlackListedCIDR> getBlackListedCIDRs() {
-    return blackListedCIDRs;
-  }
-
-  public void setBlackListedCIDRs(Set<BlackListedCIDR> blackListedCIDRs) {
-    this.blackListedCIDRs = blackListedCIDRs;
-  }
-
-  public void addBlackListedCIDR(BlackListedCIDR blackListedCIDR) {
-    if (this.blackListedCIDRs == null) {
-      this.blackListedCIDRs = new HashSet<>();
-    }
-    this.blackListedCIDRs.add(blackListedCIDR);
-  }
-
-  public void addBlackListedCIDRs(Set<BlackListedCIDR> blackListedCIDRs) {
-    if (this.blackListedCIDRs == null) {
-      this.blackListedCIDRs = new HashSet<>();
-    }
-    this.blackListedCIDRs.addAll(blackListedCIDRs);
   }
 
   public Set<MacroPhase> getMacroPhases() {
@@ -1047,6 +999,30 @@ public class Scope extends AbstractBase<V1Scope> {
 
   public Set<ConnectionApprovalScopeSkip> getConnectionApprovalScopeSkips() {
     return connectionApprovalScopeSkips;
+  }
+
+  public Set<CustomResourceDefinition> getCustomResourceDefinitions() {
+    return customResourceDefinitions;
+  }
+
+  public void setCustomResourceDefinitions(
+      Set<CustomResourceDefinition> customResourceDefinitions) {
+    this.customResourceDefinitions = customResourceDefinitions;
+  }
+
+  public void addCustomResourceDefinition(CustomResourceDefinition customResourceDefinition) {
+    if (this.customResourceDefinitions == null) {
+      this.customResourceDefinitions = new HashSet<>();
+    }
+    this.customResourceDefinitions.add(customResourceDefinition);
+  }
+
+  public void addCustomResourceDefinitions(
+      Set<CustomResourceDefinition> customResourceDefinitions) {
+    if (this.customResourceDefinitions == null) {
+      this.customResourceDefinitions = new HashSet<>();
+    }
+    this.customResourceDefinitions.addAll(customResourceDefinitions);
   }
 
   public enum GroupTypes {

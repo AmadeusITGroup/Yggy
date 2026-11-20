@@ -11,6 +11,7 @@ import com.amadeus.aud.libraries.engine.graph.models.dto.Node;
 import com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection;
 import com.amadeus.aud.libraries.engine.graph.services.GraphService;
 import com.amadeus.aud.libraries.engine.graph.services.exceptions.GraphSaveException;
+import com.amadeus.aud.libraries.engine.graph.services.storage.DependencyInstanceLinkCounts;
 import com.amadeus.aud.libraries.engine.graph.services.storage.GraphEngineService;
 import com.amadeus.aud.libraries.engine.graph.services.storage.GraphVersion;
 import com.amadeus.aud.libraries.models.core.db.ComponentInstance;
@@ -22,6 +23,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.PersistenceException;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.NotFoundException;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -61,20 +63,18 @@ public class PostgresGraphEngineService implements GraphEngineService {
     Instant startTime = Instant.now();
     return resolveVersion(versionNumber)
         .onItem()
-        .transform(
-            (Version version) -> {
-              GraphBuilder builder = new GraphBuilder(version.getVersionNumber());
-              graphService.populateGraphFromDependencies(builder, version);
-              return builder.build();
-            })
+        .transform((Version version) -> {
+          GraphBuilder builder = new GraphBuilder(version.getVersionNumber());
+          graphService.populateGraphFromDependencies(builder, version);
+          return builder.build();
+        })
         .onItem()
         .invoke(this::saveGraph)
         .onItem()
-        .invoke(
-            ignored ->
-                Log.debugf(
-                    "Graph Initialization is done: version=%s, Time=%s",
-                    versionNumber, Duration.between(startTime, Instant.now())))
+        .invoke(_ ->
+            Log.debugf(
+                "Graph Initialization is done: version=%s, Time=%s",
+                versionNumber, Duration.between(startTime, Instant.now())))
         .replaceWithVoid();
   }
 
@@ -217,11 +217,31 @@ public class PostgresGraphEngineService implements GraphEngineService {
   public Uni<GraphStatistics> getGraphStatistics(String versionString) {
     return resolveVersion(versionString)
         .onItem()
-        .transform(
-            (Version version) ->
-                graphPanacheRepository
-                    .findStatisticsByVersion(version.getVersionNumber())
-                    .orElse(null));
+        .transform((Version version) ->
+            graphPanacheRepository
+                .findStatisticsByVersion(version.getVersionNumber())
+                .orElse(null));
+  }
+
+  @Override
+  @Transactional
+  public Uni<Map<String, Long>> getDependencyInstanceLinkCounts(
+      String versionString, String scope) {
+    return resolveVersion(versionString)
+        .onItem()
+        .transform((Version version) -> {
+          GraphEntity graph =
+              graphPanacheRepository
+                  .findByVersion(version.getVersionNumber())
+                  .orElseThrow(() ->
+                      new NotFoundException(
+                          "Graph not found for version: " + version.getVersionNumber()));
+          Map<String, Long> counts = DependencyInstanceLinkCounts.forScope(version, scope);
+          counts.putAll(
+              edgePanacheRepository.countByDependencyInstances(
+                  graph.getVersionRank(), counts.keySet()));
+          return counts;
+        });
   }
 
   @Override
@@ -468,7 +488,7 @@ public class PostgresGraphEngineService implements GraphEngineService {
     }
   }
 
-  /** Full snapshot save — used for the first version. */
+  /// Full snapshot save — used for the first version.
   private void executeFullSave(
       String versionNumber,
       Graph graph,
@@ -508,7 +528,7 @@ public class PostgresGraphEngineService implements GraphEngineService {
     verifyGraphData(graphEntity, nodesMap.size(), edgesMap.size());
   }
 
-  /** Incremental save — only persist the diff. */
+  /// Incremental save — only persist the diff.
   private void executeIncrementalSave(String versionNumber, Graph graph, GraphDiff diff) {
     int newRank = graphPanacheRepository.computeNextVersionRank();
     GraphEntity graphEntity = getOrCreateGraphEntity(versionNumber, newRank);
@@ -563,7 +583,7 @@ public class PostgresGraphEngineService implements GraphEngineService {
     verifyGraphData(graphEntity, graph.getNodes().size(), graph.getEdges().size());
   }
 
-  /** Maps a ComponentInstance to its database ID, checking new inserts first then existing. */
+  /// Maps a ComponentInstance to its database ID, checking new inserts first then existing.
   private static void mapNodeId(
       Map<ComponentInstance, Long> target,
       ComponentInstance node,
@@ -610,10 +630,8 @@ public class PostgresGraphEngineService implements GraphEngineService {
     return deletedGraph;
   }
 
-  /**
-   * Clean up version-range data for the given graph entity. Deletes nodes/edges added at this rank
-   * and reopens nodes/edges closed at this rank.
-   */
+  /// Clean up version-range data for the given graph entity. Deletes nodes/edges added at this rank
+  /// and reopens nodes/edges closed at this rank.
   @Transactional
   public void cleanupGraphData(GraphEntity graphEntity) {
     try {
@@ -677,7 +695,7 @@ public class PostgresGraphEngineService implements GraphEngineService {
     return graphEntity.orElse(null);
   }
 
-  /** Verify that the graph was saved correctly by checking active counts at the version rank. */
+  /// Verify that the graph was saved correctly by checking active counts at the version rank.
   private void verifyGraphData(GraphEntity graphEntity, int expectedNodes, int expectedEdges) {
     try {
       int versionRank = graphEntity.getVersionRank();

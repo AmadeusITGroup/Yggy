@@ -132,11 +132,8 @@ class BlobServiceTest {
       when(blobClient.upload(any(BinaryData.class), eq(true)))
           .thenReturn(Mono.error(new IllegalArgumentException("upload failed")));
 
-      assertThatThrownBy(
-              () ->
-                  sut.saveBlobUni("container", "path/blob", "content", false)
-                      .await()
-                      .atMost(TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.saveBlobUni("container", "path/blob", "content", false).await().atMost(TIMEOUT))
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessage("upload failed");
     }
@@ -191,11 +188,12 @@ class BlobServiceTest {
       assertThat(withoutContentType).isSameAs(savedItem);
       verify(blobClient, org.mockito.Mockito.times(2)).uploadWithResponse(optionsCaptor.capture());
       List<BlobParallelUploadOptions> options = optionsCaptor.getAllValues();
-      assertThat(options.get(0).getHeaders().getContentEncoding()).isEqualTo("gzip");
-      assertThat(options.get(0).getHeaders().getContentType()).isEqualTo("application/json");
+      assertThat(options.getFirst().getHeaders().getContentEncoding()).isEqualTo("gzip");
+      assertThat(options.getFirst().getHeaders().getContentType()).isEqualTo("application/json");
       assertThat(options.get(1).getHeaders().getContentEncoding()).isEqualTo("gzip");
       assertThat(options.get(1).getHeaders().getContentType()).isNull();
-      BinaryData uploadedData = BinaryData.fromFlux(options.get(0).getDataFlux()).block(TIMEOUT);
+      BinaryData uploadedData =
+          BinaryData.fromFlux(options.getFirst().getDataFlux()).block(TIMEOUT);
       assertThat(uploadedData).isNotNull();
       assertThat(gunzip(uploadedData.toBytes())).isEqualTo("file to compress");
     }
@@ -204,12 +202,11 @@ class BlobServiceTest {
     void missingGzipSourceFileIsPropagated() {
       Path missingFile = temporaryDirectory.resolve("missing.yml");
 
-      assertThatThrownBy(
-              () ->
-                  sut.saveAndOverrideBlobFromFile(
-                          "container", "path/blob", missingFile, "application/yaml", true)
-                      .await()
-                      .atMost(TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.saveAndOverrideBlobFromFile(
+                      "container", "path/blob", missingFile, "application/yaml", true)
+                  .await()
+                  .atMost(TIMEOUT))
           .hasRootCauseInstanceOf(java.nio.file.NoSuchFileException.class);
     }
   }

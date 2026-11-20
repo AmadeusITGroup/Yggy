@@ -15,7 +15,7 @@ public record ReferenceEntry(
     @JsonProperty("fromParent") @Nullable String fromParent)
     implements WithId {
 
-  /** Convenience constructor without {@code isInterface} — sets it to {@code null}. */
+  /// Convenience constructor without `isInterface` — sets it to `null`.
   public ReferenceEntry(
       String id, @Nullable String name, @Nullable String scope, @Nullable String description) {
     this(id, name, scope, description, null, null);

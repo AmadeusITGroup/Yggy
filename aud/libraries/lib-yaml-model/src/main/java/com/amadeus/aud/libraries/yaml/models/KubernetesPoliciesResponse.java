@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Response object of the Kubernetes policies service */
+/// Response object of the Kubernetes policies service
 @Schema(description = "Response object of the Kubernetes policies service")
 @JsonPropertyOrder({KubernetesPoliciesResponse.JSON_PROPERTY_KUBERNETES_POLICIES})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -35,11 +35,9 @@ public class KubernetesPoliciesResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get kubernetesPolicies
-   *
-   * @return kubernetesPolicies
-   */
+  /// Get kubernetesPolicies
+  ///
+  /// @return kubernetesPolicies
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_KUBERNETES_POLICIES, required = true)
@@ -78,7 +76,7 @@ public class KubernetesPoliciesResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this KubernetesPoliciesResponse object is equal to o. */
+  /// Return true if this KubernetesPoliciesResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -107,9 +105,8 @@ public class KubernetesPoliciesResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

@@ -327,15 +327,13 @@ public class DependencyInstance extends BaseInstance<V1DependencyInstance> {
     return component != null && internalUseWideSubnets.getOrDefault(component, false);
   }
 
-  /**
-   * Reports if the dependency instance is generic on supplied end and should open the connectivity
-   * to "wide" set of subnets - to/from all endpoints of the corresponding Target; This considered
-   * to be true if the Component on the generic end is "Linux", "Windows" or one of ancestors of
-   * "Linux", "Windows"
-   *
-   * @param componentsToUseWideSubnet "Linux", "Windows" components plus all the Components
-   *     ancestors of "Linux", "Windows"
-   */
+  /// Reports if the dependency instance is generic on supplied end and should open the connectivity
+  /// to "wide" set of subnets - to/from all endpoints of the corresponding Target; This considered
+  /// to be true if the Component on the generic end is "Linux", "Windows" or one of ancestors of
+  /// "Linux", "Windows"
+  ///
+  /// @param componentsToUseWideSubnet "Linux", "Windows" components plus all the Components
+  ///   ancestors of "Linux", "Windows"
   public void initInternalUseWideSubnets(Set<Component> componentsToUseWideSubnet) {
     internalUseWideSubnets = new HashMap<>();
     if (dependency == null) {

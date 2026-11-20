@@ -25,12 +25,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Service to load the latest version of requirements from Azure Storage Account.
- *
- * <p>This service retrieves the latest version of requirements YAML file from a specified container
- * and blob name, processes it, and stores it in an AudRequirementsRepository.
- */
+/// Service to load the latest version of requirements from Azure Storage Account.
+///
+/// This service retrieves the latest version of requirements YAML file from a specified container
+/// and blob name, processes it, and stores it in an AudRequirementsRepository.
 @StorageAccountQualifier
 @Singleton
 public final class AudVersionsStorageAccountService implements AudVersionsService {
@@ -62,22 +60,19 @@ public final class AudVersionsStorageAccountService implements AudVersionsServic
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
-        .transformToUni(
-            (String version) -> {
-              if (lastVersionNumber == null
-                  || VersionUtils.toLong(version) > VersionUtils.toLong(lastVersionNumber)) {
-                Log.infof("New version found: %s", version);
-                return Uni.createFrom().item(version);
-              } else {
-                Log.infof("No new version found. Latest is %s", version);
-                return Uni.createFrom().nullItem();
-              }
-            })
+        .transformToUni((String version) -> {
+          if (lastVersionNumber == null
+              || VersionUtils.toLong(version) > VersionUtils.toLong(lastVersionNumber)) {
+            Log.infof("New version found: %s", version);
+            return Uni.createFrom().item(version);
+          } else {
+            Log.infof("No new version found. Latest is %s", version);
+            return Uni.createFrom().nullItem();
+          }
+        })
         .onFailure()
-        .invoke(
-            e ->
-                Log.error(
-                    "Failed to get latest version from the Azure Storage Account. Error:", e));
+        .invoke(e ->
+            Log.error("Failed to get latest version from the Azure Storage Account. Error:", e));
   }
 
   public Uni<String> getLatestVersion() {
@@ -87,9 +82,8 @@ public final class AudVersionsStorageAccountService implements AudVersionsServic
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultExecutor())
         .onFailure()
-        .invoke(
-            e ->
-                Log.error("Failed to get object (%s) from Storage Accounts. Error:", BLOB_NAME, e));
+        .invoke(e ->
+            Log.error("Failed to get object (%s) from Storage Accounts. Error:", BLOB_NAME, e));
   }
 
   public Uni<String> load(
@@ -111,13 +105,12 @@ public final class AudVersionsStorageAccountService implements AudVersionsServic
         .getBlobUni(
             audDataConfig.cloudStorage().versionContainerName(), BLOB_NAME_ALL_VERSIONS, false)
         .onItem()
-        .transform(
-            content ->
-                Arrays.stream(content.split("\n"))
-                    .filter(line -> !line.isBlank())
-                    .map(AudVersionsStorageAccountService::parseVersionLine)
-                    .filter(Objects::nonNull)
-                    .toList());
+        .transform(content ->
+            Arrays.stream(content.split("\n"))
+                .filter(line -> !line.isBlank())
+                .map(AudVersionsStorageAccountService::parseVersionLine)
+                .filter(Objects::nonNull)
+                .toList());
   }
 
   @VisibleForTesting

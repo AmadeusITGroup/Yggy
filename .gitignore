@@ -16,3 +16,4 @@ aud/.mvn/.develocity/
 **/.venv
 pom.xml.versionsBackup
 .github/skills
+aud/check.log

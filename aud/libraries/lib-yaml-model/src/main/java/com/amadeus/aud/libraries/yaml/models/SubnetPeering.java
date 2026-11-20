@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({SubnetPeering.JSON_PROPERTY_SOURCE, SubnetPeering.JSON_PROPERTY_DESTINATION})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -26,11 +26,9 @@ public class SubnetPeering {
     return this;
   }
 
-  /**
-   * Get source
-   *
-   * @return source
-   */
+  /// Get source
+  ///
+  /// @return source
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -51,11 +49,9 @@ public class SubnetPeering {
     return this;
   }
 
-  /**
-   * Get destination
-   *
-   * @return destination
-   */
+  /// Get destination
+  ///
+  /// @return destination
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -71,7 +67,7 @@ public class SubnetPeering {
     this.destination = destination;
   }
 
-  /** Return true if this SubnetPeering object is equal to o. */
+  /// Return true if this SubnetPeering object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -100,9 +96,8 @@ public class SubnetPeering {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

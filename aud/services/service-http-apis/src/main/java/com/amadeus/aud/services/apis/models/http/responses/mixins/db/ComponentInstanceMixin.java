@@ -24,6 +24,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import io.quarkus.jackson.JacksonMixin;
+import jakarta.annotation.Nullable;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -41,6 +43,7 @@ import java.util.Set;
   ComponentInstanceMixin.JSON_PROPERTY_APPLICATION_PHASE,
   ComponentInstanceMixin.JSON_PROPERTY_DEPRECATED_STATUS,
   ComponentInstanceMixin.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  ComponentInstanceMixin.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM,
   ComponentInstanceMixin.JSON_PROPERTY_ENDPOINT_TYPE,
   ComponentInstanceMixin.JSON_PROPERTY_IS_AUTOMATICALLY_INSTANTIATED,
   ComponentInstanceMixin.JSON_PROPERTY_ZONE_TYPE,
@@ -67,6 +70,7 @@ public interface ComponentInstanceMixin extends BaseInstanceMixin<V1ComponentIns
   String JSON_PROPERTY_COMPONENT = "component";
   String JSON_PROPERTY_DEPRECATED_STATUS = "deprecated_status";
   String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecated_message";
+  String JSON_PROPERTY_DEPRECATION_BLOCKING_FROM = "deprecation_blocking_from";
   String JSON_PROPERTY_ENDPOINT_TYPE = "endpoint_type";
   String JSON_PROPERTY_APPLICATION_PHASE = "application_phase";
   String JSON_PROPERTY_IS_AUTOMATICALLY_INSTANTIATED = "auto_generated";
@@ -115,6 +119,10 @@ public interface ComponentInstanceMixin extends BaseInstanceMixin<V1ComponentIns
 
   @JsonProperty(JSON_PROPERTY_DEPRECATED_MESSAGE)
   String getDeprecatedMessage();
+
+  @JsonProperty(JSON_PROPERTY_DEPRECATION_BLOCKING_FROM)
+  @Nullable
+  LocalDate getDeprecationBlockingFrom();
 
   @JsonProperty(JSON_PROPERTY_ENDPOINT_TYPE)
   V1ComponentInstanceSpec.EndpointTypeEnum getEndpointType();

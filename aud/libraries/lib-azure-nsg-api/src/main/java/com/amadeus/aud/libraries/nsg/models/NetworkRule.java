@@ -35,6 +35,7 @@ public class NetworkRule {
   public static final String JSON_PROPERTY_CIDRS = "cidrs";
   public static final String JSON_PROPERTY_DST_CIDRS = "dst_cidrs";
   public static final String JSON_PROPERTY_PORTS = "ports";
+  public static final String JSON_PROPERTY_COMMENT = "comment";
 
   @JsonProperty(JSON_PROPERTY_NAME)
   private String name;
@@ -48,6 +49,8 @@ public class NetworkRule {
 
   @JsonProperty(JSON_PROPERTY_SERVICE_TAG)
   private String serviceTag;
+
+  private @Nullable String comment;
 
   private int hashcode;
 
@@ -273,5 +276,14 @@ public class NetworkRule {
         .append(serviceTag)
         .append("'}")
         .toString();
+  }
+
+  @JsonProperty(JSON_PROPERTY_COMMENT)
+  public @Nullable String getComment() {
+    return comment;
+  }
+
+  public void setComment(@Nullable String comment) {
+    this.comment = comment;
   }
 }

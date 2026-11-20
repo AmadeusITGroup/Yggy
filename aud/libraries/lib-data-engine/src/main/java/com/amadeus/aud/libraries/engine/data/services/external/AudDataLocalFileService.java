@@ -9,8 +9,8 @@ import com.amadeus.aud.libraries.engine.data.services.external.storage.LocalFile
 import com.amadeus.aud.libraries.models.parsing.JsonService;
 import com.amadeus.aud.libraries.models.parsing.ObjectMapperFactory;
 import com.amadeus.aud.libraries.models.parsing.YamlService;
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.ModelElement;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
 import com.amadeus.aud.libraries.yaml.models.deserializers.KindBasedDeserializer;
 import com.amadeus.aud.libraries.yaml.models.utils.DefaultKindMapper;
 import com.fasterxml.jackson.databind.module.SimpleModule;
@@ -59,12 +59,10 @@ public class AudDataLocalFileService implements LocalFileDataProcessor<AudDataRe
     this.yamlService.getMapper().registerModule(module);
   }
 
-  /**
-   * Initialize objects from a specific version or the latest version.
-   *
-   * @param version The version to load, or null for the latest
-   * @return A Uni emitting the repository with the loaded data
-   */
+  /// Initialize objects from a specific version or the latest version.
+  ///
+  /// @param version The version to load, or null for the latest
+  /// @return A Uni emitting the repository with the loaded data
   @Override
   public Uni<AudDataRepository> initObjects(String version, boolean jsonPreferred) {
     return localFileService.initObjects(
@@ -87,9 +85,9 @@ public class AudDataLocalFileService implements LocalFileDataProcessor<AudDataRe
       processResponse(data, content, jsonPreferred);
     }
 
-    for (Class<? extends V1Base> clazz : new DefaultKindMapper().mappings().values()) {
+    for (Class<? extends BaseResource<?>> clazz : new DefaultKindMapper().mappings().values()) {
       if (ModelElement.class.isAssignableFrom(clazz)) {
-        data.computeIfAbsent(clazz, k -> new ArrayList<>());
+        data.computeIfAbsent(clazz, _ -> new ArrayList<>());
       }
     }
 

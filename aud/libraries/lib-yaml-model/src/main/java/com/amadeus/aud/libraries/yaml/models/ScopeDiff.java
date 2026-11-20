@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ScopeDiff */
+/// ScopeDiff
 @JsonPropertyOrder({
   ScopeDiff.JSON_PROPERTY_SCOPE,
   ScopeDiff.JSON_PROPERTY_OLD_VERSION,
@@ -47,11 +47,9 @@ public class ScopeDiff {
     return this;
   }
 
-  /**
-   * Get scope
-   *
-   * @return scope
-   */
+  /// Get scope
+  ///
+  /// @return scope
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
@@ -71,11 +69,9 @@ public class ScopeDiff {
     return this;
   }
 
-  /**
-   * Get oldVersion
-   *
-   * @return oldVersion
-   */
+  /// Get oldVersion
+  ///
+  /// @return oldVersion
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_OLD_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -94,11 +90,9 @@ public class ScopeDiff {
     return this;
   }
 
-  /**
-   * Get newVersion
-   *
-   * @return newVersion
-   */
+  /// Get newVersion
+  ///
+  /// @return newVersion
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_NEW_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -117,11 +111,9 @@ public class ScopeDiff {
     return this;
   }
 
-  /**
-   * Get nanoid
-   *
-   * @return nanoid
-   */
+  /// Get nanoid
+  ///
+  /// @return nanoid
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_NANOID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -148,11 +140,9 @@ public class ScopeDiff {
     return this;
   }
 
-  /**
-   * Get prs
-   *
-   * @return prs
-   */
+  /// Get prs
+  ///
+  /// @return prs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PRS, required = true)
@@ -180,11 +170,9 @@ public class ScopeDiff {
     return this;
   }
 
-  /**
-   * Get messages
-   *
-   * @return messages
-   */
+  /// Get messages
+  ///
+  /// @return messages
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_MESSAGES, required = true)
@@ -199,7 +187,7 @@ public class ScopeDiff {
     this.messages = messages;
   }
 
-  /** Return true if this ScopeDiff object is equal to o. */
+  /// Return true if this ScopeDiff object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -236,9 +224,8 @@ public class ScopeDiff {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

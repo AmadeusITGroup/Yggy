@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Kubernetes policy */
+/// Kubernetes policy
 @Schema(description = "Kubernetes policy")
 @JsonPropertyOrder({
   KubernetesPolicy.JSON_PROPERTY_NAME,
@@ -48,11 +48,9 @@ public class KubernetesPolicy extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -72,11 +70,9 @@ public class KubernetesPolicy extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get source
-   *
-   * @return source
-   */
+  /// Get source
+  ///
+  /// @return source
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
@@ -96,11 +92,9 @@ public class KubernetesPolicy extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get target
-   *
-   * @return target
-   */
+  /// Get target
+  ///
+  /// @return target
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_TARGET, required = true)
@@ -120,11 +114,9 @@ public class KubernetesPolicy extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get type
-   *
-   * @return type
-   */
+  /// Get type
+  ///
+  /// @return type
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
@@ -152,11 +144,9 @@ public class KubernetesPolicy extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get ports
-   *
-   * @return ports
-   */
+  /// Get ports
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -176,11 +166,9 @@ public class KubernetesPolicy extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get protocol
-   *
-   * @return protocol
-   */
+  /// Get protocol
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -201,7 +189,7 @@ public class KubernetesPolicy extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this KubernetesPolicy object is equal to o. */
+  /// Return true if this KubernetesPolicy object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -240,9 +228,8 @@ public class KubernetesPolicy extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

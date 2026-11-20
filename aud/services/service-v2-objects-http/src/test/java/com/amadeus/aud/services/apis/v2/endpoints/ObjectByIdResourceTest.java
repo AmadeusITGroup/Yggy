@@ -9,7 +9,6 @@ import static org.mockito.Mockito.when;
 
 import com.amadeus.aud.libraries.aud.AudService;
 import com.amadeus.aud.libraries.backend.ObjectTypeListNamesEnum;
-import com.amadeus.aud.libraries.backend.models.v2.ConnectivityDetailItem;
 import com.amadeus.aud.libraries.backend.models.v2.InstanceBreakdowns;
 import com.amadeus.aud.libraries.backend.models.v2.InstanceRepartition;
 import com.amadeus.aud.libraries.backend.models.v2.Metadata;
@@ -44,12 +43,11 @@ class ObjectByIdResourceTest {
         .thenThrow(new BadRequestException("Unsupported connectivity object type: unknowns"));
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                resource
-                    .getConnectivityDetail("v1", "unknowns", "value", "both", null, 1, 10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            resource
+                .getConnectivityDetail("v1", "unknowns", "value", "both", null, 1, 10)
+                .await()
+                .indefinitely());
 
     assertThat(thrown)
         .isInstanceOf(BadRequestException.class)
@@ -71,9 +69,7 @@ class ObjectByIdResourceTest {
     when(audService.getVersion("v1")).thenReturn(Uni.createFrom().item(version));
     when(connectivityDetailService.getConnectivityDetailResponse(
             eq(version), eq("targets"), eq("target-a"), eq("out"), eq(true), eq(1), eq(10)))
-        .thenReturn(
-            Uni.createFrom()
-                .item(new Response<List<ConnectivityDetailItem>>(List.of(), new Metadata())));
+        .thenReturn(Uni.createFrom().item(new Response<>(List.of(), new Metadata())));
 
     resource
         .getConnectivityDetail("v1", "targets", "target-a", "out", true, 1, 10)

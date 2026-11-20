@@ -16,7 +16,7 @@ public class IPv4Validator implements ConstraintValidator<ValidIPv4, String> {
       InetAddress inetAddress = InetAddresses.forString(value);
       return inetAddress instanceof Inet4Address
           && Objects.equals(value, inetAddress.getHostAddress());
-    } catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException _) {
       return false;
     }
   }

@@ -42,11 +42,9 @@ public class V1Metadata {
     return this;
   }
 
-  /**
-   * The scope of the resource (RBAC), tool or application and a place where they are defined
-   *
-   * @return scope
-   */
+  /// The scope of the resource (RBAC), tool or application and a place where they are defined
+  ///
+  /// @return scope
   @NotNull
   @Schema(
       required = true,
@@ -69,11 +67,9 @@ public class V1Metadata {
     return this;
   }
 
-  /**
-   * The name of the resource, must be unique.
-   *
-   * @return name
-   */
+  /// The name of the resource, must be unique.
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "The name of the resource, must be unique.")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -93,11 +89,9 @@ public class V1Metadata {
     return this;
   }
 
-  /**
-   * Json including all properties that are provider specific.
-   *
-   * @return providerSpecific
-   */
+  /// Json including all properties that are provider specific.
+  ///
+  /// @return providerSpecific
   @Schema(description = "Json including all properties that are provider specific.")
   @JsonProperty(value = JSON_PROPERTY_PROVIDER_SPECIFIC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -124,11 +118,9 @@ public class V1Metadata {
     return this;
   }
 
-  /**
-   * Labels to further describe the resource.
-   *
-   * @return labels
-   */
+  /// Labels to further describe the resource.
+  ///
+  /// @return labels
   @Schema(description = "Labels to further describe the resource.")
   @JsonProperty(value = JSON_PROPERTY_LABELS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -147,11 +139,9 @@ public class V1Metadata {
     return this;
   }
 
-  /**
-   * Any comment related to this object.
-   *
-   * @return comment
-   */
+  /// Any comment related to this object.
+  ///
+  /// @return comment
   @Schema(description = "Any comment related to this object.")
   @JsonProperty(value = JSON_PROPERTY_COMMENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -165,7 +155,7 @@ public class V1Metadata {
     this.comment = comment;
   }
 
-  /** Return true if this v1Metadata object is equal to o. */
+  /// Return true if this v1Metadata object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -200,9 +190,8 @@ public class V1Metadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

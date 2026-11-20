@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** NatRulesResponseAllOf */
+/// NatRulesResponseAllOf
 @JsonPropertyOrder({NatRulesResponseAllOf.JSON_PROPERTY_NAT_RULES})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class NatRulesResponseAllOf {
@@ -32,11 +32,9 @@ public class NatRulesResponseAllOf {
     return this;
   }
 
-  /**
-   * List of NAT Policies
-   *
-   * @return natRules
-   */
+  /// List of NAT Policies
+  ///
+  /// @return natRules
   @Schema(description = "List of NAT Policies")
   @JsonProperty(value = JSON_PROPERTY_NAT_RULES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -50,7 +48,7 @@ public class NatRulesResponseAllOf {
     this.natRules = natRules;
   }
 
-  /** Return true if this NatRulesResponse_allOf object is equal to o. */
+  /// Return true if this NatRulesResponse_allOf object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -77,9 +75,8 @@ public class NatRulesResponseAllOf {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

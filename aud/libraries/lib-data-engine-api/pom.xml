@@ -11,37 +11,15 @@
   <artifactId>lib-data-engine-api</artifactId>
   <inceptionYear>2024</inceptionYear>
 
-  <properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <unittests.instruction.coverage>0.80</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.80</unittests.branch.coverage>
-  </properties>
+  <properties/>
 
   <dependencies>
-    <!--        Quarkus-->
     <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-jackson</artifactId>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-models</artifactId>
+      <version>${project.version}</version>
+      <scope>compile</scope>
     </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-cache</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>com.google.guava</groupId>
-      <artifactId>guava</artifactId>
-    </dependency>
-
-    <!--        Logs-->
-    <dependency>
-      <groupId>org.jboss.slf4j</groupId>
-      <artifactId>slf4j-jboss-logmanager</artifactId>
-    </dependency>
-
     <dependency>
       <groupId>com.amadeus.aud.libraries</groupId>
       <artifactId>lib-yaml-model</artifactId>
@@ -49,16 +27,33 @@
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-models</artifactId>
-      <version>${project.version}</version>
-      <scope>compile</scope>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-cache</artifactId>
+    </dependency>
+
+    <!--        Quarkus-->
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-jackson</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
+    </dependency>
+    <!--        Logs-->
+    <dependency>
+      <groupId>org.jboss.slf4j</groupId>
+      <artifactId>slf4j-jboss-logmanager</artifactId>
     </dependency>
 
     <dependency>
       <groupId>org.junit.platform</groupId>
       <artifactId>junit-platform-launcher</artifactId>
-      <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

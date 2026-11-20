@@ -4,11 +4,13 @@ import com.amadeus.aud.libraries.common.UrlUtils;
 import com.amadeus.aud.libraries.nsg.models.NetworkSecurity;
 import com.amadeus.aud.libraries.nsg.ports.LandingZoneNetworkSecurityPort;
 import io.smallrye.mutiny.Uni;
+import jakarta.annotation.Nullable;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -67,13 +69,22 @@ public class LandingZoneResource {
             description = "The landing zone name",
             required = true,
             in = ParameterIn.PATH,
+            schema = @Schema(type = SchemaType.STRING)),
+        @Parameter(
+            name = "debug",
+            description =
+                "When present, returns rule comments and skips destination CIDR and rule optimization",
+            in = ParameterIn.QUERY,
+            allowEmptyValue = true,
             schema = @Schema(type = SchemaType.STRING))
       })
   @Path("version/{version}/landingzone/{landingZoneName}/network-security")
   public Uni<Response> getNetworkSecurityWithVersion(
-      @PathParam("version") String version, @PathParam("landingZoneName") String landingZoneName) {
+      @PathParam("version") String version,
+      @PathParam("landingZoneName") String landingZoneName,
+      @QueryParam("debug") @Nullable String debug) {
     return landingZoneService
-        .getNetworkSecurity(version, landingZoneName)
+        .getNetworkSecurity(version, landingZoneName, debug != null)
         .map(networkSecurity -> Response.ok(withUrls(networkSecurity)).build());
   }
 

@@ -10,13 +10,11 @@ import java.time.Duration;
 import java.util.concurrent.TimeoutException;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
-/**
- * Service to interact with the Aud Governance API.
- *
- * <p>This service provides methods to retrieve various governance-related data such as scope
- * certifications, security areas, security area mappings, component placements, connection
- * approvals, service approvals, and scopes.
- */
+/// Service to interact with the Aud Governance API.
+///
+/// This service provides methods to retrieve various governance-related data such as scope
+/// certifications, security areas, security area mappings, component placements, connection
+/// approvals, service approvals, and scopes.
 @Singleton
 public class AudRemoteService {
   private static final Duration MAX_WAIT = Duration.ofSeconds(60);

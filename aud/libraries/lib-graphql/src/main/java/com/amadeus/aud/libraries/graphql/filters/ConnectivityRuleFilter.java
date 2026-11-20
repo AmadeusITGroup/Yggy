@@ -11,28 +11,28 @@ import org.eclipse.microprofile.graphql.Input;
 @Input("ConnectivityRuleFilter")
 public class ConnectivityRuleFilter {
 
-  /** Substring match on rule name (case-insensitive). */
+  /// Substring match on rule name (case-insensitive).
   private StringFilter name;
 
-  /** Exact match on protocol value, e.g. "Tcp", "Udp", "Icmp", "*". */
+  /// Exact match on protocol value, e.g. "Tcp", "Udp", "Icmp", "*".
   private StringFilter protocol;
 
-  /** Exact match on owner (case-insensitive). */
+  /// Exact match on owner (case-insensitive).
   private StringFilter owner;
 
-  /** Exact match on scope (case-insensitive). */
+  /// Exact match on scope (case-insensitive).
   private StringFilter scope;
 
-  /** Filter on srcObjectGroup fields (name, type, zoneType, endpoints, labels, etc.). */
+  /// Filter on srcObjectGroup fields (name, type, zoneType, endpoints, labels, etc.).
   private FirewallObjectGroupFilter srcObjectGroup;
 
-  /** Filter on dstObjectGroup fields (name, type, zoneType, endpoints, labels, etc.). */
+  /// Filter on dstObjectGroup fields (name, type, zoneType, endpoints, labels, etc.).
   private FirewallObjectGroupFilter dstObjectGroup;
 
-  /** All ports in this list must be present in the rule's ports list. */
+  /// All ports in this list must be present in the rule's ports list.
   private List<String> ports;
 
-  /** Every entry must match a key/value pair in the rule's label map. */
+  /// Every entry must match a key/value pair in the rule's label map.
   private List<LabelFilter> labels;
 
   // ---- setters ----

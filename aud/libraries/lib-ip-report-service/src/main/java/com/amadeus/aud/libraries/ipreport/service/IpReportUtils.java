@@ -41,10 +41,7 @@ public final class IpReportUtils {
     ipReportSubnet.setContinent(region.getContinentName());
     ipReportSubnet.setRegion(landingZone.getRegionName());
     ipReportSubnet.setTarget(landingZone.getTargetName());
-    ipReportSubnet.setFirewallgroup(
-        target.isCloud() && !target.getFirewallGroups().isEmpty()
-            ? target.getFirewallGroups().iterator().next().getName()
-            : "");
+    ipReportSubnet.setFirewallgroup(firewallGroupName(target));
     ipReportSubnet.setLandingzoneType(landingZone.getLandingZoneTypeName());
     ipReportSubnet.setLandingzone(subnetInstance.getLandingZoneName());
     ipReportSubnet.setMacrophase(landingZone.getMacroPhaseName());
@@ -101,10 +98,7 @@ public final class IpReportUtils {
     report.setContinent(region.getContinentName());
     report.setRegion(landingZone.getRegionName());
     report.setTarget(landingZone.getTargetName());
-    report.setFirewallgroup(
-        target.isCloud() && !target.getFirewallGroups().isEmpty()
-            ? target.getFirewallGroups().iterator().next().getName()
-            : "");
+    report.setFirewallgroup(firewallGroupName(target));
     report.setLandingzone(componentInstance.getLandingZoneName());
     report.setMacrophase(landingZone.getMacroPhaseName());
     report.setComponent(componentInstance.getComponentName());
@@ -136,10 +130,7 @@ public final class IpReportUtils {
     ipReportIp.setContinent(region.getContinentName());
     ipReportIp.setRegion(landingZone.getRegionName());
     ipReportIp.setTarget(landingZone.getTargetName());
-    ipReportIp.setFirewallgroup(
-        target.isCloud() && !target.getFirewallGroups().isEmpty()
-            ? target.getFirewallGroups().iterator().next().getName()
-            : "");
+    ipReportIp.setFirewallgroup(firewallGroupName(target));
     ipReportIp.setLandingzone(ipAddressInstance.getLandingZoneName());
     ipReportIp.setMacrophase(landingZone.getMacroPhaseName());
 
@@ -170,6 +161,13 @@ public final class IpReportUtils {
     ipReportIp.setReUrlHash(region.getURLHash());
 
     return ipReportIp;
+  }
+
+  private static String firewallGroupName(Target target) {
+    if (!target.isCloud() || target.getFirewallGroups().isEmpty()) {
+      return "";
+    }
+    return target.getFirewallGroups().iterator().next().getName();
   }
 
   public static @Nullable IpReportAs toIpReportAs(@Nullable ComponentInstance componentInstance) {

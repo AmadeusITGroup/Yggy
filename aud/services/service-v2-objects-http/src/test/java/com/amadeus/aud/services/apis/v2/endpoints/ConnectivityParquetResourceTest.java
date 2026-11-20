@@ -5,46 +5,37 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.amadeus.aud.libraries.aud.AudService;
+import com.amadeus.aud.libraries.common.Constants;
+import com.amadeus.aud.libraries.engine.data.models.core.internals.Version;
 import com.amadeus.aud.libraries.v2.objects.service.ConnectivityParquetService;
 import io.smallrye.mutiny.Uni;
 import jakarta.ws.rs.core.Response;
-import java.net.URI;
-import java.time.OffsetDateTime;
-import org.junit.jupiter.api.BeforeEach;
+import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @DisplayName("ConnectivityParquetResource Unit Tests")
 class ConnectivityParquetResourceTest {
 
-  private ConnectivityParquetService parquetService;
-  private ConnectivityParquetResource sut;
-
-  @BeforeEach
-  void setUp() {
-    parquetService = mock(ConnectivityParquetService.class);
-    sut = new ConnectivityParquetResource(parquetService);
-  }
-
   @Test
-  @DisplayName("Should return 307 Temporary Redirect for file.parquet endpoint")
-  void redirectsToFileParquetSasUrl() {
+  @DisplayName("Should return the parquet content of the latest version")
+  void returnsParquetContentOfLatestVersion() {
     // Arrange
-    String url =
-        "https://storage.blob.core.windows.net/aud-version/latest_links.parquet?sv=2020-08-04";
-    OffsetDateTime expiry = OffsetDateTime.now().plusMinutes(60);
-    ConnectivityParquetService.SasUrlInfo sasUrlInfo =
-        new ConnectivityParquetService.SasUrlInfo(url, expiry);
-    when(parquetService.getSasUrlInfo()).thenReturn(sasUrlInfo);
+    AudService audService = mock(AudService.class);
+    ConnectivityParquetService parquetService = mock(ConnectivityParquetService.class);
+    ConnectivityParquetResource sut = new ConnectivityParquetResource(audService, parquetService);
+    Version version = mock(Version.class);
+    byte[] bytes = "parquet-bytes".getBytes(StandardCharsets.UTF_8);
+    when(audService.getVersionData(Constants.LATEST)).thenReturn(Uni.createFrom().item(version));
+    when(parquetService.getParquetContent(version)).thenReturn(Uni.createFrom().item(bytes));
 
     // Act
-    Uni<Response> responseUni = sut.getParquetFileRedirect();
-    Response response = responseUni.await().indefinitely();
+    Response response = sut.getParquetFile().await().indefinitely();
 
     // Assert
-    assertThat(response.getStatus()).isEqualTo(307);
-    assertThat(response.getLocation()).isEqualTo(URI.create(url));
-    assertThat(response.getHeaderString("Cache-Control")).startsWith("private, max-age=");
-    verify(parquetService).getSasUrlInfo();
+    assertThat(response.getStatus()).isEqualTo(200);
+    assertThat((byte[]) response.getEntity()).isEqualTo(bytes);
+    verify(parquetService).getParquetContent(version);
   }
 }

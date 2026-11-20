@@ -62,17 +62,12 @@ class SecurityMatrixContainerTest {
     // every zone pair should have the default control RED.
     Map<V1ConnectionSpec.TypeEnum, SecurityMatrix> securityMatrices = container.securityMatrices();
     assertThat(securityMatrices).hasSize(2);
-    securityMatrices.forEach(
-        (V1ConnectionSpec.TypeEnum type, SecurityMatrix matrix) -> {
-          assertThat(matrix.getControl("zoneA", "zoneA"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-          assertThat(matrix.getControl("zoneA", "zoneB"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-          assertThat(matrix.getControl("zoneB", "zoneA"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-          assertThat(matrix.getControl("zoneB", "zoneB"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-        });
+    securityMatrices.forEach((V1ConnectionSpec.TypeEnum _, SecurityMatrix matrix) -> {
+      assertThat(matrix.getControl("zoneA", "zoneA")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+      assertThat(matrix.getControl("zoneA", "zoneB")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+      assertThat(matrix.getControl("zoneB", "zoneA")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+      assertThat(matrix.getControl("zoneB", "zoneB")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+    });
   }
 
   @Test
@@ -146,16 +141,11 @@ class SecurityMatrixContainerTest {
     // since both zone A is technical and PaaS.
     Map<V1ConnectionSpec.TypeEnum, SecurityMatrix> securityMatrices = container.securityMatrices();
     assertThat(securityMatrices).hasSize(2);
-    securityMatrices.forEach(
-        (V1ConnectionSpec.TypeEnum type, SecurityMatrix matrix) -> {
-          assertThat(matrix.getControl("zoneA", "zoneA"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-          assertThat(matrix.getControl("zoneA", "zoneB"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-          assertThat(matrix.getControl("zoneB", "zoneA"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-          assertThat(matrix.getControl("zoneB", "zoneB"))
-              .isEqualTo(V1ConnectionSpec.ControlEnum.RED);
-        });
+    securityMatrices.forEach((V1ConnectionSpec.TypeEnum _, SecurityMatrix matrix) -> {
+      assertThat(matrix.getControl("zoneA", "zoneA")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+      assertThat(matrix.getControl("zoneA", "zoneB")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+      assertThat(matrix.getControl("zoneB", "zoneA")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+      assertThat(matrix.getControl("zoneB", "zoneB")).isEqualTo(V1ConnectionSpec.ControlEnum.RED);
+    });
   }
 }

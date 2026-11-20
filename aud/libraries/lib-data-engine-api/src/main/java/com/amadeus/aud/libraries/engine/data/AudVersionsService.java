@@ -7,21 +7,18 @@ import java.util.List;
 
 public interface AudVersionsService {
 
-  /**
-   * Check for a new version of the data.
-   *
-   * @return A Uni emitting the new version string if available, or null if no new version is found
-   */
+  /// Check for a new version of the data.
+  ///
+  /// @return A Uni emitting the new version string if available, or null if no new version is found
   default Uni<String> checkNewVersion() {
     return checkNewVersion(null);
   }
 
-  /**
-   * Check for a new version of the data.
-   *
-   * @return A Uni emitting the new version string if available, or null if no new version is found
-   * @param lastVersionNumber The last known version number, or null to check for the latest version
-   */
+  /// Check for a new version of the data.
+  ///
+  /// @return A Uni emitting the new version string if available, or null if no new version is found
+  /// @param lastVersionNumber The last known version number, or null to check for the latest
+  ///   version
   Uni<String> checkNewVersion(@Nullable String lastVersionNumber);
 
   Uni<List<SingleVersion>> listAllVersions();

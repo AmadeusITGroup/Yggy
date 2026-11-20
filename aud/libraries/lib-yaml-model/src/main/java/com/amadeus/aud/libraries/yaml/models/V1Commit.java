@@ -7,7 +7,7 @@ import jakarta.annotation.Nullable;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1Commit */
+/// V1Commit
 @JsonPropertyOrder({V1Commit.JSON_PROPERTY_COMMITID, V1Commit.JSON_PROPERTY_MESSAGE})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class V1Commit {
@@ -24,11 +24,9 @@ public class V1Commit {
     return this;
   }
 
-  /**
-   * commit id in the repo
-   *
-   * @return commitid
-   */
+  /// commit id in the repo
+  ///
+  /// @return commitid
   @Schema(description = "commit id in the repo")
   @JsonProperty(value = JSON_PROPERTY_COMMITID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -47,11 +45,9 @@ public class V1Commit {
     return this;
   }
 
-  /**
-   * associated commit message
-   *
-   * @return message
-   */
+  /// associated commit message
+  ///
+  /// @return message
   @Schema(description = "associated commit message")
   @JsonProperty(value = JSON_PROPERTY_MESSAGE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -65,7 +61,7 @@ public class V1Commit {
     this.message = message;
   }
 
-  /** Return true if this v1.Commit object is equal to o. */
+  /// Return true if this v1.Commit object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -94,9 +90,8 @@ public class V1Commit {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

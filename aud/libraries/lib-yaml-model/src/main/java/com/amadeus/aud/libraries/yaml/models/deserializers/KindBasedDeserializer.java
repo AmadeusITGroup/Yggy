@@ -1,7 +1,7 @@
 package com.amadeus.aud.libraries.yaml.models.deserializers;
 
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.JacksonProperty;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
 import com.amadeus.aud.libraries.yaml.models.utils.JacksonPropertyUtils;
 import com.amadeus.aud.libraries.yaml.models.utils.KindMapper;
 import com.fasterxml.jackson.core.JsonParser;
@@ -9,6 +9,8 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.exc.MismatchedInputException;
+import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 import com.fasterxml.jackson.databind.node.BooleanNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
@@ -67,19 +69,19 @@ public class KindBasedDeserializer extends JsonDeserializer<Object> {
     if (kindNode != null) {
       String kind = kindNode.asText();
       if (kind != null && !kind.isEmpty()) {
-        Class<? extends V1Base> targetClass = kindMapper.getClass(kind);
+        Class<? extends BaseResource<?>> targetClass = kindMapper.getClass(kind);
         if (targetClass != null) {
           // Get JSON to field mapping
           Map<String, JacksonProperty> fieldMap = fieldMappings.get(targetClass);
           Objects.requireNonNull(fieldMap);
           // Deserialize to target class
+          JsonNode convertedNode = convertKeys(rootNode, fieldMap);
           try {
-            return objectMapper.treeToValue(convertKeys(rootNode, fieldMap), targetClass);
-          } catch (com.fasterxml.jackson.databind.exc.MismatchedInputException e) {
-            String fieldName = e.getPath().getLast().getFieldName();
-            if (fieldName != null) {
-              logWarnings("Field '%s' does not exist. Delete it.", fieldName);
-            }
+            return objectMapper.treeToValue(convertedNode, targetClass);
+          } catch (UnrecognizedPropertyException e) {
+            logWarnings("Field '%s' does not exist. Delete it.", e.getPropertyName());
+          } catch (MismatchedInputException e) {
+            logWarnings("%s", JacksonPropertyUtils.inputMismatchMessage(e, convertedNode));
           }
         } else {
           logWarnings("No class found for kind: %s. Skipping conversion.", kind);

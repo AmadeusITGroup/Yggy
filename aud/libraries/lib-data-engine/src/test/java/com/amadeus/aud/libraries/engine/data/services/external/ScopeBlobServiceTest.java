@@ -204,11 +204,10 @@ class ScopeBlobServiceTest {
     void missingScopeDirectoryFailureIsPropagated() {
       Path missingDirectory = temporaryDirectory.resolve("missing");
 
-      assertThatThrownBy(
-              () ->
-                  sut.load("1.2.3", missingDirectory.toString(), null, false)
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.load("1.2.3", missingDirectory.toString(), null, false)
+                  .await()
+                  .atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(java.util.concurrent.CompletionException.class)
           .hasRootCauseInstanceOf(java.nio.file.NoSuchFileException.class);
     }
@@ -312,11 +311,10 @@ class ScopeBlobServiceTest {
       when(requirementsService.load("1.2.3", "requirements-container", blobService, false))
           .thenReturn(Uni.createFrom().failure(new IOException("requirements failed")));
 
-      assertThatThrownBy(
-              () ->
-                  sut.load("1.2.3", scopeDirectory.toString(), blobService, false)
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.load("1.2.3", scopeDirectory.toString(), blobService, false)
+                  .await()
+                  .atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(java.util.concurrent.CompletionException.class)
           .hasRootCauseInstanceOf(IOException.class)
           .hasRootCauseMessage("requirements failed");

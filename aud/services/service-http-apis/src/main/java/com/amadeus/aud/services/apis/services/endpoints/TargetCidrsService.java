@@ -77,12 +77,10 @@ public class TargetCidrsService extends BaseService {
     return getOkResponse(response);
   }
 
-  /**
-   * Get landing zone CIDRs for the target
-   *
-   * @param target The target object
-   * @return List of SpokeCIDRs objects
-   */
+  /// Get landing zone CIDRs for the target
+  ///
+  /// @param target The target object
+  /// @return List of SpokeCIDRs objects
   private List<SpokeCIDRs> getLandingzoneCidrs(Target target) {
     List<SpokeCIDRs> spokeCidrsList = new ArrayList<>();
 

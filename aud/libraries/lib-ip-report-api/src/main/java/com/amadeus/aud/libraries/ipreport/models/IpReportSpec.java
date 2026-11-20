@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** IpReport specification */
+/// IpReport specification
 @JsonPropertyOrder({
   IpReportSpec.JSON_PROPERTY_SUBNETS,
   IpReportSpec.JSON_PROPERTY_CIDRS,
@@ -46,11 +46,9 @@ public class IpReportSpec {
     return this;
   }
 
-  /**
-   * Get subnets
-   *
-   * @return subnets
-   */
+  /// Get subnets
+  ///
+  /// @return subnets
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_SUBNETS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -77,11 +75,9 @@ public class IpReportSpec {
     return this;
   }
 
-  /**
-   * Get cidrs
-   *
-   * @return cidrs
-   */
+  /// Get cidrs
+  ///
+  /// @return cidrs
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_CIDRS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -108,11 +104,9 @@ public class IpReportSpec {
     return this;
   }
 
-  /**
-   * Get ips
-   *
-   * @return ips
-   */
+  /// Get ips
+  ///
+  /// @return ips
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_IPS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -139,11 +133,9 @@ public class IpReportSpec {
     return this;
   }
 
-  /**
-   * Get errors
-   *
-   * @return errors
-   */
+  /// Get errors
+  ///
+  /// @return errors
   @JsonProperty(value = JSON_PROPERTY_ERRORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable List<String> getErrors() {
@@ -156,7 +148,7 @@ public class IpReportSpec {
     this.errors = errors;
   }
 
-  /** Return true if this IpReportSpec object is equal to o. */
+  /// Return true if this IpReportSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -189,9 +181,8 @@ public class IpReportSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

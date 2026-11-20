@@ -1,10 +1,8 @@
 package com.amadeus.aud.libraries.yaml.models.utils;
 
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.V1ApplicationID;
 import com.amadeus.aud.libraries.yaml.models.V1ApplicationPhase;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
-import com.amadeus.aud.libraries.yaml.models.V1BlackListedCIDR;
-import com.amadeus.aud.libraries.yaml.models.V1BlackListedURL;
 import com.amadeus.aud.libraries.yaml.models.V1Blacklist;
 import com.amadeus.aud.libraries.yaml.models.V1BlockedPort;
 import com.amadeus.aud.libraries.yaml.models.V1Component;
@@ -14,6 +12,7 @@ import com.amadeus.aud.libraries.yaml.models.V1ConnectionApprovalComponentSkip;
 import com.amadeus.aud.libraries.yaml.models.V1ConnectionApprovalScopeSkip;
 import com.amadeus.aud.libraries.yaml.models.V1ConnectionPhase;
 import com.amadeus.aud.libraries.yaml.models.V1Continent;
+import com.amadeus.aud.libraries.yaml.models.V1CustomResourceDefinition;
 import com.amadeus.aud.libraries.yaml.models.V1Dependency;
 import com.amadeus.aud.libraries.yaml.models.V1DependencyInstance;
 import com.amadeus.aud.libraries.yaml.models.V1FirewallGroup;
@@ -44,7 +43,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class DefaultKindMapper implements KindMapper {
-  private static final Map<String, Class<? extends V1Base>> kindToClassMap = new HashMap<>();
+  private static final Map<String, Class<? extends BaseResource<?>>> kindToClassMap =
+      new HashMap<>();
 
   public DefaultKindMapper() {}
 
@@ -52,8 +52,6 @@ public final class DefaultKindMapper implements KindMapper {
     kindToClassMap.put("ApplicationID", V1ApplicationID.class);
     kindToClassMap.put("ApplicationPhase", V1ApplicationPhase.class);
     kindToClassMap.put("Blacklist", V1Blacklist.class);
-    kindToClassMap.put("BlackListedCIDR", V1BlackListedCIDR.class);
-    kindToClassMap.put("BlackListedURL", V1BlackListedURL.class);
     kindToClassMap.put("BlockedPort", V1BlockedPort.class);
     kindToClassMap.put("Component", V1Component.class);
     kindToClassMap.put("ComponentInstance", V1ComponentInstance.class);
@@ -91,10 +89,12 @@ public final class DefaultKindMapper implements KindMapper {
     kindToClassMap.put("ZoneType", V1ZoneType.class);
 
     // Add other mappings here
+
+    kindToClassMap.put("CustomResourceDefinition", V1CustomResourceDefinition.class);
   }
 
   @Override
-  public Map<String, Class<? extends V1Base>> mappings() {
+  public Map<String, Class<? extends BaseResource<?>>> mappings() {
     return kindToClassMap;
   }
 }

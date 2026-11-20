@@ -134,10 +134,10 @@ class ReferencesResponseFormatTest {
 
     assertThat(restored.direct()).containsKey("componentinstances");
     assertThat(restored.direct().get("componentinstances")).hasSize(1);
-    assertThat(restored.direct().get("componentinstances").get(0).id()).isEqualTo("ci-1");
+    assertThat(restored.direct().get("componentinstances").getFirst().id()).isEqualTo("ci-1");
 
     assertThat(restored.inherited()).containsKey("dependencies");
     assertThat(restored.inherited().get("dependencies")).hasSize(1);
-    assertThat(restored.inherited().get("dependencies").get(0).name()).isEqualTo("dep-1");
+    assertThat(restored.inherited().get("dependencies").getFirst().name()).isEqualTo("dep-1");
   }
 }

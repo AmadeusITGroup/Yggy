@@ -8,7 +8,7 @@ import jakarta.validation.Valid;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ScopeReleaseNote */
+/// ScopeReleaseNote
 @Schema(description = "ScopeReleaseNote")
 @JsonPropertyOrder({V1ScopeReleaseNote.JSON_PROPERTY_SPEC})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -23,11 +23,9 @@ public class V1ScopeReleaseNote extends V1Base {
     return this;
   }
 
-  /**
-   * Get spec
-   *
-   * @return spec
-   */
+  /// Get spec
+  ///
+  /// @return spec
   @Valid
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_SPEC)
@@ -60,7 +58,7 @@ public class V1ScopeReleaseNote extends V1Base {
     return this;
   }
 
-  /** Return true if this v1.ScopeReleaseNote object is equal to o. */
+  /// Return true if this v1.ScopeReleaseNote object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -88,9 +86,8 @@ public class V1ScopeReleaseNote extends V1Base {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

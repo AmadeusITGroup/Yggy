@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** MappingLandingzoneFunctionaltype specification */
+/// MappingLandingzoneFunctionaltype specification
 @Schema(description = "MappingLandingzoneFunctionaltype specification")
 @JsonPropertyOrder({
   V1MappingLandingzoneFunctionaltypeSpec.JSON_PROPERTY_LANDINGZONE,
@@ -28,11 +28,9 @@ public class V1MappingLandingzoneFunctionaltypeSpec {
     return this;
   }
 
-  /**
-   * Name of the landingzone
-   *
-   * @return landingzone
-   */
+  /// Name of the landingzone
+  ///
+  /// @return landingzone
   @NotNull
   @Schema(required = true, description = "Name of the landingzone")
   @JsonProperty(value = JSON_PROPERTY_LANDINGZONE, required = true)
@@ -52,11 +50,9 @@ public class V1MappingLandingzoneFunctionaltypeSpec {
     return this;
   }
 
-  /**
-   * Name of the functional type
-   *
-   * @return functionaltype
-   */
+  /// Name of the functional type
+  ///
+  /// @return functionaltype
   @NotNull
   @Schema(required = true, description = "Name of the functional type")
   @JsonProperty(value = JSON_PROPERTY_FUNCTIONALTYPE, required = true)
@@ -71,7 +67,7 @@ public class V1MappingLandingzoneFunctionaltypeSpec {
     this.functionaltype = functionaltype;
   }
 
-  /** Return true if this v1.MappingLandingzoneFunctionaltypeSpec object is equal to o. */
+  /// Return true if this v1.MappingLandingzoneFunctionaltypeSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -102,9 +98,8 @@ public class V1MappingLandingzoneFunctionaltypeSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

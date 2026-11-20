@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Component specification */
+/// Component specification
 @Schema(description = "Component specification")
 @JsonPropertyOrder({
   V1ComponentSpec.JSON_PROPERTY_IS_HOSTING,
@@ -23,11 +23,12 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
   V1ComponentSpec.JSON_PROPERTY_IS_PUBLIC_DEPENDENCY,
   V1ComponentSpec.JSON_PROPERTY_DEPRECATED_STATUS,
   V1ComponentSpec.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  V1ComponentSpec.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM,
   V1ComponentSpec.JSON_PROPERTY_PARENTS,
   V1ComponentSpec.JSON_PROPERTY_ACCESS_CONTROL
 })
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class V1ComponentSpec {
+public class V1ComponentSpec extends DeprecationSpec {
   public static final String JSON_PROPERTY_IS_HOSTING = "isHosting";
   @Nullable private Boolean isHosting = false;
 
@@ -49,12 +50,6 @@ public class V1ComponentSpec {
   public static final String JSON_PROPERTY_IS_PUBLIC_DEPENDENCY = "isPublicDependency";
   @Nullable private Boolean isPublicDependency = false;
 
-  public static final String JSON_PROPERTY_DEPRECATED_STATUS = "deprecatedStatus";
-  @Nullable private DeprecatedStatus deprecatedStatus = DeprecatedStatus.NONE;
-
-  public static final String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecatedMessage";
-  @Nullable private String deprecatedMessage;
-
   public static final String JSON_PROPERTY_PARENTS = "parents";
   private List<String> parents;
 
@@ -68,11 +63,9 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * is it an hosting platform?
-   *
-   * @return isHosting
-   */
+  /// is it an hosting platform?
+  ///
+  /// @return isHosting
   @Schema(description = "is it an hosting platform?")
   @JsonProperty(value = JSON_PROPERTY_IS_HOSTING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -91,11 +84,9 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * is application or service hosted in a hosting platform (e.g. Hadoop, Paas, etc.)
-   *
-   * @return isContainer
-   */
+  /// is application or service hosted in a hosting platform (e.g. Hadoop, Paas, etc.)
+  ///
+  /// @return isContainer
   @Schema(
       description =
           "is application or service hosted in a hosting platform (e.g. Hadoop, Paas, etc.)")
@@ -116,11 +107,9 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * is it used for referencing/inheriting only?
-   *
-   * @return isTechnical
-   */
+  /// is it used for referencing/inheriting only?
+  ///
+  /// @return isTechnical
   @Schema(description = "is it used for referencing/inheriting only?")
   @JsonProperty(value = JSON_PROPERTY_IS_TECHNICAL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -139,22 +128,21 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * This attribute controls the permission to instantiate your component. Set it to true if other
-   * teams should be allowed to instantiate your component. (eg. Internet URL component, part of
-   * Internet scope, can be instantiated in any scope, to define connectivity from this scope to
-   * Internet URL) By default (false value), nobody can instantiate your component outside your
-   * scope. / ! \\ is_public is not the opposite of is_private!
-   *
-   * @return isPublic
-   */
+  /// This attribute controls the permission to instantiate your component. Set it to true if other
+  /// teams should be allowed to instantiate your component. (eg. Internet URL component, part of
+  /// Internet scope, can be instantiated in any scope, to define connectivity from this scope to
+  /// Internet URL) By default (false value), nobody can instantiate your component outside your
+  /// scope. / ! \\ is_public is not the opposite of is_private!
+  ///
+  /// @return isPublic
   @Schema(
       description =
           """
-  This attribute controls the permission to instantiate your component.
-  Set it to true if other teams should be allowed to instantiate your component. (eg. Internet URL component, part of Internet scope, can be instantiated in any scope, to define connectivity from this scope to Internet URL)
-  By default (false value), nobody can instantiate your component outside your scope.
-  ! \\ is_public is not the opposite of is_private!""")
+          This attribute controls the permission to instantiate your component.
+          Set it to true if other teams should be allowed to instantiate your component. (eg. Internet URL component, part of Internet scope, can be instantiated in any scope, to define connectivity from this scope to Internet URL)
+          By default (false value), nobody can instantiate your component outside your scope.
+          ! \\ is_public is not the opposite of is_private!\
+          """)
   @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable Boolean getIsPublic() {
@@ -172,22 +160,21 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * This attribute controls the permission to set your component as a target of a dependency, from
-   * another scope than yours. Set it to true, if you want to limit the usage of this component as
-   * target, to your scope only. By default (false value), everyone can connect to your component. /
-   * ! \\ is_private is not the opposite of is_public!
-   *
-   * @return isPrivate
-   */
+  /// This attribute controls the permission to set your component as a target of a dependency, from
+  /// another scope than yours. Set it to true, if you want to limit the usage of this component as
+  /// target, to your scope only. By default (false value), everyone can connect to your component.
+  /// / ! \\ is_private is not the opposite of is_public!
+  ///
+  /// @return isPrivate
   @Schema(
       description =
           """
-  This attribute controls the permission to set your component as a target of a dependency, from another scope than yours.
-  Set it to true, if you want to limit the usage of this component as target, to your scope only.
-  By default (false value), everyone can connect to your component.
+          This attribute controls the permission to set your component as a target of a dependency, from another scope than yours.
+          Set it to true, if you want to limit the usage of this component as target, to your scope only.
+          By default (false value), everyone can connect to your component.
 
-  ! \\ is_private is not the opposite of is_public!""")
+          ! \\ is_private is not the opposite of is_public!\
+          """)
   @JsonProperty(value = JSON_PROPERTY_IS_PRIVATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable Boolean getIsPrivate() {
@@ -205,11 +192,9 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * Other team can inherit from this component ?
-   *
-   * @return isPublicInheritance
-   */
+  /// Other team can inherit from this component ?
+  ///
+  /// @return isPublicInheritance
   @Schema(description = "Other team can inherit from this component ?")
   @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC_INHERITANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -228,17 +213,16 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * Other team can create dependency from this component ? If true, dependencies from other scopes
-   * can have your component as a source.
-   *
-   * @return isPublicDependency
-   */
+  /// Other team can create dependency from this component ? If true, dependencies from other scopes
+  /// can have your component as a source.
+  ///
+  /// @return isPublicDependency
   @Schema(
       description =
           """
-  Other team can create dependency from this component?
-  If true, dependencies from other scopes can have your component as a source.""")
+          Other team can create dependency from this component?
+          If true, dependencies from other scopes can have your component as a source.\
+          """)
   @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC_DEPENDENCY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable Boolean getIsPublicDependency() {
@@ -251,54 +235,23 @@ public class V1ComponentSpec {
     this.isPublicDependency = isPublicDependency;
   }
 
+  @Override
   public V1ComponentSpec deprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
+    super.deprecatedStatus(deprecatedStatus);
     return this;
   }
 
-  /**
-   * Get deprecatedStatus
-   *
-   * @return deprecatedStatus
-   */
-  @Valid
-  @Schema(description = "Deprecated status of the component.")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable DeprecatedStatus getDeprecatedStatus() {
-    return deprecatedStatus;
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
-  }
-
+  @Override
   public V1ComponentSpec deprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
+    super.deprecatedMessage(deprecatedMessage);
     return this;
   }
 
-  /**
-   * Additional info on the deprecated component (e.g. replacement information/ owner contact
-   * details)
-   *
-   * @return deprecatedMessage
-   */
-  @Schema(
-      description =
-          "Additional info on the deprecated component (e.g. replacement information/ owner contact details)")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable String getDeprecatedMessage() {
-    return deprecatedMessage;
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
+  @Override
+  public V1ComponentSpec deprecationBlockingFrom(
+      @Nullable java.time.LocalDate deprecationBlockingFrom) {
+    super.deprecationBlockingFrom(deprecationBlockingFrom);
+    return this;
   }
 
   public V1ComponentSpec parents(List<String> parents) {
@@ -314,11 +267,9 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * List of Parents
-   *
-   * @return parents
-   */
+  /// List of Parents
+  ///
+  /// @return parents
   @NotNull
   @Schema(required = true, description = "List of Parents")
   @JsonProperty(value = JSON_PROPERTY_PARENTS, required = true)
@@ -338,11 +289,9 @@ public class V1ComponentSpec {
     return this;
   }
 
-  /**
-   * Get accessControl
-   *
-   * @return accessControl
-   */
+  /// Get accessControl
+  ///
+  /// @return accessControl
   @Valid
   @Schema(description = "Access control configuration for the component.")
   @JsonProperty(value = JSON_PROPERTY_ACCESS_CONTROL)
@@ -357,7 +306,7 @@ public class V1ComponentSpec {
     this.accessControl = accessControl;
   }
 
-  /** Return true if this v1.ComponentSpec object is equal to o. */
+  /// Return true if this v1.ComponentSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -374,8 +323,7 @@ public class V1ComponentSpec {
         && Objects.equals(this.isPrivate, v1ComponentSpec.isPrivate)
         && Objects.equals(this.isPublicInheritance, v1ComponentSpec.isPublicInheritance)
         && Objects.equals(this.isPublicDependency, v1ComponentSpec.isPublicDependency)
-        && Objects.equals(this.deprecatedStatus, v1ComponentSpec.deprecatedStatus)
-        && Objects.equals(this.deprecatedMessage, v1ComponentSpec.deprecatedMessage)
+        && hasSameDeprecationFields(v1ComponentSpec)
         && Objects.equals(this.parents, v1ComponentSpec.parents)
         && Objects.equals(this.accessControl, v1ComponentSpec.accessControl);
   }
@@ -390,8 +338,9 @@ public class V1ComponentSpec {
         isPrivate,
         isPublicInheritance,
         isPublicDependency,
-        deprecatedStatus,
-        deprecatedMessage,
+        getDeprecatedStatus(),
+        getDeprecatedMessage(),
+        getDeprecationBlockingFrom(),
         parents,
         accessControl);
   }
@@ -409,17 +358,23 @@ public class V1ComponentSpec {
         .append(toIndentedString(isPublicInheritance))
         .append("\n");
     sb.append("    isPublicDependency: ").append(toIndentedString(isPublicDependency)).append("\n");
-    sb.append("    deprecatedStatus: ").append(toIndentedString(deprecatedStatus)).append("\n");
-    sb.append("    deprecatedMessage: ").append(toIndentedString(deprecatedMessage)).append("\n");
+    sb.append("    deprecatedStatus: ")
+        .append(toIndentedString(getDeprecatedStatus()))
+        .append("\n");
+    sb.append("    deprecatedMessage: ")
+        .append(toIndentedString(getDeprecatedMessage()))
+        .append("\n");
+    sb.append("    deprecationBlockingFrom: ")
+        .append(toIndentedString(getDeprecationBlockingFrom()))
+        .append("\n");
     sb.append("    parents: ").append(toIndentedString(parents)).append("\n");
     sb.append("    accessControl: ").append(toIndentedString(accessControl)).append("\n");
     sb.append("}");
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

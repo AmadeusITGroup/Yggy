@@ -206,7 +206,7 @@ public class AccessControlService
       this.version = version;
     }
 
-    /** Initializes before get */
+    /// Initializes before get
     @Override
     protected void init() {
       super.init();
@@ -226,11 +226,9 @@ public class AccessControlService
       this.entity = entity;
     }
 
-    /**
-     * Gets a result.
-     *
-     * @return a result
-     */
+    /// Gets a result.
+    ///
+    /// @return a result
     @Override
     public T get() {
       init();
@@ -249,7 +247,7 @@ public class AccessControlService
       super(version);
     }
 
-    /** Initializes AccessControlEntitiesRepository in version */
+    /// Initializes AccessControlEntitiesRepository in version
     @Override
     protected void init() {
       repository = new AccessControlEntitiesRepository();
@@ -282,11 +280,9 @@ public class AccessControlService
       this.repository = null;
     }
 
-    /**
-     * Gets a new repository.
-     *
-     * @return a result
-     */
+    /// Gets a new repository.
+    ///
+    /// @return a result
     @Override
     public ConcurrentRepository<T> get() {
       init();

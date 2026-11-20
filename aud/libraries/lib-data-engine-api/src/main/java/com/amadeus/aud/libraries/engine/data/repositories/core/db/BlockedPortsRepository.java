@@ -26,7 +26,7 @@ public class BlockedPortsRepository extends ConcurrentRepository<BlockedPort> {
 
     return protocolBlockedPortRanges.computeIfAbsent(
         protocol,
-        (String k) -> {
+        (String _) -> {
           ConcurrentMap<String, BlockedPort> data = getData();
           if (data == null) {
             return null;

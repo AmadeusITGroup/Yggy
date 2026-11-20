@@ -59,10 +59,8 @@ class DeviceTypeGroupTest {
 
       assertThat(groups)
           .singleElement()
-          .satisfies(
-              group ->
-                  assertThat(group.deviceNames())
-                      .containsExactly("fw-apple", "fw-Mango", "fw-Zebra"));
+          .satisfies(group ->
+              assertThat(group.deviceNames()).containsExactly("fw-apple", "fw-Mango", "fw-Zebra"));
     }
 
     @Test
@@ -142,10 +140,8 @@ class DeviceTypeGroupTest {
 
       assertThat(groups)
           .singleElement()
-          .satisfies(
-              group ->
-                  assertThat(group.deviceNames())
-                      .containsExactly("fw-apple", "fw-Mango", "fw-Zebra"));
+          .satisfies(group ->
+              assertThat(group.deviceNames()).containsExactly("fw-apple", "fw-Mango", "fw-Zebra"));
     }
 
     @Test

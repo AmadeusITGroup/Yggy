@@ -2,7 +2,7 @@ package com.amadeus.aud.libraries.json.schema.services;
 
 import com.amadeus.aud.libraries.json.schema.ports.SchemaPort;
 import com.amadeus.aud.libraries.yaml.models.AbstractOpenApiSchema;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.utils.DefaultKindMapper;
 import com.amadeus.aud.libraries.yaml.models.utils.JacksonPropertyUtils;
 import com.amadeus.aud.libraries.yaml.models.utils.KindMapper;
@@ -34,12 +34,10 @@ import java.util.Set;
 import java.util.UUID;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/**
- * Builds a standalone JSON Schema for the V1 YAML resources.
- *
- * <p>The generated schema is intentionally based on Jackson's serialized view of the model classes,
- * while using the model annotations for descriptions and required properties.
- */
+/// Builds a standalone JSON Schema for the V1 YAML resources.
+///
+/// The generated schema is intentionally based on Jackson's serialized view of the model classes,
+/// while using the model annotations for descriptions and required properties.
 @ApplicationScoped
 public final class V1JsonSchemaGenerator implements SchemaPort {
   private static final String JSON_SCHEMA_DRAFT = "https://json-schema.org/draft/2020-12/schema";
@@ -56,11 +54,9 @@ public final class V1JsonSchemaGenerator implements SchemaPort {
     this.schema = buildSchema();
   }
 
-  /**
-   * Returns a defensive copy of the generated schema.
-   *
-   * @return standalone JSON Schema document
-   */
+  /// Returns a defensive copy of the generated schema.
+  ///
+  /// @return standalone JSON Schema document
   @Override
   public JsonNode get() {
     return schema;
@@ -74,10 +70,10 @@ public final class V1JsonSchemaGenerator implements SchemaPort {
     root.put("type", "object");
     ArrayNode oneOf = root.putArray("oneOf");
 
-    List<Map.Entry<String, Class<? extends V1Base>>> mappings =
+    List<Map.Entry<String, Class<? extends BaseResource<?>>>> mappings =
         new ArrayList<>(kindMapper.mappings().entrySet());
     mappings.sort(Map.Entry.comparingByKey());
-    for (Map.Entry<String, Class<? extends V1Base>> mapping : mappings) {
+    for (Map.Entry<String, Class<? extends BaseResource<?>>> mapping : mappings) {
       context.addDefinition(mapping.getValue());
       ObjectNode branch = context.definition(mapping.getValue());
       ObjectNode kindSchema = (ObjectNode) branch.get("properties").get("kind");

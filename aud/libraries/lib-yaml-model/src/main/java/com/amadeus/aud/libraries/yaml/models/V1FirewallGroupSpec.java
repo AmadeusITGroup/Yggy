@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** FirewallGroup specification */
+/// FirewallGroup specification
 @Schema(description = "FirewallGroup specification")
 @JsonPropertyOrder({
   V1FirewallGroupSpec.JSON_PROPERTY_VENDOR,
@@ -35,11 +35,9 @@ public class V1FirewallGroupSpec {
     return this;
   }
 
-  /**
-   * Name of the vendor, e.g. cisco or paloato
-   *
-   * @return vendor
-   */
+  /// Name of the vendor, e.g. cisco or paloato
+  ///
+  /// @return vendor
   @NotNull
   @Schema(required = true, description = "Name of the vendor, e.g. cisco or paloato")
   @JsonProperty(value = JSON_PROPERTY_VENDOR, required = true)
@@ -59,11 +57,9 @@ public class V1FirewallGroupSpec {
     return this;
   }
 
-  /**
-   * Name of the target
-   *
-   * @return target
-   */
+  /// Name of the target
+  ///
+  /// @return target
   @Schema(description = "Name of the target")
   @JsonProperty(value = JSON_PROPERTY_TARGET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -90,11 +86,9 @@ public class V1FirewallGroupSpec {
     return this;
   }
 
-  /**
-   * List of IPs for internet facade
-   *
-   * @return externalIps
-   */
+  /// List of IPs for internet facade
+  ///
+  /// @return externalIps
   @Schema(description = "List of IPs for internet facade")
   @JsonProperty(value = JSON_PROPERTY_EXTERNAL_IPS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -108,7 +102,7 @@ public class V1FirewallGroupSpec {
     this.externalIps = externalIps;
   }
 
-  /** Return true if this v1.FirewallGroupSpec object is equal to o. */
+  /// Return true if this v1.FirewallGroupSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -139,9 +133,8 @@ public class V1FirewallGroupSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

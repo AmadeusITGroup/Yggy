@@ -25,15 +25,14 @@ public class BaseProducerStrategy<T, U extends ProducerContext> implements Produ
 
   public static <U> Uni<U> withFailure(Uni<U> executable, U defaultValue) {
     return executable
-        .onFailure(
-            (Throwable throwable) -> {
-              Log.errorf(
-                  "Error %s happened when creating Uni<%s>: %s",
-                  throwable.toString(),
-                  defaultValue.getClass().getSimpleName(),
-                  throwable.getMessage());
-              return true;
-            })
+        .onFailure((Throwable throwable) -> {
+          Log.errorf(
+              "Error %s happened when creating Uni<%s>: %s",
+              throwable.toString(),
+              defaultValue.getClass().getSimpleName(),
+              throwable.getMessage());
+          return true;
+        })
         .recoverWithItem(defaultValue);
   }
 }

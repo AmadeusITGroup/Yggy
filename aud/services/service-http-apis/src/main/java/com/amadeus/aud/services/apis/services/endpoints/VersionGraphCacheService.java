@@ -8,7 +8,7 @@ import io.quarkus.cache.CacheResult;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-/** Dedicated service for caching version graphs. Separates cache concern from business logic. */
+/// Dedicated service for caching version graphs. Separates cache concern from business logic.
 @Singleton
 public class VersionGraphCacheService {
 
@@ -19,10 +19,8 @@ public class VersionGraphCacheService {
     this.graphService = graphService;
   }
 
-  /**
-   * Builds and caches the graph for a given version. The @CacheResult interceptor will now properly
-   * intercept via CDI proxy.
-   */
+  /// Builds and caches the graph for a given version. The @CacheResult interceptor will now
+  /// properly intercept via CDI proxy.
   @CacheResult(cacheName = "versionGraph")
   public Graph buildVersionGraph(Version version) {
     GraphBuilder builder = new GraphBuilder(version.getVersionNumber(), true);

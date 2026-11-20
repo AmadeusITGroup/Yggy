@@ -74,11 +74,8 @@ class AudRequirementsLocalFileServiceTest {
           .when(localFileService)
           .initObjects(eq("1.2.3"), any(String[].class), same(sut), eq(false));
 
-      assertThatThrownBy(
-              () ->
-                  sut.initObjects("1.2.3", false)
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.initObjects("1.2.3", false).await().atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(java.util.concurrent.CompletionException.class)
           .hasRootCauseInstanceOf(IOException.class)
           .hasRootCauseMessage("requirements missing");
@@ -98,16 +95,15 @@ class AudRequirementsLocalFileServiceTest {
       assertThat(repository.getDataSHA256Hash()).hasSize(64);
       assertThat(repository.getData().requirements())
           .singleElement()
-          .satisfies(
-              (Requirement requirement) -> {
-                assertThat(requirement.getName()).isEqualTo("Application");
-                assertThat(requirement.getScope()).isEqualTo("Application");
-                assertThat(requirement.getRepo()).isEqualTo("projects/AUD/repos/application/raw/");
-                assertThat(requirement.getFiles())
-                    .extracting(java.io.File::getPath)
-                    .containsExactly("Application.yml");
-                assertThat(requirement.getVersion()).isEqualTo("1.2.3");
-              });
+          .satisfies((Requirement requirement) -> {
+            assertThat(requirement.getName()).isEqualTo("Application");
+            assertThat(requirement.getScope()).isEqualTo("Application");
+            assertThat(requirement.getRepo()).isEqualTo("projects/AUD/repos/application/raw/");
+            assertThat(requirement.getFiles())
+                .extracting(java.io.File::getPath)
+                .containsExactly("Application.yml");
+            assertThat(requirement.getVersion()).isEqualTo("1.2.3");
+          });
     }
 
     @Test
@@ -118,11 +114,10 @@ class AudRequirementsLocalFileServiceTest {
 
       assertThat(repository.getData().requirements())
           .singleElement()
-          .satisfies(
-              (Requirement requirement) -> {
-                assertThat(requirement.getName()).isEqualTo("JsonScope");
-                assertThat(requirement.getVersion()).isEqualTo("2.0.0");
-              });
+          .satisfies((Requirement requirement) -> {
+            assertThat(requirement.getName()).isEqualTo("JsonScope");
+            assertThat(requirement.getVersion()).isEqualTo("2.0.0");
+          });
     }
 
     @Test

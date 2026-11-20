@@ -23,6 +23,22 @@
 
   <dependencies>
     <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-aud-service</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-ip-report-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-ip-report-service</artifactId>
+      <version>${project.version}</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-jackson</artifactId>
     </dependency>
@@ -42,24 +58,7 @@
     <dependency>
       <groupId>org.junit.platform</groupId>
       <artifactId>junit-platform-launcher</artifactId>
-      <version>${junit.version}</version>
       <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-ip-report-api</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-ip-report-service</artifactId>
-      <version>${project.version}</version>
-      <scope>runtime</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-aud-service</artifactId>
-      <version>${project.version}</version>
     </dependency>
   </dependencies>
 

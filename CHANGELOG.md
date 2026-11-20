@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2026-11-20]
+
+### Added
+
+- Added detailed statistics per Dependency Instances per Scope
+- Added a deprecation blocking date field to the model
+- Added missing GraphQL endpoints
+
+### Changed
+
+- Updated the Java version of all libraries to Java 25
+- Replaced BlacklistCidr and BlacklistUrl with a generic Blacklist implementation
+- Bumped all dependencies and the Google Format version
+
+### Fixed
+
+- Improved the error handling of invalid Landing Zones
+
 ## [v2026-10-27]
 
 ### Added

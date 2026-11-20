@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Dependency specification */
+/// Dependency specification
 @Schema(description = "Dependency specification")
 @JsonPropertyOrder({
   V1DependencySpec.JSON_PROPERTY_COMPONENT,
@@ -33,11 +33,9 @@ public class V1DependencySpec {
     return this;
   }
 
-  /**
-   * Name of the source component
-   *
-   * @return component
-   */
+  /// Name of the source component
+  ///
+  /// @return component
   @NotNull
   @Schema(required = true, description = "Name of the source component")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT, required = true)
@@ -57,11 +55,9 @@ public class V1DependencySpec {
     return this;
   }
 
-  /**
-   * Name of the target component
-   *
-   * @return targetComponent
-   */
+  /// Name of the target component
+  ///
+  /// @return targetComponent
   @NotNull
   @Schema(required = true, description = "Name of the target component")
   @JsonProperty(value = JSON_PROPERTY_TARGET_COMPONENT, required = true)
@@ -81,11 +77,9 @@ public class V1DependencySpec {
     return this;
   }
 
-  /**
-   * Each dependency should be justified.
-   *
-   * @return securityJustification
-   */
+  /// Each dependency should be justified.
+  ///
+  /// @return securityJustification
   @Schema(description = "Each dependency should be justified.")
   @JsonProperty(value = JSON_PROPERTY_SECURITY_JUSTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -99,7 +93,7 @@ public class V1DependencySpec {
     this.securityJustification = securityJustification;
   }
 
-  /** Return true if this v1.DependencySpec object is equal to o. */
+  /// Return true if this v1.DependencySpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -132,9 +126,8 @@ public class V1DependencySpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

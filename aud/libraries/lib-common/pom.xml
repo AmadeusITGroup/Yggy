@@ -12,9 +12,8 @@
   <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <unittests.instruction.coverage>0.54</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.43</unittests.branch.coverage>
+    <unittests.instruction.coverage>0.60</unittests.instruction.coverage>
+    <unittests.branch.coverage>0.52</unittests.branch.coverage>
   </properties>
 
   <dependencies>

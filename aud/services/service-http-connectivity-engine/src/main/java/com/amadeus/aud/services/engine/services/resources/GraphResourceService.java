@@ -23,6 +23,7 @@ import jakarta.ws.rs.NotSupportedException;
 import jakarta.ws.rs.core.Response;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 @Singleton
 public class GraphResourceService {
@@ -118,7 +119,7 @@ public class GraphResourceService {
     throw new NotSupportedException("Deleting graph versions is not supported");
   }
 
-  /** Get edges for a specific graph version with pagination to avoid memory issues */
+  /// Get edges for a specific graph version with pagination to avoid memory issues
   public List<Edge> getGraphEdges(
       String versionNumber,
       @Nullable List<String> landingZones,
@@ -157,10 +158,8 @@ public class GraphResourceService {
         .indefinitely();
   }
 
-  /**
-   * Get edges connecting specific source and destination node IDs. This method is optimized for
-   * connectivity queries.
-   */
+  /// Get edges connecting specific source and destination node IDs. This method is optimized for
+  /// connectivity queries.
   public List<Edge> getGraphEdgesByNodeIds(
       String versionNumber,
       List<String> sourceNodeIds,
@@ -178,7 +177,7 @@ public class GraphResourceService {
         .indefinitely();
   }
 
-  /** Get edges for a specific scope */
+  /// Get edges for a specific scope
   public List<Edge> getGraphEdgesByScope(
       String versionNumber, @Nullable String scope, int page, int size) {
     GraphVersion graphVersion = graphCoreService.getVersion(versionNumber);
@@ -202,7 +201,7 @@ public class GraphResourceService {
         .indefinitely();
   }
 
-  /** Get nodes for a specific graph version with pagination */
+  /// Get nodes for a specific graph version with pagination
   public List<Node> getGraphNodes(
       String versionNumber,
       @Nullable List<String> landingZones,
@@ -236,15 +235,24 @@ public class GraphResourceService {
     return graphDbService.getGraphNodes(versionNumber, page, size).await().indefinitely();
   }
 
-  /**
-   * Get pre-computed statistics for a graph version. Statistics are computed once at graph
-   * initialization time and cached since the graph is immutable.
-   */
+  /// Get pre-computed statistics for a graph version. Statistics are computed once at graph
+  /// initialization time and cached since the graph is immutable.
   public GraphStatistics getGraphStatistics(String versionNumber) {
     GraphVersion graphVersion = graphCoreService.getVersion(versionNumber);
     if (graphVersion == null) {
       throw new NotFoundException("Version not found: " + versionNumber);
     }
     return graphVersion.toStatistics();
+  }
+
+  public Map<String, Long> getDependencyInstanceLinkCounts(String versionNumber, String scope) {
+    GraphVersion graphVersion = graphCoreService.getVersion(versionNumber);
+    if (graphVersion == null) {
+      throw new NotFoundException("Version not found: " + versionNumber);
+    }
+    return graphDbService
+        .getDependencyInstanceLinkCounts(graphVersion.getVersion(), scope)
+        .await()
+        .indefinitely();
   }
 }

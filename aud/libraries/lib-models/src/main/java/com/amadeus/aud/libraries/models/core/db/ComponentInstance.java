@@ -27,6 +27,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -186,6 +187,11 @@ public class ComponentInstance extends BaseInstance<V1ComponentInstance>
   @Override
   public @Nullable String getDeprecatedMessage() {
     return getData().getSpec().getDeprecatedMessage();
+  }
+
+  @Override
+  public @Nullable LocalDate getDeprecationBlockingFrom() {
+    return getData().getSpec().getDeprecationBlockingFrom();
   }
 
   public V1ComponentInstanceSpec.EndpointTypeEnum getEndpointType() {
@@ -507,13 +513,11 @@ public class ComponentInstance extends BaseInstance<V1ComponentInstance>
     return objectGroupNameCache.computeIfAbsent(direction, this::calculateObjectGroupName);
   }
 
-  /**
-   * Logic:
-   *
-   * <p>AND within a single selector (all entries must match)
-   *
-   * <p>OR across selectors (any one selector matching is sufficient)
-   */
+  /// Logic:
+  ///
+  /// AND within a single selector (all entries must match)
+  ///
+  /// OR across selectors (any one selector matching is sufficient)
   public boolean areLabelsMatching(@Nullable Set<Map<String, String>> selectors) {
     if (selectors == null || selectors.isEmpty()) {
       return false;
@@ -976,7 +980,7 @@ public class ComponentInstance extends BaseInstance<V1ComponentInstance>
       initNonContainerEndpoints(internetUrlComponent, extranetUrlComponent);
     }
 
-    internalEndpoints.computeIfAbsent(direction, k -> new HashSet<>());
+    internalEndpoints.computeIfAbsent(direction, _ -> new HashSet<>());
   }
 
   // ═══════════════════════════════════════════════════════════════════════════════
@@ -1297,7 +1301,7 @@ public class ComponentInstance extends BaseInstance<V1ComponentInstance>
       Endpoint cidrEndpoint =
           new Endpoint(Endpoint.TypeEnum.CIDR, ipAddress, ipAddressInstance.getHost());
       addEndpointBothDirections(cidrEndpoint);
-    } catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException _) {
       Log.warnf(
           "ComponentInstance %s has an IP address with invalid format: %s, the checker should have found it, this is a bug.",
           name, ipAddressInstanceName);
@@ -1306,13 +1310,13 @@ public class ComponentInstance extends BaseInstance<V1ComponentInstance>
 
   private void addEndpoints(Direction direction, @Nullable Set<Endpoint> endpoints) {
     if (endpoints != null) {
-      internalEndpoints.computeIfAbsent(direction, d -> new HashSet<>()).addAll(endpoints);
+      internalEndpoints.computeIfAbsent(direction, _ -> new HashSet<>()).addAll(endpoints);
     }
   }
 
   private void addEndpointBothDirections(Endpoint endpoint) {
-    internalEndpoints.computeIfAbsent(Direction.IN, d -> new HashSet<>()).add(endpoint);
-    internalEndpoints.computeIfAbsent(Direction.OUT, d -> new HashSet<>()).add(endpoint);
+    internalEndpoints.computeIfAbsent(Direction.IN, _ -> new HashSet<>()).add(endpoint);
+    internalEndpoints.computeIfAbsent(Direction.OUT, _ -> new HashSet<>()).add(endpoint);
   }
 
   public void initExtraTags() {
@@ -1543,7 +1547,7 @@ public class ComponentInstance extends BaseInstance<V1ComponentInstance>
       try {
         String value = String.join("/", InetAddresses.forString(address).getHostAddress(), "32");
         bucket.putIfAbsent(value, new CidrRange(value, ipAddressInstance.getHost()));
-      } catch (IllegalArgumentException e) {
+      } catch (IllegalArgumentException _) {
         Log.warnf(
             "ComponentInstance %s has an IP address with invalid format: %s, the checker should have found it, this is a bug.",
             componentInstance.getName(), address);
@@ -1564,9 +1568,7 @@ public class ComponentInstance extends BaseInstance<V1ComponentInstance>
     }
   }
 
-  /**
-   * @return a LinkedHashSet to ensure order is preserved
-   */
+  /// @return a LinkedHashSet to ensure order is preserved
   public LinkedHashSet<String> componentAndAncestorNames() {
     LinkedHashSet<String> names = new LinkedHashSet<>();
     names.add(this.component.getName());

@@ -44,7 +44,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.invocation.InvocationOnMock;
 import org.postgresql.copy.CopyIn;
 
-/** Tests for Postgres entity POJOs and copy writer utility classes. */
+/// Tests for Postgres entity POJOs and copy writer utility classes.
 class PostgresEntitiesAndCopyWritersTest {
 
   @SuppressWarnings("unchecked")
@@ -237,10 +237,9 @@ class PostgresEntitiesAndCopyWritersTest {
       doReturn(conn).when(ds).getConnection();
       doReturn(false).when(conn).isWrapperFor(org.postgresql.core.BaseConnection.class);
 
-      assertThatThrownBy(
-              () ->
-                  PostgresEdgeCopyWriter.batchInsertEdgesCopyBinary(
-                      ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), bc -> null))
+      assertThatThrownBy(() ->
+              PostgresEdgeCopyWriter.batchInsertEdgesCopyBinary(
+                  ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), _ -> null))
           .isInstanceOf(GraphSaveException.class)
           .hasMessageContaining("not a PostgreSQL connection");
     }
@@ -254,10 +253,9 @@ class PostgresEntitiesAndCopyWritersTest {
       javax.sql.DataSource ds = mock(javax.sql.DataSource.class);
       doThrow(new RuntimeException("datasource failure")).when(ds).getConnection();
 
-      assertThatThrownBy(
-              () ->
-                  PostgresEdgeCopyWriter.batchInsertEdgesCopyBinary(
-                      ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), bc -> null))
+      assertThatThrownBy(() ->
+              PostgresEdgeCopyWriter.batchInsertEdgesCopyBinary(
+                  ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), _ -> null))
           .isInstanceOf(GraphSaveException.class)
           .hasMessageContaining("Failed to batch insert edges");
     }
@@ -286,7 +284,7 @@ class PostgresEntitiesAndCopyWritersTest {
       doReturn(1L).when(copyIn).endCopy(); // matches the single valid edge
 
       PostgresEdgeCopyWriter.batchInsertEdgesCopyBinary(
-          ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), bc -> copyManager);
+          ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), _ -> copyManager);
 
       verify(copyIn, org.mockito.Mockito.atLeastOnce())
           .writeToCopy(any(byte[].class), anyInt(), anyInt());
@@ -306,10 +304,9 @@ class PostgresEntitiesAndCopyWritersTest {
       doReturn(0L).when(copyIn).endCopy(); // mismatch: 1 valid edge expected, 0 reported
       doReturn(true).when(copyIn).isActive();
 
-      assertThatThrownBy(
-              () ->
-                  PostgresEdgeCopyWriter.batchInsertEdgesCopyBinary(
-                      ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), bc -> copyManager))
+      assertThatThrownBy(() ->
+              PostgresEdgeCopyWriter.batchInsertEdgesCopyBinary(
+                  ds, 1, List.of(edge), Map.of(src, 1L, dst, 2L), _ -> copyManager))
           .isInstanceOf(GraphSaveException.class)
           .hasMessageContaining("row count mismatch");
 
@@ -432,7 +429,7 @@ class PostgresEntitiesAndCopyWritersTest {
           .writeToCopy(org.mockito.ArgumentMatchers.any(byte[].class), anyInt(), anyInt());
 
       Map<ComponentInstance, Long> result =
-          PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 7, List.of(node), ignored -> copyManager);
+          PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 7, List.of(node), _ -> copyManager);
 
       String copiedCsv = copiedCsvBytes.toString(StandardCharsets.UTF_8);
       assertThat(result).containsEntry(node, 10L);
@@ -449,7 +446,7 @@ class PostgresEntitiesAndCopyWritersTest {
       doReturn(false).when(conn).isWrapperFor(org.postgresql.core.BaseConnection.class);
 
       assertThatThrownBy(
-              () -> PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 1, List.of(node), bc -> null))
+              () -> PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 1, List.of(node), _ -> null))
           .isInstanceOf(GraphSaveException.class)
           .hasMessageContaining("not a PostgreSQL connection");
     }
@@ -462,7 +459,7 @@ class PostgresEntitiesAndCopyWritersTest {
       doThrow(new RuntimeException("datasource failure")).when(ds).getConnection();
 
       assertThatThrownBy(
-              () -> PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 1, List.of(node), bc -> null))
+              () -> PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 1, List.of(node), _ -> null))
           .isInstanceOf(GraphSaveException.class)
           .hasMessageContaining("Failed to batch insert nodes");
     }
@@ -477,9 +474,8 @@ class PostgresEntitiesAndCopyWritersTest {
 
       // The exception is expected; this test verifies null-safe CSV construction
       // doesn't throw NPE before reaching the DataSource call
-      assertThatThrownBy(
-              () ->
-                  PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 1, List.of(nodeNoLz), bc -> null))
+      assertThatThrownBy(() ->
+              PostgresNodeCopyWriter.batchInsertNodesCopy(ds, 1, List.of(nodeNoLz), _ -> null))
           .isInstanceOf(GraphSaveException.class);
     }
 
@@ -510,7 +506,7 @@ class PostgresEntitiesAndCopyWritersTest {
 
       Map<ComponentInstance, Long> result =
           PostgresNodeCopyWriter.batchInsertNodesCopy(
-              ds, 7, List.of(nodeA, nodeB), ignored -> copyManager);
+              ds, 7, List.of(nodeA, nodeB), _ -> copyManager);
 
       assertThat(result).containsEntry(nodeA, 10L).containsEntry(nodeB, 11L);
     }
@@ -540,10 +536,9 @@ class PostgresEntitiesAndCopyWritersTest {
       doReturn("ci-a").when(rs).getString("componentinstanceid");
       doReturn(10L).when(rs).getLong("id");
 
-      assertThatThrownBy(
-              () ->
-                  PostgresNodeCopyWriter.batchInsertNodesCopy(
-                      ds, 8, List.of(nodeA, nodeB), ignored -> copyManager))
+      assertThatThrownBy(() ->
+              PostgresNodeCopyWriter.batchInsertNodesCopy(
+                  ds, 8, List.of(nodeA, nodeB), _ -> copyManager))
           .isInstanceOf(GraphSaveException.class)
           .hasMessageContaining("No generated ID found for node ci-b");
     }
@@ -622,20 +617,17 @@ class PostgresEntitiesAndCopyWritersTest {
     void findByVersionRankWithLandingZonesAndPlatformsCoversAllBranches() {
       PostgresNodeRepository repo = repositoryWithUnsatisfiedManagers();
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithLandingZonesAndPlatforms(
-                      1, List.of("lz"), List.of("p"), 0, 10))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithLandingZonesAndPlatforms(
+                  1, List.of("lz"), List.of("p"), 0, 10))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithLandingZonesAndPlatforms(1, List.of("lz"), null, 0, 10))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithLandingZonesAndPlatforms(1, List.of("lz"), null, 0, 10))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithLandingZonesAndPlatforms(1, null, List.of("p"), 0, 10))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithLandingZonesAndPlatforms(1, null, List.of("p"), 0, 10))
           .isInstanceOf(IllegalStateException.class);
 
       assertThatThrownBy(
@@ -814,40 +806,47 @@ class PostgresEntitiesAndCopyWritersTest {
 
       assertThatThrownBy(() -> repo.findByVersionRankWithScope(1, 0, 10, "scope-1"))
           .isInstanceOf(IllegalStateException.class);
+
+      assertThatThrownBy(() -> repo.countByDependencyInstances(1, Set.of("dependency")))
+          .isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
+    void dependencyInstanceCountsDoNotQueryAnEmptyIdSet() {
+      PostgresEdgeRepository repo = repositoryWithUnsatisfiedManagers();
+
+      assertThat(repo.countByDependencyInstances(1, Set.of())).isEmpty();
     }
 
     @Test
     void findByVersionRankWithLandingZonesCoversDirectionBranches() {
       PostgresEdgeRepository repo = repositoryWithUnsatisfiedManagers();
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithLandingZones(
-                      1,
-                      0,
-                      10,
-                      List.of("lz"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.INBOUND))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithLandingZones(
+                  1,
+                  0,
+                  10,
+                  List.of("lz"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.INBOUND))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithLandingZones(
-                      1,
-                      0,
-                      10,
-                      List.of("lz"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.OUTBOUND))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithLandingZones(
+                  1,
+                  0,
+                  10,
+                  List.of("lz"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.OUTBOUND))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithLandingZones(
-                      1,
-                      0,
-                      10,
-                      List.of("lz"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.ANY))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithLandingZones(
+                  1,
+                  0,
+                  10,
+                  List.of("lz"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.ANY))
           .isInstanceOf(IllegalStateException.class);
 
       assertThatThrownBy(
@@ -864,34 +863,31 @@ class PostgresEntitiesAndCopyWritersTest {
     void findByVersionRankWithPlatformsCoversDirectionBranches() {
       PostgresEdgeRepository repo = repositoryWithUnsatisfiedManagers();
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithPlatforms(
-                      1,
-                      0,
-                      10,
-                      List.of("p"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.INBOUND))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithPlatforms(
+                  1,
+                  0,
+                  10,
+                  List.of("p"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.INBOUND))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithPlatforms(
-                      1,
-                      0,
-                      10,
-                      List.of("p"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.OUTBOUND))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithPlatforms(
+                  1,
+                  0,
+                  10,
+                  List.of("p"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.OUTBOUND))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithPlatforms(
-                      1,
-                      0,
-                      10,
-                      List.of("p"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.ANY))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithPlatforms(
+                  1,
+                  0,
+                  10,
+                  List.of("p"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.ANY))
           .isInstanceOf(IllegalStateException.class);
 
       assertThatThrownBy(() -> repo.findByVersionRankWithPlatforms(1, 0, 10, List.of(), null))
@@ -904,34 +900,31 @@ class PostgresEntitiesAndCopyWritersTest {
     void findByVersionRankWithTargetsCoversDirectionBranches() {
       PostgresEdgeRepository repo = repositoryWithUnsatisfiedManagers();
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithTargets(
-                      1,
-                      0,
-                      10,
-                      List.of("t"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.INBOUND))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithTargets(
+                  1,
+                  0,
+                  10,
+                  List.of("t"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.INBOUND))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithTargets(
-                      1,
-                      0,
-                      10,
-                      List.of("t"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.OUTBOUND))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithTargets(
+                  1,
+                  0,
+                  10,
+                  List.of("t"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.OUTBOUND))
           .isInstanceOf(IllegalStateException.class);
 
-      assertThatThrownBy(
-              () ->
-                  repo.findByVersionRankWithTargets(
-                      1,
-                      0,
-                      10,
-                      List.of("t"),
-                      com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.ANY))
+      assertThatThrownBy(() ->
+              repo.findByVersionRankWithTargets(
+                  1,
+                  0,
+                  10,
+                  List.of("t"),
+                  com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection.ANY))
           .isInstanceOf(IllegalStateException.class);
 
       assertThatThrownBy(() -> repo.findByVersionRankWithTargets(1, 0, 10, List.of(), null))

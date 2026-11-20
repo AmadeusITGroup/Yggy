@@ -10,7 +10,7 @@ import java.util.Optional;
 public record SecurityMatrix(Map<String, Map<String, V1ConnectionSpec.ControlEnum>> matrix) {
 
   public void addControl(String source, String target, V1ConnectionSpec.ControlEnum control) {
-    matrix.computeIfAbsent(source, k -> new HashMap<>()).put(target, control);
+    matrix.computeIfAbsent(source, _ -> new HashMap<>()).put(target, control);
   }
 
   public @Nullable V1ConnectionSpec.ControlEnum getControl(String source, String target) {

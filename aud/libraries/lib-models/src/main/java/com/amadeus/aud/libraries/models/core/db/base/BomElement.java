@@ -2,16 +2,13 @@ package com.amadeus.aud.libraries.models.core.db.base;
 
 import com.amadeus.aud.libraries.common.WithId;
 import com.amadeus.aud.libraries.models.core.db.Scope;
-import com.amadeus.aud.libraries.yaml.models.ModelElement;
 
-/**
- * Interface representing a BOM (Bill of Materials) element.
- *
- * <p>a BOM element is an element that has links/pointers to other elements such as Scopes,
- * children, components, etc.
- *
- * <p>Compare with {@link ModelElement}
- */
+/// Interface representing a BOM (Bill of Materials) element.
+///
+/// a BOM element is an element that has links/pointers to other elements such as Scopes, children,
+/// components, etc.
+///
+/// Compare with [com.amadeus.aud.libraries.yaml.models.ModelElement]
 public interface BomElement extends WithId {
   String DEFAULT_DOMAIN = "Governance";
 

@@ -17,7 +17,8 @@ class JsonPathLinkTest {
     assertThat(output)
         .isEqualTo(
             """
-          {"title":null,"jsonPath":"file://this.txt","uri":"$.a.b","display":"href","type":"jsonpath"}""");
+            {"title":null,"jsonPath":"file://this.txt","uri":"$.a.b","display":"href","type":"jsonpath"}\
+            """);
   }
 
   @Test
@@ -29,6 +30,7 @@ class JsonPathLinkTest {
     assertThat(output)
         .isEqualTo(
             """
-          {"title":"Hello","jsonPath":"file://this.txt","uri":"$.a.b","display":"href","type":"jsonpath"}""");
+            {"title":"Hello","jsonPath":"file://this.txt","uri":"$.a.b","display":"href","type":"jsonpath"}\
+            """);
   }
 }

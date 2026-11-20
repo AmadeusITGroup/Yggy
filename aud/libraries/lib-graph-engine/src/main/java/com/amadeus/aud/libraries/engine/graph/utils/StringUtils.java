@@ -6,10 +6,8 @@ public final class StringUtils {
 
   private StringUtils() {}
 
-  /**
-   * Properly escape CSV values to handle commas, quotes, and newlines According to RFC 4180 CSV
-   * specification
-   */
+  /// Properly escape CSV values to handle commas, quotes, and newlines According to RFC 4180 CSV
+  /// specification
   public static String escapeCsvValue(@Nullable String value) {
     if (value == null) {
       return "";
@@ -29,10 +27,8 @@ public final class StringUtils {
     return value;
   }
 
-  /**
-   * Escape values for PostgreSQL TEXT format (tab-delimited) Only needs to escape tabs, newlines,
-   * carriage returns, and backslashes Much more efficient than CSV escaping
-   */
+  /// Escape values for PostgreSQL TEXT format (tab-delimited) Only needs to escape tabs, newlines,
+  /// carriage returns, and backslashes Much more efficient than CSV escaping
   public static String escapeTextValue(@Nullable String value) {
     if (value == null) {
       // PostgreSQL NULL representation in TEXT format

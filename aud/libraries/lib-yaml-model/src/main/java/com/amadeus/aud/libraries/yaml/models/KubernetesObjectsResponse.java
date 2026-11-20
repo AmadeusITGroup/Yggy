@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Response object of the Kubernetes object service */
+/// Response object of the Kubernetes object service
 @Schema(description = "Response object of the Kubernetes object service")
 @JsonPropertyOrder({
   KubernetesObjectsResponse.JSON_PROPERTY_PAAS_COMPONENTS,
@@ -40,11 +40,9 @@ public class KubernetesObjectsResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get paasComponents
-   *
-   * @return paasComponents
-   */
+  /// Get paasComponents
+  ///
+  /// @return paasComponents
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PAAS_COMPONENTS, required = true)
@@ -72,11 +70,9 @@ public class KubernetesObjectsResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get networkSets
-   *
-   * @return networkSets
-   */
+  /// Get networkSets
+  ///
+  /// @return networkSets
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NETWORK_SETS, required = true)
@@ -115,7 +111,7 @@ public class KubernetesObjectsResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this KubernetesObjectsResponse object is equal to o. */
+  /// Return true if this KubernetesObjectsResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -146,9 +142,8 @@ public class KubernetesObjectsResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

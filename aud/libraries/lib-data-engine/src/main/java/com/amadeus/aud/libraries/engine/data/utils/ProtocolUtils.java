@@ -5,17 +5,13 @@ import com.google.common.collect.Range;
 import jakarta.annotation.Nullable;
 import java.util.Locale;
 
-/**
- * This method is used to create a range of protocol ports from a string. We map each protocol to a
- * number. Since we have only 3 protocols, we can map them to the following numbers:
- *
- * <ul>
- *   <li>"tcp" -> 0
- *   <li>"udp" -> 1
- *   <li>"icmp" -> 2
- *   <li>"*" -> [0, 2]
- * </ul>
- */
+/// This method is used to create a range of protocol ports from a string. We map each protocol to a
+/// number. Since we have only 3 protocols, we can map them to the following numbers:
+///
+/// - "tcp" -> 0
+/// - "udp" -> 1
+/// - "icmp" -> 2
+/// - "*" -> [0, 2]
 public final class ProtocolUtils {
   public static final String ALL_WILDCARD = "*";
 

@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({
   SubnetPort.JSON_PROPERTY_NAME,
@@ -48,11 +48,9 @@ public class SubnetPort extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -80,11 +78,9 @@ public class SubnetPort extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get cidrs
-   *
-   * @return cidrs
-   */
+  /// Get cidrs
+  ///
+  /// @return cidrs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_CIDRS, required = true)
@@ -112,11 +108,9 @@ public class SubnetPort extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get dstCidrs
-   *
-   * @return dstCidrs
-   */
+  /// Get dstCidrs
+  ///
+  /// @return dstCidrs
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_DST_CIDRS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -143,11 +137,9 @@ public class SubnetPort extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get ports
-   *
-   * @return ports
-   */
+  /// Get ports
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -167,11 +159,9 @@ public class SubnetPort extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get protocol
-   *
-   * @return protocol
-   */
+  /// Get protocol
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -191,11 +181,9 @@ public class SubnetPort extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get serviceTag
-   *
-   * @return serviceTag
-   */
+  /// Get serviceTag
+  ///
+  /// @return serviceTag
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_SERVICE_TAG, required = true)
@@ -216,7 +204,7 @@ public class SubnetPort extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this SubnetPort object is equal to o. */
+  /// Return true if this SubnetPort object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -255,9 +243,8 @@ public class SubnetPort extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

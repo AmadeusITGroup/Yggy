@@ -9,20 +9,26 @@ import com.amadeus.aud.libraries.nsg.models.NetworkSecurity;
 import com.amadeus.aud.libraries.nsg.ports.LandingZoneNetworkSecurityPort;
 import com.amadeus.aud.libraries.nsg.ports.NetworkConfigPort;
 import io.smallrye.mutiny.Uni;
+import jakarta.annotation.Nullable;
 import jakarta.ws.rs.core.UriInfo;
 import java.net.URI;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class LandingZoneResourceTest {
 
-  @Test
-  void landingZoneResourceAddsResponseUrlsAtHttpBoundary() {
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", "true", "false", "anything"})
+  void landingZoneResourceForwardsDebugPresenceAndAddsResponseUrls(@Nullable String debug) {
     LandingZoneNetworkSecurityPort port = mock(LandingZoneNetworkSecurityPort.class);
     UriInfo uriInfo = uriInfo("http://localhost/version/latest/landingzone/lz/network-security");
     NetworkSecurity networkSecurity =
         new NetworkSecurity(null, null, "1.2.3", "api", Map.of(), Map.of(), null);
-    when(port.getNetworkSecurity("latest", "lz"))
+    when(port.getNetworkSecurity("latest", "lz", debug != null))
         .thenReturn(Uni.createFrom().item(networkSecurity));
     LandingZoneResource resource = new LandingZoneResource(port);
     resource.uriInfo = uriInfo;
@@ -30,7 +36,7 @@ class LandingZoneResourceTest {
     NetworkSecurity responseEntity =
         (NetworkSecurity)
             resource
-                .getNetworkSecurityWithVersion("latest", "lz")
+                .getNetworkSecurityWithVersion("latest", "lz", debug)
                 .await()
                 .indefinitely()
                 .getEntity();
@@ -39,6 +45,11 @@ class LandingZoneResourceTest {
         .isEqualTo("http://localhost/version/latest/landingzone/lz/network-security");
     assertThat(responseEntity.getUrlVersion())
         .isEqualTo("http://localhost/version/1.2.3/landingzone/lz/network-security");
+    assertThat(responseEntity.getVersion()).isEqualTo(networkSecurity.getVersion());
+    assertThat(responseEntity.getApiVersion()).isEqualTo(networkSecurity.getApiVersion());
+    assertThat(responseEntity.getNetworks()).isSameAs(networkSecurity.getNetworks());
+    assertThat(responseEntity.getSubnets()).isSameAs(networkSecurity.getSubnets());
+    assertThat(responseEntity.getNsgs()).isSameAs(networkSecurity.getNsgs());
   }
 
   @Test

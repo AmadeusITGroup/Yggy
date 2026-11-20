@@ -88,21 +88,19 @@ class HttpAccessLogFilterTest {
     router.route("/failed").handler(context -> context.fail(500));
     router
         .route("/encoded")
-        .handler(
-            context ->
-                context
-                    .response()
-                    .putHeader("Content-Type", "application/json; charset=utf-8")
-                    .end("{\"value\":\"" + "x".repeat(1024) + "\"}"));
+        .handler(context ->
+            context
+                .response()
+                .putHeader("Content-Type", "application/json; charset=utf-8")
+                .end("{\"value\":\"" + "x".repeat(1024) + "\"}"));
     router
         .route("/aborted")
-        .handler(
-            context ->
-                context
-                    .response()
-                    .setChunked(true)
-                    .write("partial")
-                    .onSuccess(ignored -> context.request().connection().close()));
+        .handler(context ->
+            context
+                .response()
+                .setChunked(true)
+                .write("partial")
+                .onSuccess(_ -> context.request().connection().close()));
     router.route("/rerouted").handler(context -> context.reroute(HttpMethod.GET, "/created"));
     server =
         await(
@@ -162,15 +160,14 @@ class HttpAccessLogFilterTest {
         await(
             client
                 .request(HttpMethod.GET, server.actualPort(), "127.0.0.1", "/created?token=secret")
-                .compose(
-                    request ->
-                        request
-                            .putHeader("Host", "public.example")
-                            .putHeader("User-Agent", "schema-client/1.0")
-                            .putHeader("Authorization", "Bearer secret")
-                            .putHeader("Cookie", "session=secret")
-                            .send())
-                .compose(response -> response.body().map(ignored -> response.statusCode())));
+                .compose(request ->
+                    request
+                        .putHeader("Host", "public.example")
+                        .putHeader("User-Agent", "schema-client/1.0")
+                        .putHeader("Authorization", "Bearer secret")
+                        .putHeader("Cookie", "session=secret")
+                        .send())
+                .compose(response -> response.body().map(_ -> response.statusCode())));
     HttpAccessLog event = nextEvent();
 
     assertThat(responseStatus).isEqualTo(201);
@@ -261,14 +258,13 @@ class HttpAccessLogFilterTest {
         await(
             client
                 .request(HttpMethod.GET, server.actualPort(), "127.0.0.1", "/created")
-                .compose(
-                    request ->
-                        request
-                            .putHeader("User-Agent", "")
-                            .putHeader("Accept", "")
-                            .putHeader("Accept-Encoding", "")
-                            .send())
-                .compose(response -> response.body().map(ignored -> response.statusCode())));
+                .compose(request ->
+                    request
+                        .putHeader("User-Agent", "")
+                        .putHeader("Accept", "")
+                        .putHeader("Accept-Encoding", "")
+                        .send())
+                .compose(response -> response.body().map(_ -> response.statusCode())));
     HttpAccessLog event = nextEvent();
 
     assertThat(status).isEqualTo(201);
@@ -296,13 +292,12 @@ class HttpAccessLogFilterTest {
           await(
               client
                   .request(HttpMethod.GET, managementServer.actualPort(), "127.0.0.1", path)
-                  .compose(
-                      request ->
-                          request
-                              .putHeader("Host", "management.example")
-                              .putHeader("User-Agent", "management-client/1.0")
-                              .send())
-                  .compose(response -> response.body().map(ignored -> response.statusCode())));
+                  .compose(request ->
+                      request
+                          .putHeader("Host", "management.example")
+                          .putHeader("User-Agent", "management-client/1.0")
+                          .send())
+                  .compose(response -> response.body().map(_ -> response.statusCode())));
       HttpAccessLog event = nextEvent();
 
       assertThat(status).isEqualTo(expectedStatus);
@@ -335,15 +330,14 @@ class HttpAccessLogFilterTest {
         await(
             client
                 .request(HttpMethod.GET, server.actualPort(), "127.0.0.1", "/encoded")
-                .compose(
-                    request ->
-                        request
-                            .putHeader("Host", "public.example")
-                            .putHeader("User-Agent", "schema-client/1.0")
-                            .putHeader("Accept", "application/json")
-                            .putHeader("Accept-Encoding", "gzip")
-                            .send())
-                .compose(reply -> reply.body().map(ignored -> reply)));
+                .compose(request ->
+                    request
+                        .putHeader("Host", "public.example")
+                        .putHeader("User-Agent", "schema-client/1.0")
+                        .putHeader("Accept", "application/json")
+                        .putHeader("Accept-Encoding", "gzip")
+                        .send())
+                .compose(reply -> reply.body().map(_ -> reply)));
     HttpAccessLog event = nextEvent();
 
     assertThat(response.statusCode()).isEqualTo(200);
@@ -414,7 +408,7 @@ class HttpAccessLogFilterTest {
               protocolClient
                   .request(HttpMethod.GET, server.actualPort(), "127.0.0.1", "/created")
                   .compose(HttpClientRequest::send)
-                  .compose(reply -> reply.body().map(ignored -> reply)));
+                  .compose(reply -> reply.body().map(_ -> reply)));
       HttpAccessLog event = nextEvent();
 
       assertThat(response.version()).isEqualTo(version);
@@ -439,15 +433,14 @@ class HttpAccessLogFilterTest {
       HttpMethod method, String path, String host, @Nullable String userAgent) {
     return client
         .request(method, server.actualPort(), "127.0.0.1", path)
-        .compose(
-            (HttpClientRequest request) -> {
-              request.putHeader("Host", host);
-              if (userAgent != null) {
-                request.putHeader("User-Agent", userAgent);
-              }
-              return request.send();
-            })
-        .compose(response -> response.body().map(ignored -> response));
+        .compose((HttpClientRequest request) -> {
+          request.putHeader("Host", host);
+          if (userAgent != null) {
+            request.putHeader("User-Agent", userAgent);
+          }
+          return request.send();
+        })
+        .compose(response -> response.body().map(_ -> response));
   }
 
   private static HttpAccessLog nextEvent() throws InterruptedException {

@@ -5,22 +5,20 @@ import com.google.common.collect.ImmutableMap;
 import jakarta.annotation.Nullable;
 import java.util.Map;
 
-/**
- * An immutable connectivity graph containing nodes ({@link ComponentInstance}) and {@link Edge}s.
- *
- * <p>Instances are created exclusively via {@link GraphBuilder}. Once built, the graph cannot be
- * modified — all maps are unmodifiable copies. This guarantees that pre-computed statistics and
- * cached query results remain consistent for the lifetime of the graph.
- *
- * @see GraphBuilder
- */
+/// An immutable connectivity graph containing nodes ([ComponentInstance]) and [Edge]s.
+///
+/// Instances are created exclusively via [GraphBuilder]. Once built, the graph cannot be modified —
+/// all maps are unmodifiable copies. This guarantees that pre-computed statistics and cached query
+/// results remain consistent for the lifetime of the graph.
+///
+/// @see GraphBuilder
 public final class Graph {
 
   private final String versionNumber;
   private final ImmutableMap<String, ComponentInstance> nodes;
   private final ImmutableMap<String, Edge> edges;
 
-  /** Use {@link GraphBuilder#build()} to create instances. */
+  /// Use [GraphBuilder#build()] to create instances.
   private Graph(
       String versionNumber, Map<String, ComponentInstance> nodes, Map<String, Edge> edges) {
     this.versionNumber = versionNumber;
@@ -28,7 +26,7 @@ public final class Graph {
     this.edges = ImmutableMap.copyOf(edges);
   }
 
-  /** Factory used by {@link GraphBuilder}. */
+  /// Factory used by [GraphBuilder].
   static Graph create(
       String versionNumber, Map<String, ComponentInstance> nodes, Map<String, Edge> edges) {
     return new Graph(versionNumber, nodes, edges);

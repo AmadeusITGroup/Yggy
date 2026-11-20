@@ -36,11 +36,10 @@ public class EmptyVersionPreInitHook implements VersionPreInitHook {
         .ifNoItem()
         .after(maxWait)
         .fail()
-        .invoke(
-            (ScopesRepository repository) -> {
-              repository.autoCreateScope();
-              version.setScopesRepository(repository);
-            })
+        .invoke((ScopesRepository repository) -> {
+          repository.autoCreateScope();
+          version.setScopesRepository(repository);
+        })
         .replaceWithVoid();
   }
 }

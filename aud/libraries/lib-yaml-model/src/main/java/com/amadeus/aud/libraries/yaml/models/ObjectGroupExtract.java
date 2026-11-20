@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ObjectGroupExtract */
+/// ObjectGroupExtract
 @JsonPropertyOrder({
   ObjectGroupExtract.JSON_PROPERTY_NAME,
   ObjectGroupExtract.JSON_PROPERTY_UID,
@@ -31,7 +31,7 @@ public class ObjectGroupExtract {
   public static final String JSON_PROPERTY_ZONE_TYPE = "zoneType";
   private String zoneType;
 
-  /** Gets or Sets type */
+  /// Gets or Sets type
   public enum TypeEnum {
     URL_CATEGORY(String.valueOf("UrlCategory")),
 
@@ -77,11 +77,9 @@ public class ObjectGroupExtract {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -101,11 +99,9 @@ public class ObjectGroupExtract {
     return this;
   }
 
-  /**
-   * Get uid
-   *
-   * @return uid
-   */
+  /// Get uid
+  ///
+  /// @return uid
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_UID, required = true)
@@ -125,11 +121,9 @@ public class ObjectGroupExtract {
     return this;
   }
 
-  /**
-   * Get zoneType
-   *
-   * @return zoneType
-   */
+  /// Get zoneType
+  ///
+  /// @return zoneType
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_ZONE_TYPE, required = true)
@@ -149,11 +143,9 @@ public class ObjectGroupExtract {
     return this;
   }
 
-  /**
-   * Get type
-   *
-   * @return type
-   */
+  /// Get type
+  ///
+  /// @return type
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
@@ -181,11 +173,9 @@ public class ObjectGroupExtract {
     return this;
   }
 
-  /**
-   * Get endpoints
-   *
-   * @return endpoints
-   */
+  /// Get endpoints
+  ///
+  /// @return endpoints
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_ENDPOINTS, required = true)
@@ -200,7 +190,7 @@ public class ObjectGroupExtract {
     this.endpoints = endpoints;
   }
 
-  /** Return true if this ObjectGroupExtract object is equal to o. */
+  /// Return true if this ObjectGroupExtract object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -235,9 +225,8 @@ public class ObjectGroupExtract {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

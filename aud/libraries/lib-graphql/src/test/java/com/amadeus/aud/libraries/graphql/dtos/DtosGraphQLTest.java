@@ -39,13 +39,12 @@ import com.amadeus.aud.libraries.yaml.models.DeprecatedStatus;
 import com.amadeus.aud.libraries.yaml.models.Endpoint;
 import com.amadeus.aud.libraries.yaml.models.ObjectGroup;
 import com.amadeus.aud.libraries.yaml.models.ProtocolEnum;
-import com.amadeus.aud.libraries.yaml.models.V1BlackListedCIDRSpec;
-import com.amadeus.aud.libraries.yaml.models.V1BlackListedURLSpec;
 import com.amadeus.aud.libraries.yaml.models.V1BlockedPortSpec;
 import com.amadeus.aud.libraries.yaml.models.V1ComponentInstanceSpec;
 import com.amadeus.aud.libraries.yaml.models.V1ConnectionPhaseSpec;
 import com.amadeus.aud.libraries.yaml.models.V1ConnectionSpec;
 import com.amadeus.aud.libraries.yaml.models.V1IPAddressInstanceSpec;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -1393,7 +1392,7 @@ class DtosGraphQLTest {
       when(t.isEnableJumpServerAccess()).thenReturn(true);
       when(t.isEnableVnetToVnet()).thenReturn(false);
       when(t.getLandingZones()).thenReturn(null);
-      when(t.getFirewallGroups()).thenReturn(null);
+      when(t.getFirewallGroups()).thenReturn(new HashSet<>());
       TargetGraphQL dto = TargetGraphQL.from(t);
       assertThat(dto.name()).isEqualTo("target-ams");
       assertThat(dto.providerName()).isEqualTo("Azure");
@@ -1965,8 +1964,8 @@ class DtosGraphQLTest {
       assertThat(dto).isNotNull();
       assertThat(dto.name()).isEqualTo("test-network");
       assertThat(dto.endpoints()).hasSize(2);
-      assertThat(dto.endpoints().get(0).type()).isEqualTo("cidr");
-      assertThat(dto.endpoints().get(0).value()).isEqualTo("10.0.0.0/24");
+      assertThat(dto.endpoints().getFirst().type()).isEqualTo("cidr");
+      assertThat(dto.endpoints().getFirst().value()).isEqualTo("10.0.0.0/24");
       assertThat(dto.endpoints().get(1).type()).isEqualTo("fqdn");
       assertThat(dto.endpoints().get(1).value()).isEqualTo("example.com");
       assertThat(dto.labels()).containsEntry("zone", "production");
@@ -1986,131 +1985,6 @@ class DtosGraphQLTest {
       assertThat(dto.name()).isEqualTo("test-network");
       assertThat(dto.endpoints()).isEmpty();
       assertThat(dto.labels()).containsEntry("zone", "production");
-    }
-  }
-
-  @Nested
-  class BlackListedURLGraphQLTests {
-
-    @Test
-    void fromNull_returnsNull() {
-      assertThat(BlackListedURLGraphQL.from(null)).isNull();
-    }
-
-    @Test
-    void from_mapsAllFields() {
-      com.amadeus.aud.libraries.models.core.db.BlackListedURL url =
-          mock(com.amadeus.aud.libraries.models.core.db.BlackListedURL.class);
-      when(url.id()).thenReturn("block-example-com");
-      when(url.getName()).thenReturn("block-example-com");
-      when(url.getScope()).thenReturn(null);
-      when(url.getFqdn()).thenReturn("example.com");
-      when(url.getTransportLayer())
-          .thenReturn(
-              List.of(
-                  V1BlackListedURLSpec.TransportLayerEnum.TCP,
-                  V1BlackListedURLSpec.TransportLayerEnum.UDP));
-      when(url.getPorts()).thenReturn(List.of("80", "443"));
-
-      BlackListedURLGraphQL dto = BlackListedURLGraphQL.from(url);
-
-      assertThat(dto).isNotNull();
-      assertThat(dto.id()).isEqualTo("block-example-com");
-      assertThat(dto.name()).isEqualTo("block-example-com");
-      assertThat(dto.fqdn()).isEqualTo("example.com");
-      assertThat(dto.transportLayer()).containsExactly("Tcp", "Udp");
-      assertThat(dto.ports()).containsExactly("80", "443");
-      assertThat(dto.scope()).isNull();
-    }
-
-    @Test
-    void from_nullTransportLayer_returnsEmptyList() {
-      com.amadeus.aud.libraries.models.core.db.BlackListedURL url =
-          mock(com.amadeus.aud.libraries.models.core.db.BlackListedURL.class);
-      when(url.id()).thenReturn("block-x");
-      when(url.getName()).thenReturn("block-x");
-      when(url.getScope()).thenReturn(null);
-      when(url.getFqdn()).thenReturn("x.com");
-      when(url.getTransportLayer()).thenReturn(null);
-      when(url.getPorts()).thenReturn(List.of("443"));
-
-      assertThat(BlackListedURLGraphQL.from(url).transportLayer()).isEmpty();
-    }
-
-    @Test
-    void from_nullPorts_returnsEmptyList() {
-      com.amadeus.aud.libraries.models.core.db.BlackListedURL url =
-          mock(com.amadeus.aud.libraries.models.core.db.BlackListedURL.class);
-      when(url.id()).thenReturn("block-y");
-      when(url.getName()).thenReturn("block-y");
-      when(url.getScope()).thenReturn(null);
-      when(url.getFqdn()).thenReturn("y.com");
-      when(url.getTransportLayer())
-          .thenReturn(List.of(V1BlackListedURLSpec.TransportLayerEnum.TCP));
-      when(url.getPorts()).thenReturn(null);
-
-      assertThat(BlackListedURLGraphQL.from(url).ports()).isEmpty();
-    }
-  }
-
-  @Nested
-  class BlackListedCIDRGraphQLTests {
-
-    @Test
-    void fromNull_returnsNull() {
-      assertThat(BlackListedCIDRGraphQL.from(null)).isNull();
-    }
-
-    @Test
-    void from_mapsAllFields() {
-      com.amadeus.aud.libraries.models.core.db.BlackListedCIDR cidr =
-          mock(com.amadeus.aud.libraries.models.core.db.BlackListedCIDR.class);
-      when(cidr.id()).thenReturn("block-subnet");
-      when(cidr.getName()).thenReturn("block-subnet");
-      when(cidr.getScope()).thenReturn(null);
-      when(cidr.getCidr()).thenReturn("10.0.0.0/8");
-      when(cidr.getTransportLayer())
-          .thenReturn(List.of(V1BlackListedCIDRSpec.TransportLayerEnum.TCP));
-      when(cidr.getPorts()).thenReturn(List.of("22", "443"));
-
-      BlackListedCIDRGraphQL dto = BlackListedCIDRGraphQL.from(cidr);
-
-      assertThat(dto).isNotNull();
-      assertThat(dto.id()).isEqualTo("block-subnet");
-      assertThat(dto.name()).isEqualTo("block-subnet");
-      assertThat(dto.cidr()).isEqualTo("10.0.0.0/8");
-      assertThat(dto.transportLayer()).containsExactly("Tcp");
-      assertThat(dto.ports()).containsExactly("22", "443");
-      assertThat(dto.scope()).isNull();
-    }
-
-    @Test
-    void from_nullTransportLayer_returnsEmptyList() {
-      com.amadeus.aud.libraries.models.core.db.BlackListedCIDR cidr =
-          mock(com.amadeus.aud.libraries.models.core.db.BlackListedCIDR.class);
-      when(cidr.id()).thenReturn("block-a");
-      when(cidr.getName()).thenReturn("block-a");
-      when(cidr.getScope()).thenReturn(null);
-      when(cidr.getCidr()).thenReturn("192.168.0.0/16");
-      when(cidr.getTransportLayer()).thenReturn(null);
-      when(cidr.getPorts()).thenReturn(List.of("80"));
-
-      assertThat(BlackListedCIDRGraphQL.from(cidr).transportLayer()).isEmpty();
-    }
-
-    @Test
-    void from_nullPorts_returnsEmptyList() {
-      com.amadeus.aud.libraries.models.core.db.BlackListedCIDR cidr =
-          mock(com.amadeus.aud.libraries.models.core.db.BlackListedCIDR.class);
-      when(cidr.id()).thenReturn("block-b");
-      when(cidr.getName()).thenReturn("block-b");
-      when(cidr.getScope()).thenReturn(null);
-      when(cidr.getCidr()).thenReturn("172.16.0.0/12");
-      when(cidr.getTransportLayer())
-          .thenReturn(List.of(V1BlackListedCIDRSpec.TransportLayerEnum.UDP));
-      when(cidr.getPorts()).thenReturn(null);
-
-      assertThat(BlackListedCIDRGraphQL.from(cidr).ports()).isEmpty();
     }
   }
 

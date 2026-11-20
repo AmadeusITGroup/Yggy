@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** PR */
+/// PR
 @JsonPropertyOrder({PR.JSON_PROPERTY_NUMBER, PR.JSON_PROPERTY_URL})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class PR {
@@ -24,11 +24,9 @@ public class PR {
     return this;
   }
 
-  /**
-   * Get number
-   *
-   * @return number
-   */
+  /// Get number
+  ///
+  /// @return number
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NUMBER, required = true)
@@ -48,11 +46,9 @@ public class PR {
     return this;
   }
 
-  /**
-   * Get url
-   *
-   * @return url
-   */
+  /// Get url
+  ///
+  /// @return url
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_URL, required = true)
@@ -67,7 +63,7 @@ public class PR {
     this.url = url;
   }
 
-  /** Return true if this PR object is equal to o. */
+  /// Return true if this PR object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -95,9 +91,8 @@ public class PR {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

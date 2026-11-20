@@ -75,7 +75,7 @@ public class GraphCoreService {
         .transformToUniAndConcatenate(this::runTask)
         .subscribe()
         .with(
-            (Void ignored) -> {},
+            (Void _) -> {},
             failure -> Log.errorf(failure, "Graph initialization worker terminated unexpectedly"));
   }
 
@@ -111,7 +111,7 @@ public class GraphCoreService {
           .uni()
           .subscribe()
           .with(
-              ignored -> Log.infof("Graph initialization finished for version %s", versionNumber),
+              _ -> Log.infof("Graph initialization finished for version %s", versionNumber),
               failure ->
                   Log.errorf(
                       failure,
@@ -161,47 +161,41 @@ public class GraphCoreService {
         .memoize()
         .indefinitely()
         .onItemOrFailure()
-        .invoke((item, failure) -> inProgressInitializations.remove(versionNumber));
+        .invoke((_, _) -> inProgressInitializations.remove(versionNumber));
   }
 
-  /**
-   * Runs one queued job. The worker subscription is long-lived (started once in {@link
-   * #startInitializationWorker()}), so without this the job's Uni chain would resume, on completion
-   * of the PREVIOUS job, inside that previous job's still-current OTel/Vert.x context — making
-   * unrelated requests appear to share a single trace ID. Starting a fresh job span here and
-   * keeping it current until the job truly terminates gives every job its own single, coherent
-   * trace, regardless of which request's continuation happened to pull it off the queue.
-   */
+  /// Runs one queued job. The worker subscription is long-lived (started once in
+  /// [#startInitializationWorker()]), so without this the job's Uni chain would resume, on
+  /// completion of the PREVIOUS job, inside that previous job's still-current OTel/Vert.x context —
+  /// making unrelated requests appear to share a single trace ID. Starting a fresh job span here
+  /// and keeping it current until the job truly terminates gives every job its own single, coherent
+  /// trace, regardless of which request's continuation happened to pull it off the queue.
   private Uni<Void> runTask(InitTask task) {
     Log.debugf("Acquired initialization slot for version %s", task.versionNumber());
     Span jobSpan = tracer.spanBuilder("graph.init.task").setNoParent().startSpan();
     Scope scope = jobSpan.makeCurrent();
     return initializeAndGetGraphAsync(task.versionNumber())
         .onItemOrFailure()
-        .invoke(
-            (GraphVersion version, Throwable failure) -> {
-              if (failure != null) {
-                task.emitter().fail(failure);
-              } else {
-                task.emitter().complete(version);
-              }
-            })
+        .invoke((GraphVersion version, Throwable failure) -> {
+          if (failure != null) {
+            task.emitter().fail(failure);
+          } else {
+            task.emitter().complete(version);
+          }
+        })
         .onFailure()
         .recoverWithNull()
         .replaceWithVoid()
         .onTermination()
-        .invoke(
-            () -> {
-              scope.close();
-              jobSpan.end();
-            });
+        .invoke(() -> {
+          scope.close();
+          jobSpan.end();
+        });
   }
 
-  /**
-   * Builds a lightweight {@link GraphVersion} from persisted statistics for an already-ready
-   * version. Uses the current timestamp as the creation time since the new storage API does not
-   * expose per-version metadata directly.
-   */
+  /// Builds a lightweight [GraphVersion] from persisted statistics for an already-ready version.
+  /// Uses the current timestamp as the creation time since the new storage API does not expose
+  /// per-version metadata directly.
   private @Nullable GraphVersion buildGraphVersion(String versionNumber) {
     GraphStatistics stats = graphDbService.getGraphStatistics(versionNumber).await().indefinitely();
     if (stats == null) {
@@ -218,12 +212,11 @@ public class GraphCoreService {
           audVersionsService
               .getLatestVersion()
               .onFailure()
-              .invoke(
-                  failure ->
-                      Log.errorf(
-                          failure,
-                          "Failed to retrieve latest version from storage account: %s",
-                          failure.getMessage()))
+              .invoke(failure ->
+                  Log.errorf(
+                      failure,
+                      "Failed to retrieve latest version from storage account: %s",
+                      failure.getMessage()))
               .await()
               .indefinitely();
     }
@@ -236,60 +229,54 @@ public class GraphCoreService {
     return versionNumber;
   }
 
-  /**
-   * Asynchronously initializes and retrieves a graph version. Uses Uni to maintain compatibility
-   * with reactive streams. Multiple concurrent requests for the same version will share the same
-   * initialization.
-   */
+  /// Asynchronously initializes and retrieves a graph version. Uses Uni to maintain compatibility
+  /// with reactive streams. Multiple concurrent requests for the same version will share the same
+  /// initialization.
   private Uni<GraphVersion> initializeAndGetGraphAsync(String versionNumber) {
     Instant initStartTime = Instant.now();
 
     return Uni.createFrom()
-        .item(
-            () -> {
-              Log.debugf("Starting async initialization for version %s", versionNumber);
-              return versionNumber;
-            })
+        .item(() -> {
+          Log.debugf("Starting async initialization for version %s", versionNumber);
+          return versionNumber;
+        })
         .chain(graphDbService::init)
-        .chain(
-            (Void unused) -> {
-              if (!graphDbService.isReady(versionNumber)) {
-                Log.errorf("Graph initialization failed for version %s", versionNumber);
-                return Uni.createFrom().nullItem();
-              }
+        .chain((Void _) -> {
+          if (!graphDbService.isReady(versionNumber)) {
+            Log.errorf("Graph initialization failed for version %s", versionNumber);
+            return Uni.createFrom().nullItem();
+          }
 
-              Log.infof(
-                  "Graph initialization completed for version %s in %s",
-                  versionNumber, Duration.between(initStartTime, Instant.now()));
+          Log.infof(
+              "Graph initialization completed for version %s in %s",
+              versionNumber, Duration.between(initStartTime, Instant.now()));
 
-              invalidateCaches(versionNumber);
-              return Uni.createFrom().item(() -> buildGraphVersion(versionNumber));
-            })
+          invalidateCaches(versionNumber);
+          return Uni.createFrom().item(() -> buildGraphVersion(versionNumber));
+        })
         .onFailure(BlobStorageException.class)
-        .recoverWithItem(
-            (BlobStorageException e) -> {
-              if (e.getStatusCode() == 404) {
-                Log.warnf(
-                    "Version %s not found in blob storage (BlobNotFound), treating as non-existent",
-                    versionNumber);
-                return null;
-              }
-              throw e;
-            });
+        .recoverWithItem((BlobStorageException e) -> {
+          if (e.getStatusCode() == 404) {
+            Log.warnf(
+                "Version %s not found in blob storage (BlobNotFound), treating as non-existent",
+                versionNumber);
+            return null;
+          }
+          throw e;
+        });
   }
 
-  /** Invalidates both version and graph-init caches after successful initialization. */
+  /// Invalidates both version and graph-init caches after successful initialization.
   private void invalidateCaches(String versionNumber) {
     try {
       Log.debugf("Invalidating caches for version %s", versionNumber);
       versionCacheProducer.getCache().invalidate(versionNumber);
       cacheManager
           .getCache(GRAPH_INIT_CACHE_NAME)
-          .ifPresent(
-              (Cache cache) -> {
-                Object cacheKey = new CompositeCacheKey("init", versionNumber);
-                cache.invalidate(cacheKey).subscribe().with((Void unused) -> {});
-              });
+          .ifPresent((Cache cache) -> {
+            Object cacheKey = new CompositeCacheKey("init", versionNumber);
+            cache.invalidate(cacheKey).subscribe().with((Void _) -> {});
+          });
     } catch (Exception e) {
       Log.warnf(e, "Failed to invalidate caches for version %s", versionNumber);
     }

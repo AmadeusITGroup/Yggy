@@ -4,14 +4,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.annotation.Nullable;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Service specification */
+/// Service specification
 @Schema(description = "Service specification")
 @JsonPropertyOrder({
   V1ServiceSpec.JSON_PROPERTY_COMPONENT,
@@ -25,10 +24,11 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
   V1ServiceSpec.JSON_PROPERTY_PROTOCOL,
   V1ServiceSpec.JSON_PROPERTY_DEPRECATED_STATUS,
   V1ServiceSpec.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  V1ServiceSpec.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM,
   V1ServiceSpec.JSON_PROPERTY_SECURITY_JUSTIFICATION
 })
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class V1ServiceSpec {
+public class V1ServiceSpec extends DeprecationSpec {
   public static final String JSON_PROPERTY_COMPONENT = "component";
   private String component;
 
@@ -56,12 +56,6 @@ public class V1ServiceSpec {
   public static final String JSON_PROPERTY_PROTOCOL = "protocol";
   private ProtocolEnum protocol;
 
-  public static final String JSON_PROPERTY_DEPRECATED_STATUS = "deprecatedStatus";
-  @Nullable private DeprecatedStatus deprecatedStatus = DeprecatedStatus.NONE;
-
-  public static final String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecatedMessage";
-  @Nullable private String deprecatedMessage;
-
   public static final String JSON_PROPERTY_SECURITY_JUSTIFICATION = "securityJustification";
   @Nullable private String securityJustification;
 
@@ -72,11 +66,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * Name of component
-   *
-   * @return component
-   */
+  /// Name of component
+  ///
+  /// @return component
   @NotNull
   @Schema(required = true, description = "Name of component")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT, required = true)
@@ -96,11 +88,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * is it private to your scope?
-   *
-   * @return isPrivate
-   */
+  /// is it private to your scope?
+  ///
+  /// @return isPrivate
   @Schema(description = "is it private to your scope?")
   @JsonProperty(value = JSON_PROPERTY_IS_PRIVATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -119,11 +109,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * Is PCI Information involved in the flow?
-   *
-   * @return isPCI
-   */
+  /// Is PCI Information involved in the flow?
+  ///
+  /// @return isPCI
   @NotNull
   @Schema(required = true, description = "Is PCI Information involved in the flow?")
   @JsonProperty(value = JSON_PROPERTY_IS_P_C_I, required = true)
@@ -143,11 +131,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * Does it contain Personally identifiable information (PII)?
-   *
-   * @return isPII
-   */
+  /// Does it contain Personally identifiable information (PII)?
+  ///
+  /// @return isPII
   @NotNull
   @Schema(
       required = true,
@@ -169,11 +155,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * is it Encrypted?
-   *
-   * @return isEncrypted
-   */
+  /// is it Encrypted?
+  ///
+  /// @return isEncrypted
   @NotNull
   @Schema(required = true, description = "is it Encrypted?")
   @JsonProperty(value = JSON_PROPERTY_IS_ENCRYPTED, required = true)
@@ -193,11 +177,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * is it used for DB Synchronization?
-   *
-   * @return isDBSynchro
-   */
+  /// is it used for DB Synchronization?
+  ///
+  /// @return isDBSynchro
   @NotNull
   @Schema(required = true, description = "is it used for DB Synchronization?")
   @JsonProperty(value = JSON_PROPERTY_IS_D_B_SYNCHRO, required = true)
@@ -217,11 +199,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * application Id
-   *
-   * @return applicationId
-   */
+  /// application Id
+  ///
+  /// @return applicationId
   @Schema(description = "application Id")
   @JsonProperty(value = JSON_PROPERTY_APPLICATION_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -248,11 +228,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * The port information (list of port or port-range)
-   *
-   * @return ports
-   */
+  /// The port information (list of port or port-range)
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "The port information (list of port or port-range)")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -272,11 +250,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * The protocol e.g. TCP, UDP, Icmp.
-   *
-   * @return protocol
-   */
+  /// The protocol e.g. TCP, UDP, Icmp.
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "The protocol e.g. TCP, UDP, Icmp.")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -291,53 +267,23 @@ public class V1ServiceSpec {
     this.protocol = protocol;
   }
 
+  @Override
   public V1ServiceSpec deprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
+    super.deprecatedStatus(deprecatedStatus);
     return this;
   }
 
-  /**
-   * Get deprecatedStatus
-   *
-   * @return deprecatedStatus
-   */
-  @Valid
-  @Schema(description = "Deprecated status of the service.")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable DeprecatedStatus getDeprecatedStatus() {
-    return deprecatedStatus;
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
-  }
-
+  @Override
   public V1ServiceSpec deprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
+    super.deprecatedMessage(deprecatedMessage);
     return this;
   }
 
-  /**
-   * Additional info on the deprecated Service (e.g. replacement information/ owner contact details)
-   *
-   * @return deprecatedMessage
-   */
-  @Schema(
-      description =
-          "Additional info on the deprecated Service (e.g. replacement information/ owner contact details)")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable String getDeprecatedMessage() {
-    return deprecatedMessage;
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
+  @Override
+  public V1ServiceSpec deprecationBlockingFrom(
+      @Nullable java.time.LocalDate deprecationBlockingFrom) {
+    super.deprecationBlockingFrom(deprecationBlockingFrom);
+    return this;
   }
 
   public V1ServiceSpec securityJustification(@Nullable String securityJustification) {
@@ -345,11 +291,9 @@ public class V1ServiceSpec {
     return this;
   }
 
-  /**
-   * Each service should describe what is it for.
-   *
-   * @return securityJustification
-   */
+  /// Each service should describe what is it for.
+  ///
+  /// @return securityJustification
   @Schema(description = "Each service should describe what is it for.")
   @JsonProperty(value = JSON_PROPERTY_SECURITY_JUSTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -363,7 +307,7 @@ public class V1ServiceSpec {
     this.securityJustification = securityJustification;
   }
 
-  /** Return true if this v1.ServiceSpec object is equal to o. */
+  /// Return true if this v1.ServiceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -382,8 +326,7 @@ public class V1ServiceSpec {
         && Objects.equals(this.applicationId, v1ServiceSpec.applicationId)
         && Objects.equals(this.ports, v1ServiceSpec.ports)
         && Objects.equals(this.protocol, v1ServiceSpec.protocol)
-        && Objects.equals(this.deprecatedStatus, v1ServiceSpec.deprecatedStatus)
-        && Objects.equals(this.deprecatedMessage, v1ServiceSpec.deprecatedMessage)
+        && hasSameDeprecationFields(v1ServiceSpec)
         && Objects.equals(this.securityJustification, v1ServiceSpec.securityJustification);
   }
 
@@ -399,8 +342,9 @@ public class V1ServiceSpec {
         applicationId,
         ports,
         protocol,
-        deprecatedStatus,
-        deprecatedMessage,
+        getDeprecatedStatus(),
+        getDeprecatedMessage(),
+        getDeprecationBlockingFrom(),
         securityJustification);
   }
 
@@ -417,8 +361,15 @@ public class V1ServiceSpec {
     sb.append("    applicationId: ").append(toIndentedString(applicationId)).append("\n");
     sb.append("    ports: ").append(toIndentedString(ports)).append("\n");
     sb.append("    protocol: ").append(toIndentedString(protocol)).append("\n");
-    sb.append("    deprecatedStatus: ").append(toIndentedString(deprecatedStatus)).append("\n");
-    sb.append("    deprecatedMessage: ").append(toIndentedString(deprecatedMessage)).append("\n");
+    sb.append("    deprecatedStatus: ")
+        .append(toIndentedString(getDeprecatedStatus()))
+        .append("\n");
+    sb.append("    deprecatedMessage: ")
+        .append(toIndentedString(getDeprecatedMessage()))
+        .append("\n");
+    sb.append("    deprecationBlockingFrom: ")
+        .append(toIndentedString(getDeprecationBlockingFrom()))
+        .append("\n");
     sb.append("    securityJustification: ")
         .append(toIndentedString(securityJustification))
         .append("\n");
@@ -426,9 +377,8 @@ public class V1ServiceSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

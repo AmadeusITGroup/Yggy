@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({DBDumpResponse.JSON_PROPERTY_TARGETS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -23,11 +23,9 @@ public class DBDumpResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get targets
-   *
-   * @return targets
-   */
+  /// Get targets
+  ///
+  /// @return targets
   @NotNull
   @Schema(required = true)
   @JsonProperty(value = JSON_PROPERTY_TARGETS, required = true)
@@ -66,7 +64,7 @@ public class DBDumpResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this DBDumpResponse object is equal to o. */
+  /// Return true if this DBDumpResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -94,9 +92,8 @@ public class DBDumpResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

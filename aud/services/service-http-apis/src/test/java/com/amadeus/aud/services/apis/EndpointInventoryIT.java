@@ -14,25 +14,25 @@ import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/**
- * Checks that the packaged application exposes exactly the endpoints listed in {@link
- * #EXPECTED_ENDPOINTS}.
- *
- * <p>It reads the OpenAPI schema written by the Quarkus build ({@code
- * quarkus.smallrye-openapi.store-schema-directory}), so it covers the endpoints of every module
- * Quarkus indexed, including the HTTP modules that are only runtime dependencies of this service.
- * No application is started, but the schema only exists after {@code package}, hence an integration
- * test.
- */
+/// Checks that the packaged application exposes exactly the endpoints listed in
+/// [#EXPECTED_ENDPOINTS].
+///
+/// It reads the OpenAPI schema written by the Quarkus build (```
+///
+/// quarkus.smallrye-openapi.store-schema-directory
+///
+/// ```), so it covers the endpoints of every module
+/// Quarkus indexed, including the HTTP modules that are only runtime dependencies of this service.
+/// No application is started, but the schema only exists after `package`, hence an integration
+/// test.
+/// ```
 class EndpointInventoryIT {
   private static final String SCHEMA_FILE_PROPERTY = "openapi.schema.file";
   private static final Set<String> HTTP_METHODS =
       Set.of("get", "put", "post", "delete", "options", "head", "patch", "trace");
 
-  /**
-   * One {@code METHOD /path} per line, sorted. Update it when an endpoint is intentionally added,
-   * removed or renamed.
-   */
+  /// One `METHOD /path` per line, sorted. Update it when an endpoint is intentionally added,
+  /// removed or renamed.
   private static final String EXPECTED_ENDPOINTS =
       """
       GET /graphdump
@@ -83,7 +83,8 @@ class EndpointInventoryIT {
         .as(
             """
             endpoints in %s (update EndpointInventoryIT.EXPECTED_ENDPOINTS if the change is\
-             intended)""",
+             intended)\
+            """,
             schemaFile)
         .containsExactlyInAnyOrderElementsOf(expected);
   }

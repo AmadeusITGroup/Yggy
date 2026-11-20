@@ -12,43 +12,19 @@
   <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <unittests.instruction.coverage>0.42</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.33</unittests.branch.coverage>
+    <unittests.instruction.coverage>0.66</unittests.instruction.coverage>
+    <unittests.branch.coverage>0.47</unittests.branch.coverage>
   </properties>
 
   <dependencies>
     <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-cache</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-jackson</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-mutiny</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-smallrye-fault-tolerance</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-smallrye-graphql</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-opentelemetry</artifactId>
-    </dependency>
-    <dependency>
       <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-azure-nsg-api</artifactId>
+      <artifactId>lib-aud-service</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
       <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-aud-service</artifactId>
+      <artifactId>lib-azure-nsg-api</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
@@ -82,10 +58,28 @@
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.junit.platform</groupId>
-      <artifactId>junit-platform-launcher</artifactId>
-      <version>${junit.version}</version>
-      <scope>test</scope>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-cache</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-jackson</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-mutiny</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-opentelemetry</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-smallrye-fault-tolerance</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-smallrye-graphql</artifactId>
     </dependency>
     <dependency>
       <groupId>io.opentelemetry</groupId>
@@ -96,6 +90,11 @@
       <!-- JAX-RS RuntimeDelegate needed to build jakarta.ws.rs exceptions in unit tests -->
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-rest</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

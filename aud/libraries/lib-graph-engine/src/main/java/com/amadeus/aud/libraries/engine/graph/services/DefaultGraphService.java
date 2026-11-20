@@ -21,33 +21,29 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Default implementation of {@link GraphService} that populates a graph from dependency instance
- * data. This bean is used by the checker CLI and other consumers that need in-memory graph
- * population without database persistence.
- */
+/// Default implementation of [GraphService] that populates a graph from dependency instance data.
+/// This bean is used by the checker CLI and other consumers that need in-memory graph population
+/// without database persistence.
 @Unremovable
 @Singleton
 public class DefaultGraphService implements GraphService {
 
-  /** Interval (number of dependency instances) between progress log messages. */
+  /// Interval (number of dependency instances) between progress log messages.
   private static final int LOG_PROGRESS_INTERVAL = 10_000;
 
-  /** Multiplier to convert a ratio to a percentage. */
+  /// Multiplier to convert a ratio to a percentage.
   private static final int PERCENTAGE_MULTIPLIER = 100;
 
   private final NetworkComplianceStrategy networkComplianceStrategy;
 
-  /** Default constructor for CDI — uses {@link NetworkComplianceStrategy#NONE}. */
+  /// Default constructor for CDI — uses [NetworkComplianceStrategy#NONE].
   public DefaultGraphService() {
     this(NetworkComplianceStrategy.NONE);
   }
 
-  /**
-   * Constructor with a custom network compliance strategy.
-   *
-   * @param networkComplianceStrategy the strategy to determine network compliance for each edge
-   */
+  /// Constructor with a custom network compliance strategy.
+  ///
+  /// @param networkComplianceStrategy the strategy to determine network compliance for each edge
   public DefaultGraphService(NetworkComplianceStrategy networkComplianceStrategy) {
     this.networkComplianceStrategy = networkComplianceStrategy;
   }
@@ -91,15 +87,14 @@ public class DefaultGraphService implements GraphService {
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
-        .transformToUniAndMerge(
-            dependencyInstance ->
-                createDependencyProcessingUni(
-                    dependencyInstance,
-                    builder,
-                    count,
-                    valuesSize,
-                    mapPhaseStartTime,
-                    networkComplianceStrategy))
+        .transformToUniAndMerge(dependencyInstance ->
+            createDependencyProcessingUni(
+                dependencyInstance,
+                builder,
+                count,
+                valuesSize,
+                mapPhaseStartTime,
+                networkComplianceStrategy))
         .collect()
         .asList()
         .await()
@@ -123,15 +118,14 @@ public class DefaultGraphService implements GraphService {
     return Uni.createFrom()
         .voidItem()
         .onItem()
-        .invoke(
-            () ->
-                processDependencyInstance(
-                    dependencyInstance,
-                    builder,
-                    count,
-                    valuesSize,
-                    mapPhaseStartTime,
-                    networkComplianceStrategy))
+        .invoke(() ->
+            processDependencyInstance(
+                dependencyInstance,
+                builder,
+                count,
+                valuesSize,
+                mapPhaseStartTime,
+                networkComplianceStrategy))
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool());
   }
 
@@ -177,7 +171,7 @@ public class DefaultGraphService implements GraphService {
     logProgress(count, valuesSize, startTime);
   }
 
-  /** Handles cases where the source is a specific component instance (Cases 1 & 2). */
+  /// Handles cases where the source is a specific component instance (Cases 1 & 2).
   private static void processNonGenericSource(
       DependencyInstance dependencyInstance,
       Component destinationComponent,
@@ -213,7 +207,7 @@ public class DefaultGraphService implements GraphService {
     }
   }
 
-  /** Handles cases where the source is generic (all component instances — Cases 3 & 4). */
+  /// Handles cases where the source is generic (all component instances — Cases 3 & 4).
   private static void processGenericSource(
       DependencyInstance dependencyInstance,
       Component sourceComponent,

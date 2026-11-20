@@ -63,12 +63,11 @@ class ScopeVersionDiffServiceTest {
     Version oldVersion = mock(Version.class);
     Version newVersion = mock(Version.class);
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getScopeVersionDiffResponse(oldVersion, newVersion, 1, 10000)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getScopeVersionDiffResponse(oldVersion, newVersion, 1, 10000)
+                .await()
+                .indefinitely());
     assertThat(thrown).isInstanceOf(BadRequestException.class);
   }
 
@@ -115,7 +114,7 @@ class ScopeVersionDiffServiceTest {
         service.getScopeVersionDiffResponse(oldVer, newVer, 1, 20).await().indefinitely();
 
     assertThat(response.data()).hasSize(1);
-    ScopeVersionDiffItem item = response.data().get(0);
+    ScopeVersionDiffItem item = response.data().getFirst();
     assertThat(item.scope()).isEqualTo("test-scope");
     assertThat(item.changeType()).isEqualTo(ChangeType.CHANGED);
     assertThat(item.fromVersion()).isEqualTo("1.0.0");
@@ -162,12 +161,11 @@ class ScopeVersionDiffServiceTest {
     stubVersionListing(timestamped);
 
     Throwable timestampOrder =
-        catchThrowable(
-            () ->
-                service
-                    .getScopeVersionDiffItems(oldTimestampVersion, newTimestampVersion)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getScopeVersionDiffItems(oldTimestampVersion, newTimestampVersion)
+                .await()
+                .indefinitely());
 
     List<SingleVersion> withoutTimestamps =
         List.of(new SingleVersion("old-long", null, 0), new SingleVersion("new-long", null, 0));
@@ -180,12 +178,11 @@ class ScopeVersionDiffServiceTest {
     stubVersionListing(withoutTimestamps);
 
     Throwable numericOrder =
-        catchThrowable(
-            () ->
-                service
-                    .getScopeVersionDiffItems(oldLongVersion, newLongVersion)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getScopeVersionDiffItems(oldLongVersion, newLongVersion)
+                .await()
+                .indefinitely());
 
     assertThat(timestampOrder)
         .isInstanceOf(BadRequestException.class)
@@ -243,12 +240,11 @@ class ScopeVersionDiffServiceTest {
     Throwable zeroPage =
         catchThrowable(() -> service.getScopeVersionDiffResponse(oldVersion, newVersion, 0, 1));
     Throwable overflow =
-        catchThrowable(
-            () ->
-                service
-                    .getScopeVersionDiffResponse(oldVersion, newVersion, 3, 2)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getScopeVersionDiffResponse(oldVersion, newVersion, 3, 2)
+                .await()
+                .indefinitely());
 
     assertThat(page.data()).hasSize(1);
     assertThat(page.metadata().pagination().pageNum()).isEqualTo(2);
@@ -265,12 +261,8 @@ class ScopeVersionDiffServiceTest {
     stubVersionListing(List.of());
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getScopeVersionDiffItems(missingRequirements, valid)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service.getScopeVersionDiffItems(missingRequirements, valid).await().indefinitely());
 
     assertThat(thrown)
         .isInstanceOf(ServiceUnavailableException.class)
@@ -291,15 +283,14 @@ class ScopeVersionDiffServiceTest {
 
     assertThat(spanExporter.getFinishedSpanItems())
         .singleElement()
-        .satisfies(
-            (SpanData span) -> {
-              assertThat(span.getName()).isEqualTo("scope-version-diff.compute");
-              assertThat(span.getAttributes().get(AttributeKey.stringKey("aud.old_version")))
-                  .isEqualTo("1.0.0");
-              assertThat(span.getAttributes().get(AttributeKey.stringKey("aud.new_version")))
-                  .isEqualTo("2.0.0");
-              assertThat(span.getStatus().getStatusCode()).isNotEqualTo(StatusCode.ERROR);
-            });
+        .satisfies((SpanData span) -> {
+          assertThat(span.getName()).isEqualTo("scope-version-diff.compute");
+          assertThat(span.getAttributes().get(AttributeKey.stringKey("aud.old_version")))
+              .isEqualTo("1.0.0");
+          assertThat(span.getAttributes().get(AttributeKey.stringKey("aud.new_version")))
+              .isEqualTo("2.0.0");
+          assertThat(span.getStatus().getStatusCode()).isNotEqualTo(StatusCode.ERROR);
+        });
   }
 
   @Test
@@ -313,22 +304,17 @@ class ScopeVersionDiffServiceTest {
     Version valid = mock(Version.class);
     stubVersionListing(List.of());
 
-    catchThrowable(
-        () ->
-            tracedService
-                .getScopeVersionDiffItems(missingRequirements, valid)
-                .await()
-                .indefinitely());
+    catchThrowable(() ->
+        tracedService.getScopeVersionDiffItems(missingRequirements, valid).await().indefinitely());
 
     assertThat(spanExporter.getFinishedSpanItems())
         .singleElement()
-        .satisfies(
-            (SpanData span) -> {
-              assertThat(span.getName()).isEqualTo("scope-version-diff.compute");
-              assertThat(span.getStatus().getStatusCode()).isEqualTo(StatusCode.ERROR);
-              assertThat(span.getEvents())
-                  .anySatisfy(event -> assertThat(event.getName()).isEqualTo("exception"));
-            });
+        .satisfies((SpanData span) -> {
+          assertThat(span.getName()).isEqualTo("scope-version-diff.compute");
+          assertThat(span.getStatus().getStatusCode()).isEqualTo(StatusCode.ERROR);
+          assertThat(span.getEvents())
+              .anySatisfy(event -> assertThat(event.getName()).isEqualTo("exception"));
+        });
   }
 
   private static Tracer tracerExportingTo(InMemorySpanExporter spanExporter) {
@@ -373,16 +359,15 @@ class ScopeVersionDiffServiceTest {
 
     assertThat(items)
         .singleElement()
-        .satisfies(
-            (ScopeVersionDiffItem item) -> {
-              assertThat(item.pullRequests()).hasSize(2);
-              assertThat(item.messages())
-                  .extracting(ScopeVersionDiffItem.Message::message)
-                  .containsExactlyInAnyOrder("", "message");
-              assertThat(item.messages())
-                  .extracting(ScopeVersionDiffItem.Message::timestamp)
-                  .contains(null, OffsetDateTime.parse("2025-03-01T00:00:00Z"));
-            });
+        .satisfies((ScopeVersionDiffItem item) -> {
+          assertThat(item.pullRequests()).hasSize(2);
+          assertThat(item.messages())
+              .extracting(ScopeVersionDiffItem.Message::message)
+              .containsExactlyInAnyOrder("", "message");
+          assertThat(item.messages())
+              .extracting(ScopeVersionDiffItem.Message::timestamp)
+              .contains(null, OffsetDateTime.parse("2025-03-01T00:00:00Z"));
+        });
   }
 
   private Requirement createRequirement(String scope, String version) {

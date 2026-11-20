@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
+import com.amadeus.aud.libraries.common.Constants;
 import com.amadeus.aud.libraries.engine.data.configs.AudApiConfig;
 import com.amadeus.aud.libraries.engine.data.models.core.internals.Version;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.ComponentInstancesRepository;
@@ -17,9 +18,11 @@ import com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection;
 import com.amadeus.aud.libraries.engine.graph.services.storage.GraphEngineService;
 import com.amadeus.aud.libraries.models.core.db.Component;
 import com.amadeus.aud.libraries.models.core.db.ComponentInstance;
+import com.amadeus.aud.libraries.models.core.db.Dependency;
 import com.amadeus.aud.libraries.models.core.db.DependencyInstance;
 import com.amadeus.aud.libraries.models.core.db.LandingZone;
 import com.amadeus.aud.libraries.models.core.db.Service;
+import com.amadeus.aud.libraries.models.core.db.ServiceTag;
 import com.amadeus.aud.libraries.models.core.db.SubnetInstance;
 import com.amadeus.aud.libraries.models.core.db.Target;
 import com.amadeus.aud.libraries.models.core.db.ZoneInstance;
@@ -31,6 +34,9 @@ import com.amadeus.aud.libraries.nsg.models.NetworkRule;
 import com.amadeus.aud.libraries.nsg.models.SecurityGroupMap;
 import com.amadeus.aud.libraries.yaml.models.ProtocolEnum;
 import com.amadeus.aud.libraries.yaml.models.V1ComponentInstanceSpec;
+import com.amadeus.aud.libraries.yaml.models.V1Metadata;
+import com.amadeus.aud.libraries.yaml.models.V1Servicetag;
+import com.amadeus.aud.libraries.yaml.models.V1ServicetagSpec;
 import com.google.common.collect.TreeRangeSet;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -38,8 +44,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class NsgServiceTest {
 
@@ -52,6 +61,92 @@ class NsgServiceTest {
     graphEngineService = mock(GraphEngineService.class);
     audApiConfig = mock(AudApiConfig.class);
     nsgService = new NsgService(graphEngineService, audApiConfig);
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
+  void addTopLevelConnectivityIncludesCommentOnlyInDebugMode(boolean debug) {
+    DependencyInstancesRepository repository = mock(DependencyInstancesRepository.class);
+    doReturn(true).when(repository).isReady();
+    Dependency dependency = mock(Dependency.class);
+    doReturn(Constants.TOP_LEVEL_COMPONENT_NAME).when(dependency).getSourceComponentName();
+    doReturn(Constants.TOP_LEVEL_COMPONENT_NAME).when(dependency).getDestinationComponentName();
+    DependencyInstance dependencyInstance = mock(DependencyInstance.class);
+    doReturn(dependency).when(dependencyInstance).getDependency();
+    doReturn("ping").when(dependencyInstance).getName();
+    doReturn(true).when(dependencyInstance).isSourceAsComponent();
+    doReturn(true).when(dependencyInstance).isTargetAsComponent();
+    Service service = mock(Service.class);
+    doReturn(ProtocolEnum.ICMP).when(service).getProtocol();
+    doReturn(Set.of(service)).when(dependencyInstance).getServices();
+    doReturn(new ConcurrentHashMap<>(Map.of("ping", dependencyInstance)))
+        .when(repository)
+        .getData();
+    SecurityGroupMap securityGroupMap = new SecurityGroupMap();
+    Map<String, SecurityGroupMap> nsgMap = Map.of("zone", securityGroupMap);
+
+    nsgService.addTopLevelConnectivity(repository, nsgMap, debug);
+
+    assertThat(securityGroupMap.getInbound())
+        .singleElement()
+        .extracting(NetworkRule::getComment)
+        .isEqualTo(debug ? "Top-level connectivity: ping" : null);
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
+  void addBasicConnectivityIncludesServiceTagCommentOnlyInDebugMode(boolean debug) {
+    Version version = setupVersionMock();
+    DependencyInstancesRepository dependencies = mock(DependencyInstancesRepository.class);
+    ComponentInstancesRepository components = mock(ComponentInstancesRepository.class);
+    doReturn(dependencies).when(version).getDependencyInstancesRepository();
+    doReturn(components).when(version).getComponentInstancesRepository();
+    LandingZone landingZone = mock(LandingZone.class);
+    doReturn("lz-1").when(landingZone).id();
+    Target target = mock(Target.class);
+    doReturn(target).when(landingZone).getTarget();
+    ComponentInstance source = mock(ComponentInstance.class);
+    doReturn(landingZone).when(source).getLandingZone();
+    doReturn(mock(Component.class)).when(source).getComponent();
+    ServiceTag serviceTag =
+        new ServiceTag(
+            new V1Servicetag()
+                .metadata(new V1Metadata().name("AzureCloud"))
+                .spec(new V1ServicetagSpec().anyNeededInNsg(false)));
+    doReturn(serviceTag).when(source).getServiceTag();
+    doReturn("AzureCloud").when(source).getServiceTagName();
+    doReturn("azure-client").when(source).getName();
+    ComponentInstance destination = mock(ComponentInstance.class);
+    doReturn(landingZone).when(destination).getLandingZone();
+    doReturn(mock(Component.class)).when(destination).getComponent();
+    doReturn(Set.of(new Endpoint(Endpoint.TypeEnum.CIDR, "10.1.0.0/24", "subnet")))
+        .when(destination)
+        .getInternalEndpoints(Direction.IN);
+    ZoneInstance zone = createZoneMock("Technical", "zone");
+    doReturn(TreeRangeSet.create()).when(zone).getInternalDstCidrRangeSetForNSG();
+    SubnetInstance subnet = mock(SubnetInstance.class);
+    doReturn("10.1.0.0/24").when(subnet).getCidr();
+    doReturn(zone).when(subnet).getZoneInstance();
+    doReturn(mock(DependencyInstance.class)).when(dependencies).get("dependency");
+    doReturn(source).when(components).get("source");
+    doReturn(destination).when(components).get("destination");
+    ServicesRepository services = version.getServicesRepository();
+    Service allService = services.getAllService();
+    doReturn(allService).when(services).get("service");
+    doReturn(List.of(new Edge("edge", "dependency", "service", true, "source", "destination")))
+        .when(graphEngineService)
+        .getAllEdgesByLandingZones("test-v1", List.of("lz-1"), EdgeDirection.INBOUND);
+    Map<String, SecurityGroupMap> nsgMap = new HashMap<>();
+
+    nsgService.addBasicConnectivity(version, landingZone, Set.of(subnet), nsgMap, debug);
+
+    assertThat(nsgMap.get("Technical-zone").getInbound())
+        .singleElement()
+        .satisfies((NetworkRule rule) -> {
+          assertThat(rule.getServiceTag()).isEqualTo("AzureCloud");
+          assertThat(rule.getComment())
+              .isEqualTo(debug ? "Service tag connectivity: azure-client" : null);
+        });
   }
 
   @Test
@@ -106,13 +201,13 @@ class NsgServiceTest {
     doReturn(order1).when(ci).getInternalEndpoints(Direction.OUT);
     Map<String, SecurityGroupMap> nsgMap1 = new HashMap<>();
     nsgService.addPaasSpecificConnectivity(
-        version, subnetRepo, zoneRepo, Set.of(paasZone), landingZone, nsgMap1);
+        version, subnetRepo, zoneRepo, Set.of(paasZone), landingZone, nsgMap1, false);
 
     Set<Endpoint> order2 = new LinkedHashSet<>(List.of(outGhost, outValid));
     doReturn(order2).when(ci).getInternalEndpoints(Direction.OUT);
     Map<String, SecurityGroupMap> nsgMap2 = new HashMap<>();
     nsgService.addPaasSpecificConnectivity(
-        version, subnetRepo, zoneRepo, Set.of(paasZone), landingZone, nsgMap2);
+        version, subnetRepo, zoneRepo, Set.of(paasZone), landingZone, nsgMap2, false);
 
     assertThat(nsgMap1).containsKey("PaaS-paas-zone");
     assertThat(nsgMap1.get("PaaS-paas-zone").getInbound()).isNotEmpty();
@@ -121,8 +216,9 @@ class NsgServiceTest {
         .containsExactlyInAnyOrderEntriesOf(nsgMap2);
   }
 
-  @Test
-  void addPaasSpecificConnectivity_StandardComponent_ShouldAddOverlayInPaasZone() {
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
+  void addPaasSpecificConnectivityIncludesOverlayCommentOnlyInDebugMode(boolean debug) {
     Version version = setupVersionMock();
     LandingZone lz = mock(LandingZone.class);
 
@@ -146,10 +242,14 @@ class NsgServiceTest {
         version.getZoneInstancesRepository(),
         Set.of(paasZone),
         lz,
-        nsgMap);
+        nsgMap,
+        debug);
 
     assertThat(nsgMap).containsKey("PaaS-my-paas");
-    assertThat(nsgMap.get("PaaS-my-paas").getInbound()).isNotEmpty();
+    assertThat(nsgMap.get("PaaS-my-paas").getInbound())
+        .isNotEmpty()
+        .allSatisfy(
+            rule -> assertThat(rule.getComment()).isEqualTo(debug ? "overlay connectivity" : null));
   }
 
   @Test
@@ -175,26 +275,30 @@ class NsgServiceTest {
         version.getZoneInstancesRepository(),
         Set.of(techZone),
         lz,
-        nsgMap);
+        nsgMap,
+        false);
 
     assertThat(nsgMap).isEmpty();
   }
 
-  @Test
-  void addPaasSpecificConnectivity_ZonedPaas_ShouldCopyRules() {
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
+  void addPaasSpecificConnectivityCopiesCommentsOnlyInDebugMode(boolean debug) {
     Version version = setupVersionMock();
     LandingZone lz = mock(LandingZone.class);
     ZoneInstancesRepository ziRepo = version.getZoneInstancesRepository();
 
     ZoneInstance ziSource = createZoneMock("PaaS", "source-zone");
     SecurityGroupMap sourceSgm = new SecurityGroupMap();
-    sourceSgm.addInbound(
+    NetworkRule sourceRule =
         new NetworkRule(
             "source-rule",
             TreeRangeSet.create(),
             TreeRangeSet.create(),
             TreeRangeSet.create(),
-            "Tcp"));
+            "Tcp");
+    sourceRule.setComment("Source connectivity");
+    sourceSgm.addInbound(sourceRule);
 
     ZoneInstance ziTarget = createZoneMock("PaaS", "target-zone");
 
@@ -227,11 +331,22 @@ class NsgServiceTest {
     nsgMap.put("PaaS-source-zone", sourceSgm);
 
     nsgService.addPaasSpecificConnectivity(
-        version, version.getSubnetInstancesRepository(), ziRepo, Set.of(ziTarget), lz, nsgMap);
+        version,
+        version.getSubnetInstancesRepository(),
+        ziRepo,
+        Set.of(ziTarget),
+        lz,
+        nsgMap,
+        debug);
 
     assertThat(nsgMap).containsKey("PaaS-target-zone");
     SecurityGroupMap targetSgm = nsgMap.get("PaaS-target-zone");
     assertThat(targetSgm.getInbound()).extracting(NetworkRule::getName).contains("source-rule");
+    assertThat(targetSgm.getInbound())
+        .singleElement()
+        .extracting(NetworkRule::getComment)
+        .isEqualTo(debug ? "Source connectivity" : null);
+    assertThat(sourceRule.getComment()).isEqualTo("Source connectivity");
   }
 
   private Version setupVersionMock() {
@@ -283,10 +398,9 @@ class NsgServiceTest {
     doReturn("1.0.0").when(version).getVersionNumber();
     doReturn(null).when(version).getDependencyInstancesRepository();
 
-    assertThatThrownBy(
-            () ->
-                nsgService.addBasicConnectivity(
-                    version, mock(LandingZone.class), Set.of(), new HashMap<>()))
+    assertThatThrownBy(() ->
+            nsgService.addBasicConnectivity(
+                version, mock(LandingZone.class), Set.of(), new HashMap<>(), false))
         .isInstanceOf(IllegalCallerException.class)
         .hasMessageContaining("Repository not ready yet");
   }
@@ -300,10 +414,9 @@ class NsgServiceTest {
         .getDependencyInstancesRepository();
     doReturn(null).when(version).getComponentInstancesRepository();
 
-    assertThatThrownBy(
-            () ->
-                nsgService.addBasicConnectivity(
-                    version, mock(LandingZone.class), Set.of(), new HashMap<>()))
+    assertThatThrownBy(() ->
+            nsgService.addBasicConnectivity(
+                version, mock(LandingZone.class), Set.of(), new HashMap<>(), false))
         .isInstanceOf(IllegalCallerException.class)
         .hasMessageContaining("Repository not ready yet");
   }
@@ -320,17 +433,18 @@ class NsgServiceTest {
         .getComponentInstancesRepository();
     doReturn(null).when(version).getServicesRepository();
 
-    assertThatThrownBy(
-            () ->
-                nsgService.addBasicConnectivity(
-                    version, mock(LandingZone.class), Set.of(), new HashMap<>()))
+    assertThatThrownBy(() ->
+            nsgService.addBasicConnectivity(
+                version, mock(LandingZone.class), Set.of(), new HashMap<>(), false))
         .isInstanceOf(IllegalCallerException.class)
         .hasMessageContaining("Repository not ready yet");
   }
 
-  @Test
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
   void
-      addBasicConnectivity_whenViaAndDestinationAreHostedComponents_resolvesZoneFromDeployComponentInstance() {
+      addBasicConnectivity_whenViaAndDestinationAreHostedComponents_resolvesZoneFromDeployComponentInstance(
+          boolean debug) {
     // Arrange
     Version version = mock(Version.class);
     doReturn("1.0.0").when(version).getVersionNumber();
@@ -432,12 +546,20 @@ class NsgServiceTest {
     Map<String, SecurityGroupMap> nsgMap = new HashMap<>();
 
     // Act
-    nsgService.addBasicConnectivity(version, destinationLandingZone, Set.of(matchedSubnet), nsgMap);
+    nsgService.addBasicConnectivity(
+        version, destinationLandingZone, Set.of(matchedSubnet), nsgMap, debug);
 
     // Assert
     assertThat(nsgMap).containsKey("Technical-matched-zone");
     assertThat(nsgMap).containsKey("Technical-via-host-zone");
     SecurityGroupMap viaNsg = nsgMap.get("Technical-via-host-zone");
-    assertThat(viaNsg.getInbound()).isNotEmpty();
+    assertThat(viaNsg.getInbound())
+        .isNotEmpty()
+        .allSatisfy(rule ->
+            assertThat(rule.getComment()).isEqualTo(debug ? "via component connectivity" : null));
+    assertThat(nsgMap.get("Technical-matched-zone").getInbound())
+        .isNotEmpty()
+        .allSatisfy(
+            rule -> assertThat(rule.getComment()).isEqualTo(debug ? "subnet connectivity" : null));
   }
 }

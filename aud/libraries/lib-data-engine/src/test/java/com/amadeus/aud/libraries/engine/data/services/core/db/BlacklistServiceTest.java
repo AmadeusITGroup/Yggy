@@ -1,7 +1,7 @@
 package com.amadeus.aud.libraries.engine.data.services.core.db;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 import com.amadeus.aud.libraries.engine.data.models.core.internals.Version;
 import com.amadeus.aud.libraries.engine.data.repositories.core.db.BlacklistsRepository;
@@ -31,6 +31,6 @@ class BlacklistServiceTest {
     Version version = new Version();
     BlacklistService service = new BlacklistService();
 
-    assertDoesNotThrow(() -> service.init(version));
+    assertThatCode(() -> service.init(version)).doesNotThrowAnyException();
   }
 }

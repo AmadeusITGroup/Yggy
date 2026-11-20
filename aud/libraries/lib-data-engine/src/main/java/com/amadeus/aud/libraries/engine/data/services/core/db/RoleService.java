@@ -57,29 +57,27 @@ public class RoleService extends BaseService<Role, V1Role> {
 
     Map<String, Scope> scopeMap = scopesRepository.getData();
 
-    scopeMap.forEach(
-        (String uniqueId, Scope scope) -> {
-          V1ScopeSpec spec = scope.getData().getSpec();
-          if (spec == null) {
-            return;
-          }
+    scopeMap.forEach((String uniqueId, Scope scope) -> {
+      V1ScopeSpec spec = scope.getData().getSpec();
+      if (spec == null) {
+        return;
+      }
 
-          List<String> roles = spec.getRoles();
-          if (roles == null) {
-            return;
-          }
+      List<String> roles = spec.getRoles();
+      if (roles == null) {
+        return;
+      }
 
-          roles.forEach(
-              (String roleName) -> {
-                Role role = roleMap.get(Role.generateUniqueId(roleName));
-                if (role == null) {
-                  logModelWarning("Scope %s references a non-existing Role %s", uniqueId, roleName);
-                } else {
-                  role.addScope(scope);
-                  scope.addRole(role);
-                }
-              });
-        });
+      roles.forEach((String roleName) -> {
+        Role role = roleMap.get(Role.generateUniqueId(roleName));
+        if (role == null) {
+          logModelWarning("Scope %s references a non-existing Role %s", uniqueId, roleName);
+        } else {
+          role.addScope(scope);
+          scope.addRole(role);
+        }
+      });
+    });
 
     Log.debugf("Completed associating Scopes with Roles");
   }

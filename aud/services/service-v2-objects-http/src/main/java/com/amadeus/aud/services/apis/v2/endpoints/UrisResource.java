@@ -56,16 +56,16 @@ public class UrisResource {
                             name = "Example response",
                             value =
                                 """
-            {
-              "data": [
-                {
-                  "title": "Scopes",
-                  "uri": "/scopes",
-                  "category": "Governance"
-                }
-              ]
-            }
-            """))),
+                                {
+                                  "data": [
+                                    {
+                                      "title": "Scopes",
+                                      "uri": "/scopes",
+                                      "category": "Governance"
+                                    }
+                                  ]
+                                }
+                                """))),
         @APIResponse(responseCode = "401", ref = "#/components/responses/UnauthorizedError"),
         @APIResponse(responseCode = "403", ref = "#/components/responses/ForbiddenError"),
         @APIResponse(responseCode = "500", ref = "#/components/responses/InternalError")

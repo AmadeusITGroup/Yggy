@@ -19,6 +19,7 @@ import com.amadeus.aud.libraries.models.core.db.Service;
 import com.amadeus.aud.libraries.yaml.models.ProtocolEnum;
 import io.smallrye.mutiny.Uni;
 import jakarta.annotation.Nullable;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -130,7 +131,6 @@ class GraphServiceContractsTest {
 
       ComponentInstance srcA = mockComponentInstance("srcA", "sourceA", "scope-a");
       ComponentInstance dstB = mockComponentInstance("dstB", "destinationB", "scope-b");
-      ComponentInstance nodeC = mockComponentInstance("nodeC", "nodeC", "scope-c");
       ComponentInstance nodeExt = mockComponentInstance("nodeExt", "nodeExt", "scope-ext");
 
       // 1. Source only in scope-a
@@ -273,15 +273,9 @@ class GraphServiceContractsTest {
     }
   }
 
-  private static final class FakeGraphEngineService implements GraphEngineService {
-    private final com.amadeus.aud.libraries.engine.graph.models.dto.Edge dtoEdge;
-    private final Node dtoNode;
-
-    private FakeGraphEngineService(
-        com.amadeus.aud.libraries.engine.graph.models.dto.Edge dtoEdge, Node dtoNode) {
-      this.dtoEdge = dtoEdge;
-      this.dtoNode = dtoNode;
-    }
+  private record FakeGraphEngineService(
+      com.amadeus.aud.libraries.engine.graph.models.dto.Edge dtoEdge, Node dtoNode)
+      implements GraphEngineService {
 
     @Override
     public Uni<Void> init(String versionNumber) {
@@ -373,8 +367,13 @@ class GraphServiceContractsTest {
 
     @Override
     public Uni<GraphStatistics> getGraphStatistics(String versionString) {
-      return Uni.createFrom()
-          .item(new GraphStatistics(java.util.Map.of(), java.util.Map.of(), 0L, 0L));
+      return Uni.createFrom().item(new GraphStatistics(Map.of(), Map.of(), 0L, 0L));
+    }
+
+    @Override
+    public Uni<Map<String, Long>> getDependencyInstanceLinkCounts(
+        String versionString, String scope) {
+      return Uni.createFrom().item(Map.of());
     }
 
     @Override
@@ -424,13 +423,9 @@ class GraphServiceContractsTest {
     return service;
   }
 
-  private static final class MultiPageFakeGraphEngineService implements GraphEngineService {
-    private final com.amadeus.aud.libraries.engine.graph.models.dto.Edge dtoEdge;
-
-    private MultiPageFakeGraphEngineService(
-        com.amadeus.aud.libraries.engine.graph.models.dto.Edge dtoEdge) {
-      this.dtoEdge = dtoEdge;
-    }
+  private record MultiPageFakeGraphEngineService(
+      com.amadeus.aud.libraries.engine.graph.models.dto.Edge dtoEdge)
+      implements GraphEngineService {
 
     @Override
     public Uni<Void> init(String versionNumber) {
@@ -457,7 +452,7 @@ class GraphServiceContractsTest {
     public Uni<List<com.amadeus.aud.libraries.engine.graph.models.dto.Edge>> getGraphEdgesByTargets(
         String versionString, int page, int size, List<String> targets, EdgeDirection direction) {
       if (page == 0) {
-        return Uni.createFrom().item(java.util.Collections.nCopies(size, dtoEdge));
+        return Uni.createFrom().item(Collections.nCopies(size, dtoEdge));
       }
       return Uni.createFrom().item(List.of(dtoEdge));
     }
@@ -525,8 +520,13 @@ class GraphServiceContractsTest {
 
     @Override
     public Uni<GraphStatistics> getGraphStatistics(String versionString) {
-      return Uni.createFrom()
-          .item(new GraphStatistics(java.util.Map.of(), java.util.Map.of(), 0L, 0L));
+      return Uni.createFrom().item(new GraphStatistics(Map.of(), Map.of(), 0L, 0L));
+    }
+
+    @Override
+    public Uni<Map<String, Long>> getDependencyInstanceLinkCounts(
+        String versionString, String scope) {
+      return Uni.createFrom().item(Map.of());
     }
 
     @Override

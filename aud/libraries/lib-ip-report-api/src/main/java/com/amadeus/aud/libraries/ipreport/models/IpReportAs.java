@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 
-/** IpReportAs specification */
+/// IpReportAs specification
 @JsonPropertyOrder({
   IpReportAs.JSON_PROPERTY_COMPONENT_INSTANCE,
   IpReportAs.JSON_PROPERTY_CI_URL_HASH
@@ -26,11 +26,9 @@ public class IpReportAs {
     return this;
   }
 
-  /**
-   * Get componentInstance
-   *
-   * @return componentInstance
-   */
+  /// Get componentInstance
+  ///
+  /// @return componentInstance
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_COMPONENT_INSTANCE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -49,11 +47,9 @@ public class IpReportAs {
     return this;
   }
 
-  /**
-   * Get ciUrlHash
-   *
-   * @return ciUrlHash
-   */
+  /// Get ciUrlHash
+  ///
+  /// @return ciUrlHash
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_CI_URL_HASH, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -67,7 +63,7 @@ public class IpReportAs {
     this.ciUrlHash = ciUrlHash;
   }
 
-  /** Return true if this IpReportAs object is equal to o. */
+  /// Return true if this IpReportAs object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -96,9 +92,8 @@ public class IpReportAs {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

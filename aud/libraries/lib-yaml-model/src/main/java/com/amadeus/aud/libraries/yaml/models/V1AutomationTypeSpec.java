@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1AutomationTypeSpec */
+/// V1AutomationTypeSpec
 @JsonPropertyOrder({
   V1AutomationTypeSpec.JSON_PROPERTY_GRANULARITY,
   V1AutomationTypeSpec.JSON_PROPERTY_URL,
@@ -41,11 +41,9 @@ public class V1AutomationTypeSpec {
     return this;
   }
 
-  /**
-   * granularity of the automation (e.g. target, landingzone, ...)
-   *
-   * @return granularity
-   */
+  /// granularity of the automation (e.g. target, landingzone, ...)
+  ///
+  /// @return granularity
   @Schema(description = "granularity of the automation (e.g. target, landingzone, ...)")
   @JsonProperty(value = JSON_PROPERTY_GRANULARITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -64,11 +62,9 @@ public class V1AutomationTypeSpec {
     return this;
   }
 
-  /**
-   * The url allowing to trigger this automation
-   *
-   * @return url
-   */
+  /// The url allowing to trigger this automation
+  ///
+  /// @return url
   @Schema(description = "The url allowing to trigger this automation")
   @JsonProperty(value = JSON_PROPERTY_URL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -87,11 +83,9 @@ public class V1AutomationTypeSpec {
     return this;
   }
 
-  /**
-   * The content type of the payload
-   *
-   * @return contentType
-   */
+  /// The content type of the payload
+  ///
+  /// @return contentType
   @Schema(description = "The content type of the payload")
   @JsonProperty(value = JSON_PROPERTY_CONTENT_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -110,11 +104,9 @@ public class V1AutomationTypeSpec {
     return this;
   }
 
-  /**
-   * The payload template that will be sent to the automation url (use Jinja2 template)
-   *
-   * @return payloadTemplate
-   */
+  /// The payload template that will be sent to the automation url (use Jinja2 template)
+  ///
+  /// @return payloadTemplate
   @Schema(
       description =
           "The payload template that will be sent to the automation url (use Jinja2 template)")
@@ -143,11 +135,9 @@ public class V1AutomationTypeSpec {
     return this;
   }
 
-  /**
-   * List of preceding automation types
-   *
-   * @return predecessors
-   */
+  /// List of preceding automation types
+  ///
+  /// @return predecessors
   @Schema(description = "List of preceding automation types")
   @JsonProperty(value = JSON_PROPERTY_PREDECESSORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -161,7 +151,7 @@ public class V1AutomationTypeSpec {
     this.predecessors = predecessors;
   }
 
-  /** Return true if this v1.AutomationTypeSpec object is equal to o. */
+  /// Return true if this v1.AutomationTypeSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -196,9 +186,8 @@ public class V1AutomationTypeSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

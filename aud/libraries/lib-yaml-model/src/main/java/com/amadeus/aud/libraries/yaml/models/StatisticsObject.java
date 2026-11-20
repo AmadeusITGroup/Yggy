@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** StatisticsObject */
+/// StatisticsObject
 @JsonPropertyOrder({
   StatisticsObject.JSON_PROPERTY_DEPENDENCIES,
   StatisticsObject.JSON_PROPERTY_DEPENDENCY_INSTANCES,
@@ -52,11 +52,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get dependencies
-   *
-   * @return dependencies
-   */
+  /// Get dependencies
+  ///
+  /// @return dependencies
   @NotNull
   @Schema(
       examples = {"34"},
@@ -79,11 +77,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get dependencyInstances
-   *
-   * @return dependencyInstances
-   */
+  /// Get dependencyInstances
+  ///
+  /// @return dependencyInstances
   @NotNull
   @Schema(
       examples = {"42"},
@@ -106,11 +102,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get components
-   *
-   * @return components
-   */
+  /// Get components
+  ///
+  /// @return components
   @NotNull
   @Schema(
       examples = {"189"},
@@ -133,11 +127,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get componentInstances
-   *
-   * @return componentInstances
-   */
+  /// Get componentInstances
+  ///
+  /// @return componentInstances
   @NotNull
   @Schema(
       examples = {"0"},
@@ -160,11 +152,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get services
-   *
-   * @return services
-   */
+  /// Get services
+  ///
+  /// @return services
   @NotNull
   @Schema(
       examples = {"1"},
@@ -187,11 +177,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get links
-   *
-   * @return links
-   */
+  /// Get links
+  ///
+  /// @return links
   @NotNull
   @Schema(
       examples = {"102"},
@@ -214,11 +202,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get linksApproved
-   *
-   * @return linksApproved
-   */
+  /// Get linksApproved
+  ///
+  /// @return linksApproved
   @Schema(
       examples = {"12"},
       description = "")
@@ -239,11 +225,9 @@ public class StatisticsObject {
     return this;
   }
 
-  /**
-   * Get nodes
-   *
-   * @return nodes
-   */
+  /// Get nodes
+  ///
+  /// @return nodes
   @NotNull
   @Schema(
       examples = {"77"},
@@ -261,7 +245,7 @@ public class StatisticsObject {
     this.nodes = nodes;
   }
 
-  /** Return true if this StatisticsObject object is equal to o. */
+  /// Return true if this StatisticsObject object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -312,9 +296,8 @@ public class StatisticsObject {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

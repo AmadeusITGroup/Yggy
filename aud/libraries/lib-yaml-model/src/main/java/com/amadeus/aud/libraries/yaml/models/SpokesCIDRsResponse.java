@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Response object of the UDR webservice */
+/// Response object of the UDR webservice
 @Schema(description = "Response object of the UDR webservice")
 @JsonPropertyOrder({SpokesCIDRsResponse.JSON_PROPERTY_SPOKES_CIDRS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -34,11 +34,9 @@ public class SpokesCIDRsResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get spokesCidrs
-   *
-   * @return spokesCidrs
-   */
+  /// Get spokesCidrs
+  ///
+  /// @return spokesCidrs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_SPOKES_CIDRS, required = true)
@@ -77,7 +75,7 @@ public class SpokesCIDRsResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this SpokesCIDRsResponse object is equal to o. */
+  /// Return true if this SpokesCIDRsResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -105,9 +103,8 @@ public class SpokesCIDRsResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

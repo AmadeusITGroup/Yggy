@@ -89,11 +89,12 @@ start-engine-dev profile="inmemory" force-version="":
     java ./scripts/startEngineQuarkusDev.java {{ quote(profile) }} {{ quote(force-version) }}
 
 # build and run the API locally in a container against a data directory
+
 # usage: just start-api-local ./path/to/network-data
-start-api-local data-dir:
+start-api-local-container data-dir:
     @ echo "🚀 Building and starting the API from local.dockerfile with data from '{{ data-dir }}'..."
     docker build . -f local.dockerfile -t aud-local
-    docker run --rm -p 8088:8080 -v {{ data-dir }}:/tmp/yggy-data/1.0.1/ aud-local:latest
+    docker run --rm -p 8088:8080 -v {{ data-dir }}:/tmp/yggy-data aud-local:latest
 
 # build and run the checker, by default on the example-data/network-data
 checker path="./example-data/network-data" domains="Application-1":
@@ -106,3 +107,19 @@ start-json-schema-dev:
 
 generate-adr-index:
     java ./scripts/generateAdrIndexes.java
+
+# build and run the API locally against a data directory
+
+# usage: just start-api-local ./path/to/network-data
+start-api-local data-dir:
+    #!/usr/bin/env -S bash
+    echo "🚀 Starting the API from local data from '{{ absolute_path(data-dir) }}'..."
+    export AUD_DATA_LOCAL_FILE_USE_LOCAL_DATA=true
+    export AUD_DATA_LOCAL_FILE_LOCAL_DATA_DIRECTORY="{{ absolute_path(data-dir) }}"
+    export QUARKUS_AZURE_STORAGE_BLOB_ENABLED=false
+    export QUARKUS_LOG_CONSOLE_JSON_ENABLED=false
+    java ./scripts/startApiQuarkusDev.java
+
+# update existing unit-test coverage properties from fresh JaCoCo reports
+update-unit-test-coverage:
+    java ./scripts/updateUnitTestCoverage.java

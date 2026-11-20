@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1ServiceInstanceSpec */
+/// V1ServiceInstanceSpec
 @JsonPropertyOrder({
   V1ServiceInstanceSpec.JSON_PROPERTY_COMPONENT_INSTANCE,
   V1ServiceInstanceSpec.JSON_PROPERTY_SERVICE,
@@ -54,11 +54,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the component instance
-   *
-   * @return componentInstance
-   */
+  /// Name of the component instance
+  ///
+  /// @return componentInstance
   @NotNull
   @Schema(required = true, description = "Name of the component instance")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT_INSTANCE, required = true)
@@ -78,11 +76,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the service
-   *
-   * @return service
-   */
+  /// Name of the service
+  ///
+  /// @return service
   @NotNull
   @Schema(required = true, description = "Name of the service")
   @JsonProperty(value = JSON_PROPERTY_SERVICE, required = true)
@@ -110,11 +106,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * The port information (list of port or port-range)
-   *
-   * @return ports
-   */
+  /// The port information (list of port or port-range)
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "The port information (list of port or port-range)")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -134,11 +128,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * The protocol e.g. TCP, UDP, Icmp.
-   *
-   * @return protocol
-   */
+  /// The protocol e.g. TCP, UDP, Icmp.
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "The protocol e.g. TCP, UDP, Icmp.")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -158,11 +150,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * TBD
-   *
-   * @return lbPublicIp
-   */
+  /// TBD
+  ///
+  /// @return lbPublicIp
   @Schema(description = "TBD")
   @JsonProperty(value = JSON_PROPERTY_LB_PUBLIC_IP)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -181,11 +171,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * TBD
-   *
-   * @return lbPublicPort
-   */
+  /// TBD
+  ///
+  /// @return lbPublicPort
   @Schema(description = "TBD")
   @JsonProperty(value = JSON_PROPERTY_LB_PUBLIC_PORT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -204,11 +192,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * TBD
-   *
-   * @return lbPublicProtocol
-   */
+  /// TBD
+  ///
+  /// @return lbPublicProtocol
   @Schema(description = "TBD")
   @JsonProperty(value = JSON_PROPERTY_LB_PUBLIC_PROTOCOL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -227,11 +213,9 @@ public class V1ServiceInstanceSpec {
     return this;
   }
 
-  /**
-   * TBD
-   *
-   * @return dns
-   */
+  /// TBD
+  ///
+  /// @return dns
   @Schema(description = "TBD")
   @JsonProperty(value = JSON_PROPERTY_DNS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -245,7 +229,7 @@ public class V1ServiceInstanceSpec {
     this.dns = dns;
   }
 
-  /** Return true if this v1.ServiceInstanceSpec object is equal to o. */
+  /// Return true if this v1.ServiceInstanceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -294,9 +278,8 @@ public class V1ServiceInstanceSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

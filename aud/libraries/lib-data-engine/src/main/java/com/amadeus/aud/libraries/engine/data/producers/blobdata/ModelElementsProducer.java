@@ -26,24 +26,21 @@ public class ModelElementsProducer<
 
     return Uni.createFrom()
         .item(
-            Unchecked.supplier(
-                () -> {
-                  Set<T> modelElements = new HashSet<>();
+            Unchecked.supplier(() -> {
+              Set<T> modelElements = new HashSet<>();
 
-                  for (String response : context.getResponses()) {
-                    ConcurrentMap<Class<? extends ModelElement>, List<ModelElement>>
-                        mapOfModelElements = context.getParsingService().importFromString(response);
-                    List<ModelElement> modelElementsOfClass =
-                        mapOfModelElements.getOrDefault(context.getModelElementClass(), List.of());
-                    for (ModelElement modelElement : modelElementsOfClass) {
-                      if (context
-                          .getModelElementClass()
-                          .isAssignableFrom(modelElement.getClass())) {
-                        modelElements.add((T) modelElement);
-                      }
-                    }
+              for (String response : context.getResponses()) {
+                ConcurrentMap<Class<? extends ModelElement>, List<ModelElement>>
+                    mapOfModelElements = context.getParsingService().importFromString(response);
+                List<ModelElement> modelElementsOfClass =
+                    mapOfModelElements.getOrDefault(context.getModelElementClass(), List.of());
+                for (ModelElement modelElement : modelElementsOfClass) {
+                  if (context.getModelElementClass().isAssignableFrom(modelElement.getClass())) {
+                    modelElements.add((T) modelElement);
                   }
-                  return modelElements;
-                }));
+                }
+              }
+              return modelElements;
+            }));
   }
 }

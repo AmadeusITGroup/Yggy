@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Metadata to identify a resource instance. */
+/// Metadata to identify a resource instance.
 @Schema(description = "Metadata to identify a resource instance.")
 @JsonPropertyOrder({
   V1MetadataInstance.JSON_PROPERTY_LANDINGZONE,
@@ -43,12 +43,10 @@ public class V1MetadataInstance extends V1Metadata {
     return this;
   }
 
-  /**
-   * The landing zone where this instance will be created. It&#39;s an environment or foundation for
-   * hosting your workload and application, basically Hub or Spoke.
-   *
-   * @return landingzone
-   */
+  /// The landing zone where this instance will be created. It&#39;s an environment or foundation
+  /// for hosting your workload and application, basically Hub or Spoke.
+  ///
+  /// @return landingzone
   @NotNull
   @Schema(
       required = true,
@@ -71,11 +69,9 @@ public class V1MetadataInstance extends V1Metadata {
     return this;
   }
 
-  /**
-   * Instance creation date.
-   *
-   * @return creationDate
-   */
+  /// Instance creation date.
+  ///
+  /// @return creationDate
   @Valid
   @Schema(description = "Instance creation date.")
   @JsonProperty(value = JSON_PROPERTY_CREATION_DATE)
@@ -95,11 +91,9 @@ public class V1MetadataInstance extends V1Metadata {
     return this;
   }
 
-  /**
-   * Instance update date.
-   *
-   * @return updateDate
-   */
+  /// Instance update date.
+  ///
+  /// @return updateDate
   @Valid
   @Schema(description = "Instance update date.")
   @JsonProperty(value = JSON_PROPERTY_UPDATE_DATE)
@@ -119,11 +113,9 @@ public class V1MetadataInstance extends V1Metadata {
     return this;
   }
 
-  /**
-   * Instance creation requirements version.
-   *
-   * @return creationVersion
-   */
+  /// Instance creation requirements version.
+  ///
+  /// @return creationVersion
   @Schema(description = "Instance creation requirements version.")
   @JsonProperty(value = JSON_PROPERTY_CREATION_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -142,11 +134,9 @@ public class V1MetadataInstance extends V1Metadata {
     return this;
   }
 
-  /**
-   * Instance update requirements version.
-   *
-   * @return updateVersion
-   */
+  /// Instance update requirements version.
+  ///
+  /// @return updateVersion
   @Schema(description = "Instance update requirements version.")
   @JsonProperty(value = JSON_PROPERTY_UPDATE_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -190,7 +180,7 @@ public class V1MetadataInstance extends V1Metadata {
     return this;
   }
 
-  /** Return true if this v1MetadataInstance object is equal to o. */
+  /// Return true if this v1MetadataInstance object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -228,9 +218,8 @@ public class V1MetadataInstance extends V1Metadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

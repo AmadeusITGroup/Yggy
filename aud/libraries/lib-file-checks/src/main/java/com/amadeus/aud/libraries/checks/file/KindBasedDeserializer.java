@@ -1,10 +1,11 @@
 package com.amadeus.aud.libraries.checks.file;
 
+import static com.amadeus.aud.libraries.models.parsing.YamlService.LOCATION_LABEL;
+
 import com.amadeus.aud.libraries.checker.models.Details;
 import com.amadeus.aud.libraries.checker.models.Message;
 import com.amadeus.aud.libraries.checker.models.NodeInfo;
 import com.amadeus.aud.libraries.yaml.models.JacksonProperty;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
 import com.amadeus.aud.libraries.yaml.models.utils.DefaultKindMapper;
 import com.amadeus.aud.libraries.yaml.models.utils.JacksonPropertyUtils;
 import com.amadeus.aud.libraries.yaml.models.utils.KindMapper;
@@ -13,6 +14,8 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.exc.MismatchedInputException;
+import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
 import com.google.common.base.CaseFormat;
@@ -56,12 +59,14 @@ public class KindBasedDeserializer extends JsonDeserializer<Object> {
     List<URI> links = new ArrayList<>();
     try {
       URI uri =
-          new URIBuilder()
-              .setScheme("file")
-              .setPath(Optional.ofNullable(nodeInfo.location()).orElse("unknown"))
-              .build();
+          nodeInfo.location() != null && nodeInfo.location().startsWith("file:")
+              ? URI.create(nodeInfo.location())
+              : new URIBuilder()
+                  .setScheme("file")
+                  .setPath(Optional.ofNullable(nodeInfo.location()).orElse("unknown"))
+                  .build();
       links.add(uri);
-    } catch (URISyntaxException e) {
+    } catch (URISyntaxException _) {
       // unreachable
     }
     Message message = Message.error(SyntaxChecker.CODE, messageDetails, details, null, links);
@@ -69,20 +74,19 @@ public class KindBasedDeserializer extends JsonDeserializer<Object> {
   }
 
   @Override
-  @SuppressWarnings("unchecked")
   public Object deserialize(final JsonParser jsonParser, final DeserializationContext ctxt)
       throws IOException {
     JsonNode rootNode = objectMapper.readTree(jsonParser);
 
     NodeInfo nodeInfo = extractNodeInfo(rootNode, ctxt);
 
-    Class<? extends V1Base> targetClass;
+    Class<?> targetClass;
     JsonNode convertedNode;
     String kind = nodeInfo.kind();
     if (kind != null && !nodeInfo.kind().isEmpty()) {
-      targetClass =
-          kindMapper.mappings().getOrDefault(kind, (Class<? extends V1Base>) defaultClass);
-      if (targetClass == defaultClass) {
+      targetClass = kindMapper.getClass(kind);
+      if (targetClass == null) {
+        targetClass = defaultClass;
         String message =
             new StringBuilder().append("Kind '").append(kind).append("' is invalid.").toString();
         storeErrors(nodeInfo, message);
@@ -94,26 +98,23 @@ public class KindBasedDeserializer extends JsonDeserializer<Object> {
       // Convert keys accordingly
       convertedNode = convertKeys(rootNode, fieldMap, "", nodeInfo);
     } else {
-      targetClass = (Class<? extends V1Base>) defaultClass;
+      targetClass = defaultClass;
       convertedNode = rootNode;
     }
 
     // Deserialize to target class
     try {
       return objectMapper.treeToValue(convertedNode, targetClass);
-    } catch (com.fasterxml.jackson.databind.exc.MismatchedInputException e) {
-      String message =
-          new StringBuilder()
-              .append(ERROR_MESSAGE_PREFIX)
-              .append(e.getPath().getLast().getFieldName())
-              .append("' does not exist. Delete it.")
-              .toString();
-      storeErrors(nodeInfo, message);
-      if (nodeInfo.objectName() == null) {
-        String m =
-            new StringBuilder().append("Unknown: ").append(convertedNode.toString()).toString();
-        storeErrors(nodeInfo, m);
-      }
+    } catch (UnrecognizedPropertyException e) {
+      storeErrors(
+          nodeInfo, ERROR_MESSAGE_PREFIX + e.getPropertyName() + "' does not exist. Delete it.");
+    } catch (MismatchedInputException e) {
+      storeErrors(nodeInfo, JacksonPropertyUtils.inputMismatchMessage(e, convertedNode));
+    }
+    if (nodeInfo.objectName() == null) {
+      String m =
+          new StringBuilder().append("Unknown: ").append(convertedNode.toString()).toString();
+      storeErrors(nodeInfo, m);
     }
     return new Object();
   }
@@ -126,12 +127,12 @@ public class KindBasedDeserializer extends JsonDeserializer<Object> {
     }
 
     String location;
-    Object rawContent = ctxt.getParser().currentLocation().contentReference().getRawContent();
-    // ctxt.getParser().currentLocation().getLineNr() is not pointing at the right line, so unused
-    if (rawContent != null) {
-      location = rawContent.toString();
+    Object documentLocation = ctxt.getAttribute(LOCATION_LABEL);
+    if (documentLocation instanceof URI sourceLocation) {
+      location = sourceLocation.toString();
     } else {
-      location = "Unknown";
+      Object rawContent = ctxt.getParser().currentLocation().contentReference().getRawContent();
+      location = rawContent != null ? rawContent.toString() : "Unknown";
     }
 
     String name = null;

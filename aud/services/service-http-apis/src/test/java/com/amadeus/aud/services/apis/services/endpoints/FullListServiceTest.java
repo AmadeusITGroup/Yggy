@@ -673,12 +673,11 @@ class FullListServiceTest {
       MultivaluedMap<String, String> queryParams = new MultivaluedHashMap<>();
       queryParams.putSingle("missing", "value");
 
-      assertThatThrownBy(
-              () ->
-                  service
-                      .getFullListPythonFormatFiltered(version, "service", uriInfo, queryParams)
-                      .await()
-                      .indefinitely())
+      assertThatThrownBy(() ->
+              service
+                  .getFullListPythonFormatFiltered(version, "service", uriInfo, queryParams)
+                  .await()
+                  .indefinitely())
           .isInstanceOf(BadRequestException.class)
           .hasMessageContaining("Invalid filter field");
     }
@@ -834,12 +833,11 @@ class FullListServiceTest {
       MultivaluedMap<String, String> queryParams = new MultivaluedHashMap<>();
       queryParams.putSingle(parameter, value);
 
-      assertThatThrownBy(
-              () ->
-                  service
-                      .getFullListPythonFormatFiltered(version, "service", uriInfo, queryParams)
-                      .await()
-                      .indefinitely())
+      assertThatThrownBy(() ->
+              service
+                  .getFullListPythonFormatFiltered(version, "service", uriInfo, queryParams)
+                  .await()
+                  .indefinitely())
           .isInstanceOf(BadRequestException.class)
           .hasMessageContaining(parameter + " must be an integer");
     }
@@ -959,20 +957,8 @@ class FullListServiceTest {
     }
   }
 
-  private static final class TestBomElement implements BomElement {
-    private final String id;
-    private final Object value;
-
-    private TestBomElement(String id, Object value) {
-      this.id = id;
-      this.value = value;
-    }
-
-    @Override
-    public String id() {
-      return id;
-    }
-
+  private record TestBomElement(String id, Object value) implements BomElement {
+    // FullListService resolves filter fields through JavaBean getters, not record accessors.
     public Object getValue() {
       return value;
     }

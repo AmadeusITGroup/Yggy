@@ -42,7 +42,7 @@ public class Target extends AbstractBase<V1Target> {
   private Target popSecondary;
 
   @OneToMany(mappedBy = "target", cascade = CascadeType.PERSIST)
-  private Set<FirewallGroup> firewallGroups;
+  private Set<FirewallGroup> firewallGroups = new HashSet<>();
 
   @OneToMany(mappedBy = "target", cascade = CascadeType.PERSIST)
   private Set<LandingZone> landingZones;
@@ -113,7 +113,7 @@ public class Target extends AbstractBase<V1Target> {
     return macroPhase.getName();
   }
 
-  public int getMacroPhaseOrder() {
+  public @Nullable Integer getMacroPhaseOrder() {
     return macroPhase.getAutomationOrder();
   }
 
@@ -195,16 +195,10 @@ public class Target extends AbstractBase<V1Target> {
   }
 
   public void addFirewallGroup(FirewallGroup firewallGroup) {
-    if (firewallGroups == null) {
-      firewallGroups = new HashSet<>();
-    }
     firewallGroups.add(firewallGroup);
   }
 
   public void addFirewallGroups(Set<FirewallGroup> firewallGroups) {
-    if (this.firewallGroups == null) {
-      this.firewallGroups = new HashSet<>();
-    }
     this.firewallGroups.addAll(firewallGroups);
   }
 

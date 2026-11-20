@@ -7,7 +7,7 @@ import jakarta.annotation.Nullable;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** MacroPhase specification */
+/// MacroPhase specification
 @Schema(description = "MacroPhase specification")
 @JsonPropertyOrder({V1MacroPhaseSpec.JSON_PROPERTY_AUTOMATION_ORDER})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -22,11 +22,9 @@ public class V1MacroPhaseSpec {
     return this;
   }
 
-  /**
-   * Automation order in ascending order
-   *
-   * @return automationOrder
-   */
+  /// Automation order in ascending order
+  ///
+  /// @return automationOrder
   @Schema(description = "Automation order in ascending order")
   @JsonProperty(value = JSON_PROPERTY_AUTOMATION_ORDER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -40,7 +38,7 @@ public class V1MacroPhaseSpec {
     this.automationOrder = automationOrder;
   }
 
-  /** Return true if this v1.MacroPhaseSpec object is equal to o. */
+  /// Return true if this v1.MacroPhaseSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -67,9 +65,8 @@ public class V1MacroPhaseSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

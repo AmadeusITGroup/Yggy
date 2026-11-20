@@ -28,24 +28,23 @@ public class GraphEngineServiceProducer {
   @Produces
   public GraphEngineService produceGraphEngineService() {
     String graphEngineType = graphDatabaseType.trim().toLowerCase(Locale.ROOT);
-    if ("inmemory".equals(graphEngineType)) {
-      Log.infof("Using graph engine implementation: %s", graphEngineType);
-      return resolveInMemoryGraphEngineService();
-    }
-
-    if ("postgres".equals(graphEngineType)) {
-      return resolveOrFallback(postgresGraphEngineService, graphEngineType);
-    }
-
-    if ("remote".equals(graphEngineType)) {
-      return resolveOrFallback(remoteGraphEngineService, graphEngineType);
-    }
-
-    {
-      Log.warnf(
-          "Unknown graph.database.type '%s'. Falling back to '%s'",
-          graphDatabaseType, DEFAULT_GRAPH_ENGINE_TYPE);
-      return resolveInMemoryGraphEngineService();
+    switch (graphEngineType) {
+      case "inmemory" -> {
+        Log.infof("Using graph engine implementation: %s", graphEngineType);
+        return resolveInMemoryGraphEngineService();
+      }
+      case "postgres" -> {
+        return resolveOrFallback(postgresGraphEngineService, graphEngineType);
+      }
+      case "remote" -> {
+        return resolveOrFallback(remoteGraphEngineService, graphEngineType);
+      }
+      default -> {
+        Log.warnf(
+            "Unknown graph.database.type '%s'. Falling back to '%s'",
+            graphDatabaseType, DEFAULT_GRAPH_ENGINE_TYPE);
+        return resolveInMemoryGraphEngineService();
+      }
     }
   }
 

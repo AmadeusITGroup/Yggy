@@ -16,7 +16,7 @@ public abstract class AbstractModelEntity<T> extends PanacheEntity implements Wi
   protected String uniqueId;
   protected int hashCode;
 
-  /** The inner data of this object */
+  /// The inner data of this object
   @JdbcTypeCode(SqlTypes.JSON)
   @Column(length = Constants.DB_STRING_LENGTH)
   protected T data;
@@ -67,8 +67,6 @@ public abstract class AbstractModelEntity<T> extends PanacheEntity implements Wi
     return uniqueId;
   }
 
-  /**
-   * @return the unique ID constructed on the base of instance data
-   */
+  /// @return the unique ID constructed on the base of instance data
   public abstract String generateInstanceUniqueId();
 }

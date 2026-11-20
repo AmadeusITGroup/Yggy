@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Connection specification */
+/// Connection specification
 @Schema(description = "Connection specification")
 @JsonPropertyOrder({
   V1ConnectionSpec.JSON_PROPERTY_SOURCE_ZONE_TYPE,
@@ -26,7 +26,7 @@ public class V1ConnectionSpec {
   public static final String JSON_PROPERTY_DESTINATION_ZONE_TYPE = "destinationZoneType";
   private String destinationZoneType;
 
-  /** The value of the control, if permitted */
+  /// The value of the control, if permitted
   public enum ControlEnum {
     GREEN(String.valueOf("green")),
 
@@ -64,7 +64,7 @@ public class V1ConnectionSpec {
   public static final String JSON_PROPERTY_CONTROL = "control";
   private ControlEnum control;
 
-  /** The protocol level check that needs to be implemented */
+  /// The protocol level check that needs to be implemented
   public enum LevelEnum {
     L7(String.valueOf("L7")),
 
@@ -100,7 +100,7 @@ public class V1ConnectionSpec {
   public static final String JSON_PROPERTY_LEVEL = "level";
   private LevelEnum level;
 
-  /** Is the connectivity internal or external to the target? */
+  /// Is the connectivity internal or external to the target?
   public enum TypeEnum {
     INTERNAL(String.valueOf("Internal")),
 
@@ -143,11 +143,9 @@ public class V1ConnectionSpec {
     return this;
   }
 
-  /**
-   * Name of the source zone type
-   *
-   * @return sourceZoneType
-   */
+  /// Name of the source zone type
+  ///
+  /// @return sourceZoneType
   @NotNull
   @Schema(required = true, description = "Name of the source zone type")
   @JsonProperty(value = JSON_PROPERTY_SOURCE_ZONE_TYPE, required = true)
@@ -167,11 +165,9 @@ public class V1ConnectionSpec {
     return this;
   }
 
-  /**
-   * Name of destination Zone Type
-   *
-   * @return destinationZoneType
-   */
+  /// Name of destination Zone Type
+  ///
+  /// @return destinationZoneType
   @NotNull
   @Schema(required = true, description = "Name of destination Zone Type")
   @JsonProperty(value = JSON_PROPERTY_DESTINATION_ZONE_TYPE, required = true)
@@ -191,11 +187,9 @@ public class V1ConnectionSpec {
     return this;
   }
 
-  /**
-   * The value of the control, if permitted
-   *
-   * @return control
-   */
+  /// The value of the control, if permitted
+  ///
+  /// @return control
   @NotNull
   @Schema(required = true, description = "The value of the control, if permitted")
   @JsonProperty(value = JSON_PROPERTY_CONTROL, required = true)
@@ -215,11 +209,9 @@ public class V1ConnectionSpec {
     return this;
   }
 
-  /**
-   * The protocol level check that needs to be implemented
-   *
-   * @return level
-   */
+  /// The protocol level check that needs to be implemented
+  ///
+  /// @return level
   @NotNull
   @Schema(required = true, description = "The protocol level check that needs to be implemented")
   @JsonProperty(value = JSON_PROPERTY_LEVEL, required = true)
@@ -239,11 +231,9 @@ public class V1ConnectionSpec {
     return this;
   }
 
-  /**
-   * Is the connectivity internal or external to the target?
-   *
-   * @return type
-   */
+  /// Is the connectivity internal or external to the target?
+  ///
+  /// @return type
   @NotNull
   @Schema(required = true, description = "Is the connectivity internal or external to the target?")
   @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
@@ -258,7 +248,7 @@ public class V1ConnectionSpec {
     this.type = type;
   }
 
-  /** Return true if this v1.ConnectionSpec object is equal to o. */
+  /// Return true if this v1.ConnectionSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -295,9 +285,8 @@ public class V1ConnectionSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

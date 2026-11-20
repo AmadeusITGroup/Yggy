@@ -61,10 +61,9 @@ public class ComponentService extends BaseService<Component, V1Component> {
 
     componentsRepository
         .getData()
-        .forEach(
-            (String s, Component component) ->
-                processComponentParents(
-                    component, componentsRepository, topLevel, topLevelContainer, topLevelIaas));
+        .forEach((String _, Component component) ->
+            processComponentParents(
+                component, componentsRepository, topLevel, topLevelContainer, topLevelIaas));
   }
 
   private void processComponentParents(

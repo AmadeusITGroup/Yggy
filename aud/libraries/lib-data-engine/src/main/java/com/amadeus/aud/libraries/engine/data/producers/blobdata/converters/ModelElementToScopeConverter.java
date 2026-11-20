@@ -47,11 +47,10 @@ public class ModelElementToScopeConverter
     //              Map<String, Set<Scope>> groupAdminNames = new HashMap<>();
     //              Map<String, Set<Scope>> groupGovernanceNames = new HashMap<>();
 
-    scopes.forEach(
-        (ModelElement governanceScope) -> {
-          Scope scope = createScope(governanceScope);
-          scopeCollection.put(scope.id(), scope);
-        });
+    scopes.forEach((ModelElement governanceScope) -> {
+      Scope scope = createScope(governanceScope);
+      scopeCollection.put(scope.id(), scope);
+    });
 
     //    /!\ CODE USED WITH THE INTEGRATION TO MICROSOFT GRAPH. DO NOT REMOVE /!\
     //              CompletionStage<Map<String, Group>> adminGroupsAsync =

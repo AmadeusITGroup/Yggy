@@ -49,13 +49,12 @@ public class AudService {
         .getVersion(versionId)
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool())
-        .map(
-            (Version modelsVersion) -> {
-              String versionNumber = modelsVersion.getVersionNumber();
-              graphEngineService.init(versionNumber).await().indefinitely();
-              waitUntilGraphReady(versionNumber);
-              return modelsVersion;
-            });
+        .map((Version modelsVersion) -> {
+          String versionNumber = modelsVersion.getVersionNumber();
+          graphEngineService.init(versionNumber).await().indefinitely();
+          waitUntilGraphReady(versionNumber);
+          return modelsVersion;
+        });
   }
 
   private void waitUntilGraphReady(String versionNumber) {
@@ -111,13 +110,12 @@ public class AudService {
     return dataEngine
         .getCurrentVersion()
         .onItem()
-        .transformToUni(
-            (Version version) -> {
-              if (version == null) {
-                return checkForNewVersion();
-              }
-              return Uni.createFrom().item(version);
-            })
+        .transformToUni((Version version) -> {
+          if (version == null) {
+            return checkForNewVersion();
+          }
+          return Uni.createFrom().item(version);
+        })
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool());
   }
@@ -129,20 +127,18 @@ public class AudService {
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
-        .transformToUni(
-            (String newVersion) -> {
-              if (newVersion != null) {
-                return getVersion(newVersion)
-                    .onItem()
-                    .invoke(
-                        (Version version) ->
-                            Log.infof(
-                                "The application became ready to serve version %s in %s",
-                                newVersion, Duration.between(audReqStartTime, Instant.now())));
-              } else {
-                return Uni.createFrom().nullItem();
-              }
-            })
+        .transformToUni((String newVersion) -> {
+          if (newVersion != null) {
+            return getVersion(newVersion)
+                .onItem()
+                .invoke((Version _) ->
+                    Log.infof(
+                        "The application became ready to serve version %s in %s",
+                        newVersion, Duration.between(audReqStartTime, Instant.now())));
+          } else {
+            return Uni.createFrom().nullItem();
+          }
+        })
         .onFailure()
         .invoke(
             (Throwable e) -> Log.errorf("Failed to get latest version. Error: %s", e.getMessage()));

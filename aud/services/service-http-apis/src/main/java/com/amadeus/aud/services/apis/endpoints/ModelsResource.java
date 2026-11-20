@@ -77,10 +77,10 @@ public class ModelsResource {
             name = "where",
             description =
                 """
-            Filter conditions in the format where[name]=value.
-            Repeatable for multiple conditions (each condition is ANDed).
-            '*' and '?' can be used as globbing wildcards.
-            """,
+                Filter conditions in the format where[name]=value.
+                Repeatable for multiple conditions (each condition is ANDed).
+                '*' and '?' can be used as globbing wildcards.
+                """,
             required = false,
             examples = {
               @ExampleObject(name = "Exact Match", value = "where[name]=hello"),

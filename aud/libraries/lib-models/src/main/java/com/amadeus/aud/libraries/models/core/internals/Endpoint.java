@@ -27,7 +27,7 @@ public class Endpoint extends PanacheEntity {
     this.hashCode = Objects.hash(type, value, description);
   }
 
-  /** Return true if this Endpoint object is equal to o. */
+  /// Return true if this Endpoint object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {

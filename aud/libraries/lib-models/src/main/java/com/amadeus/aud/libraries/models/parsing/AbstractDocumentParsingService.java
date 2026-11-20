@@ -22,10 +22,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Abstract base class for document parsing services. Provides common functionality for JSON and
- * YAML parsing with optimizations.
- */
+/// Abstract base class for document parsing services. Provides common functionality for JSON and
+/// YAML parsing with optimizations.
 public abstract class AbstractDocumentParsingService implements DocumentParser<ModelElement> {
 
   private static final long MEMORY_MAPPED_THRESHOLD = 100 * 1024 * 1024L;
@@ -99,33 +97,27 @@ public abstract class AbstractDocumentParsingService implements DocumentParser<M
     }
   }
 
-  /**
-   * Parse content from a string using the appropriate parser.
-   *
-   * @param content The content to parse
-   * @return The parsed data
-   * @throws IOException If parsing fails
-   */
+  /// Parse content from a string using the appropriate parser.
+  ///
+  /// @param content The content to parse
+  /// @return The parsed data
+  /// @throws IOException If parsing fails
   protected abstract ConcurrentMap<Class<? extends ModelElement>, List<ModelElement>> parseContent(
       String content) throws IOException;
 
-  /**
-   * Parse content from a regular file.
-   *
-   * @param file The file to parse
-   * @param data The data structure to populate
-   * @throws IOException If parsing fails
-   */
+  /// Parse content from a regular file.
+  ///
+  /// @param file The file to parse
+  /// @param data The data structure to populate
+  /// @throws IOException If parsing fails
   protected abstract void parseFromRegularFile(
       File file, Map<Class<? extends ModelElement>, List<ModelElement>> data) throws IOException;
 
-  /**
-   * Parse content from a memory-mapped file for better performance with large files.
-   *
-   * @param file The file to parse
-   * @param data The data structure to populate
-   * @throws IOException If parsing fails
-   */
+  /// Parse content from a memory-mapped file for better performance with large files.
+  ///
+  /// @param file The file to parse
+  /// @param data The data structure to populate
+  /// @throws IOException If parsing fails
   private void parseFromMemoryMappedFile(
       File file, Map<Class<? extends ModelElement>, List<ModelElement>> data) throws IOException {
     try (RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
@@ -143,39 +135,33 @@ public abstract class AbstractDocumentParsingService implements DocumentParser<M
           parseContent(content);
 
       parsed.forEach(
-          (key, value) -> data.computeIfAbsent(key, k -> new ArrayList<>()).addAll(value));
+          (key, value) -> data.computeIfAbsent(key, _ -> new ArrayList<>()).addAll(value));
     }
   }
 
-  /**
-   * Helper method to properly add elements to the data structure.
-   *
-   * @param data The data structure
-   * @param element The element to add
-   */
+  /// Helper method to properly add elements to the data structure.
+  ///
+  /// @param data The data structure
+  /// @param element The element to add
   protected void addElementToData(
       Map<Class<? extends ModelElement>, List<ModelElement>> data, ModelElement element) {
-    data.computeIfAbsent(element.getClass(), k -> new ArrayList<>()).add(element);
+    data.computeIfAbsent(element.getClass(), _ -> new ArrayList<>()).add(element);
   }
 
-  /**
-   * Create a parser from the factory with proper resource management.
-   *
-   * @param content The content to parse
-   * @return A configured parser
-   * @throws IOException If parser creation fails
-   */
+  /// Create a parser from the factory with proper resource management.
+  ///
+  /// @param content The content to parse
+  /// @return A configured parser
+  /// @throws IOException If parser creation fails
   protected JsonParser createParser(String content) throws IOException {
     return parserFactory.createParser(content);
   }
 
-  /**
-   * Create a parser from the factory for files with proper resource management.
-   *
-   * @param file The file to parse
-   * @return A configured parser
-   * @throws IOException If parser creation fails
-   */
+  /// Create a parser from the factory for files with proper resource management.
+  ///
+  /// @param file The file to parse
+  /// @return A configured parser
+  /// @throws IOException If parser creation fails
   protected JsonParser createParser(File file) throws IOException {
     return parserFactory.createParser(file);
   }

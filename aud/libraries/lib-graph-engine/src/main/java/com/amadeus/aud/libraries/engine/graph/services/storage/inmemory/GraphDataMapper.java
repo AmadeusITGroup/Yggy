@@ -18,12 +18,9 @@ import java.time.temporal.Temporal;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Builds {@link VersionData} from a {@link Version} by constructing a temporary {@link Graph},
- * converting its nodes and edges to denormalized {@link StoredNode}/{@link StoredEdge} records
- * (deduplicated via an {@link InMemoryDeduplicationPool}), computing statistics, and discarding the
- * original graph.
- */
+/// Builds [VersionData] from a [Version] by constructing a temporary [Graph], converting its nodes
+/// and edges to denormalized [StoredNode]/[StoredEdge] records (deduplicated via an
+/// [InMemoryDeduplicationPool]), computing statistics, and discarding the original graph.
 final class GraphDataMapper {
 
   private final GraphService graphService;

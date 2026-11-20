@@ -11,13 +11,11 @@ import java.util.zip.GZIPOutputStream;
 
 public final class FileUtils {
 
-  /**
-   * Decode gzipped binary data.
-   *
-   * @param binaryData The gzipped binary data
-   * @return The decoded string
-   * @throws IOException If an error occurs during decoding
-   */
+  /// Decode gzipped binary data.
+  ///
+  /// @param binaryData The gzipped binary data
+  /// @return The decoded string
+  /// @throws IOException If an error occurs during decoding
   public static String decodeGzipped(BinaryData binaryData) throws IOException {
     try (GZIPInputStream gzipInputStream = new GZIPInputStream(binaryData.toStream());
         BufferedReader reader =

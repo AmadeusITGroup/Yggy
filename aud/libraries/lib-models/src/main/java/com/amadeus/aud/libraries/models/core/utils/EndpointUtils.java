@@ -49,7 +49,7 @@ public final class EndpointUtils {
         ipNetworks.add(IPv4Utils.toRange(ip));
       }
     } catch (UnsupportedOperationException e) {
-      Log.debugf("Unknown Host: " + e.getMessage());
+      Log.debugf("Unknown Host: %s", e.getMessage());
     }
   }
 

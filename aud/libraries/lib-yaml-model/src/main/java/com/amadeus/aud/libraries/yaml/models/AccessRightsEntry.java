@@ -11,10 +11,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/**
- * Access Control entry bearing access right permission and the list of AUD objects Access Control
- * applies to
- */
+/// Access Control entry bearing access right permission and the list of AUD objects Access Control
+/// applies to
 @Schema(
     description =
         "Access Control entry bearing access right permission and the list of AUD objects Access Control applies to")
@@ -25,10 +23,8 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
 })
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class AccessRightsEntry {
-  /**
-   * Permission identifier; can be omitted, empty value defaults to COMPONENT_INHERIT in AUD engine;
-   * one of
-   */
+  /// Permission identifier; can be omitted, empty value defaults to COMPONENT_INHERIT in AUD
+  /// engine; one of
   public enum PermissionEnum {
     COMPONENT_INHERIT(String.valueOf("COMPONENT_INHERIT")),
 
@@ -81,12 +77,10 @@ public class AccessRightsEntry {
     return this;
   }
 
-  /**
-   * Permission identifier; can be omitted, empty value defaults to COMPONENT_INHERIT in AUD engine;
-   * one of
-   *
-   * @return permission
-   */
+  /// Permission identifier; can be omitted, empty value defaults to COMPONENT_INHERIT in AUD
+  /// engine; one of
+  ///
+  /// @return permission
   @Schema(
       description =
           "Permission identifier; can be omitted, empty value defaults to COMPONENT_INHERIT in AUD engine; one of")
@@ -107,11 +101,9 @@ public class AccessRightsEntry {
     return this;
   }
 
-  /**
-   * Get reportIfDenied
-   *
-   * @return reportIfDenied
-   */
+  /// Get reportIfDenied
+  ///
+  /// @return reportIfDenied
   @Valid
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_REPORT_IF_DENIED)
@@ -131,11 +123,9 @@ public class AccessRightsEntry {
     return this;
   }
 
-  /**
-   * Get applyTo
-   *
-   * @return applyTo
-   */
+  /// Get applyTo
+  ///
+  /// @return applyTo
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -151,7 +141,7 @@ public class AccessRightsEntry {
     this.applyTo = applyTo;
   }
 
-  /** Return true if this AccessRightsEntry object is equal to o. */
+  /// Return true if this AccessRightsEntry object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -182,9 +172,8 @@ public class AccessRightsEntry {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

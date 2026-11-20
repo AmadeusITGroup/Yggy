@@ -48,20 +48,6 @@ public enum ObjectTypeListNamesEnum {
           "destinationTransportProtocols",
           "destinationPortRanges"),
       "Blacklist"),
-  BLACKLISTEDCIDRS(
-      "blacklistedcidr",
-      "blacklistedcidrs",
-      "Black Listed CIDRs",
-      AmadeusConstants.SECURITY_OFFICE,
-      List.of("name", Constants.SCOPE, "cidr", "transportLayer", "ports"),
-      "BlackListedCIDR"),
-  BLACKLISTEDURLS(
-      "blacklistedurl",
-      "blacklistedurls",
-      "Black Listed URLs",
-      AmadeusConstants.SECURITY_OFFICE,
-      List.of("name", Constants.SCOPE, "fqdn", "transportLayer", "ports"),
-      "BlackListedURL"),
   BLOCKEDPORTS(
       "blockedport",
       "blockedports",
@@ -162,6 +148,13 @@ public enum ObjectTypeListNamesEnum {
       AmadeusConstants.GOVERNANCE,
       List.of("name", Constants.SCOPE),
       "Continent"),
+  CUSTOMRESOURCEDEFINITIONS(
+      "customresourcedefinition",
+      "customresourcedefinitions",
+      "Custom Resource Definitions",
+      Constants.NETWORK,
+      List.of("name", Constants.SCOPE, "kind"),
+      null),
   DEPENDENCIES(
       "dependency",
       "dependencies",

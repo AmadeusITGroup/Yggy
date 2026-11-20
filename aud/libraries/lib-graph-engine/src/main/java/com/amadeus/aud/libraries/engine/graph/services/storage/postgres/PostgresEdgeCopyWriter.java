@@ -16,15 +16,13 @@ import java.util.Collection;
 import java.util.Map;
 import javax.sql.DataSource;
 
-/**
- * Handles PostgreSQL binary COPY operations for bulk edge inserts. Extracted from {@link
- * PostgresEdgeRepository} to reduce class coupling (S1200).
- *
- * <p>Streams row data directly to {@link org.postgresql.copy.CopyIn} through a bounded buffer
- * ({@link CopyInOutputStream}) instead of building the whole payload in memory first - a prior
- * version that buffered everything in one growing byte array hit Java's array size limit on the
- * real ~5.1M edge dataset.
- */
+/// Handles PostgreSQL binary COPY operations for bulk edge inserts. Extracted from
+/// [PostgresEdgeRepository] to reduce class coupling (S1200).
+///
+/// Streams row data directly to [org.postgresql.copy.CopyIn] through a bounded buffer
+/// ([CopyInOutputStream]) instead of building the whole payload in memory first - a prior version
+/// that buffered everything in one growing byte array hit Java's array size limit on the real ~5.1M
+/// edge dataset.
 final class PostgresEdgeCopyWriter {
 
   private static final int EDGE_COLUMN_COUNT = 9;
@@ -35,15 +33,13 @@ final class PostgresEdgeCopyWriter {
     // utility class
   }
 
-  /**
-   * Ultra-high-performance batch insert for edges using PostgreSQL COPY with BINARY format.
-   *
-   * @param dataSource the JDBC data source
-   * @param versionRank the version rank to tag inserted edges with
-   * @param edges the edges to insert
-   * @param nodeIdMap mapping from component instances to database node IDs
-   * @param copyManagerFactory factory to create a CopyManager from a BaseConnection
-   */
+  /// Ultra-high-performance batch insert for edges using PostgreSQL COPY with BINARY format.
+  ///
+  /// @param dataSource the JDBC data source
+  /// @param versionRank the version rank to tag inserted edges with
+  /// @param edges the edges to insert
+  /// @param nodeIdMap mapping from component instances to database node IDs
+  /// @param copyManagerFactory factory to create a CopyManager from a BaseConnection
   static void batchInsertEdgesCopyBinary(
       DataSource dataSource,
       int versionRank,
@@ -63,9 +59,10 @@ final class PostgresEdgeCopyWriter {
 
       String copySQL =
           """
-                    COPY edges (name, dependencyinstanceid, serviceid, governanceactive, \
-                    sourcenode_id, destinationnode_id, added_in_version_rank, \
-                    sourcecomponentinstanceid, destinationcomponentinstanceid) FROM STDIN WITH (FORMAT BINARY)""";
+          COPY edges (name, dependencyinstanceid, serviceid, governanceactive, \
+          sourcenode_id, destinationnode_id, added_in_version_rank, \
+          sourcecomponentinstanceid, destinationcomponentinstanceid) FROM STDIN WITH (FORMAT BINARY)\
+          """;
       org.postgresql.copy.CopyManager copyManager =
           copyManagerFactory.create((org.postgresql.core.BaseConnection) unwrappedConnection);
       streamBinaryCopyOperation(copyManager, copySQL, edges, nodeIdMap, versionRank);
@@ -85,10 +82,8 @@ final class PostgresEdgeCopyWriter {
         edges.size(), Duration.between(startTime, Instant.now()));
   }
 
-  /**
-   * Writes edge data in PostgreSQL binary COPY format to the given output stream. Returns the count
-   * of valid edges written.
-   */
+  /// Writes edge data in PostgreSQL binary COPY format to the given output stream. Returns the
+  /// count of valid edges written.
   static int writeBinaryEdgeData(
       DataOutputStream dataStream,
       Collection<Edge> edges,
@@ -119,14 +114,14 @@ final class PostgresEdgeCopyWriter {
     return validEdgeCount;
   }
 
-  /** Writes the PostgreSQL binary COPY format header. */
+  /// Writes the PostgreSQL binary COPY format header.
   private static void writeBinaryHeader(DataOutputStream dataStream) throws IOException {
     dataStream.write(new byte[] {'P', 'G', 'C', 'O', 'P', 'Y', '\n', (byte) 0xff, '\r', '\n', 0});
     dataStream.writeInt(0);
     dataStream.writeInt(0);
   }
 
-  /** Writes a single edge row in PostgreSQL binary COPY format. */
+  /// Writes a single edge row in PostgreSQL binary COPY format.
   private static void writeEdgeRow(
       DataOutputStream dataStream, Edge edge, long sourceNodeId, long targetNodeId, int versionRank)
       throws IOException {
@@ -153,7 +148,7 @@ final class PostgresEdgeCopyWriter {
     writeNullableTextField(dataStream, edge.getDestination().id());
   }
 
-  /** Writes a nullable text field in PostgreSQL binary COPY format. */
+  /// Writes a nullable text field in PostgreSQL binary COPY format.
   private static void writeNullableTextField(DataOutputStream dataStream, String value)
       throws IOException {
     if (value != null) {
@@ -165,11 +160,9 @@ final class PostgresEdgeCopyWriter {
     }
   }
 
-  /**
-   * Opens the COPY BINARY stream and writes edge rows directly into it through a bounded buffer
-   * ({@link CopyInOutputStream}), verifying the inserted row count and cancelling the COPY on
-   * failure. Never holds the full edge payload in memory at once.
-   */
+  /// Opens the COPY BINARY stream and writes edge rows directly into it through a bounded buffer
+  /// ([CopyInOutputStream]), verifying the inserted row count and cancelling the COPY on failure.
+  /// Never holds the full edge payload in memory at once.
   private static void streamBinaryCopyOperation(
       org.postgresql.copy.CopyManager copyManager,
       String copySQL,
@@ -195,8 +188,9 @@ final class PostgresEdgeCopyWriter {
         throw new GraphSaveException(
             String.format(
                 """
-                                COPY BINARY edge row count mismatch for version %s: expected %d, got %d. \
-                                Possible data corruption or driver error.""",
+                COPY BINARY edge row count mismatch for version %s: expected %d, got %d. \
+                Possible data corruption or driver error.\
+                """,
                 versionLabel, validEdgeCount, copiedRows));
       }
     } catch (SQLException | GraphSaveException e) {
@@ -205,10 +199,8 @@ final class PostgresEdgeCopyWriter {
     }
   }
 
-  /**
-   * Safely cancels an active COPY operation and logs the failure. This ensures the PostgreSQL COPY
-   * stream is properly terminated even if the driver fails to propagate the error correctly.
-   */
+  /// Safely cancels an active COPY operation and logs the failure. This ensures the PostgreSQL COPY
+  /// stream is properly terminated even if the driver fails to propagate the error correctly.
   static void cancelCopyOperation(
       org.postgresql.copy.CopyIn copyIn, String dataType, String graphVersion, Exception cause) {
     if (copyIn.isActive()) {
@@ -221,8 +213,9 @@ final class PostgresEdgeCopyWriter {
         Log.errorf(
             cancelEx,
             """
-                        Failed to cancel COPY operation for %s on graph %s. \
-                        Connection may be in an inconsistent state.""",
+            Failed to cancel COPY operation for %s on graph %s. \
+            Connection may be in an inconsistent state.\
+            """,
             dataType,
             graphVersion);
         cause.addSuppressed(cancelEx);
@@ -230,19 +223,18 @@ final class PostgresEdgeCopyWriter {
     }
   }
 
-  /** Functional interface for CopyManager creation (allows test mocking). */
+  /// Functional interface for CopyManager creation (allows test mocking).
   @FunctionalInterface
   interface CopyManagerFactory {
     org.postgresql.copy.CopyManager create(org.postgresql.core.BaseConnection connection)
         throws SQLException;
   }
 
-  /**
-   * Buffers writes up to a fixed size and flushes each full buffer straight to {@link
-   * org.postgresql.copy.CopyIn#writeToCopy}, so the caller never has to materialize the whole COPY
-   * payload as a single byte array (that's what overflowed Java's array size limit on the real
-   * ~5.1M edge dataset. Package-private (not private) so it can be exercised directly by tests.
-   */
+  /// Buffers writes up to a fixed size and flushes each full buffer straight to
+  /// [org.postgresql.copy.CopyIn#writeToCopy], so the caller never has to materialize the whole
+  /// COPY payload as a single byte array (that's what overflowed Java's array size limit on the
+  /// real ~5.1M edge dataset. Package-private (not private) so it can be exercised directly by
+  /// tests.
   static final class CopyInOutputStream extends OutputStream {
     private final org.postgresql.copy.CopyIn copyIn;
     private final byte[] buffer;

@@ -15,7 +15,7 @@ public final class FullListResponseTransformer {
   private static final String INSTANCE_ = "_instance";
   private static final String CIDRS = "cidrs";
 
-  /** Separator used in composite BOM keys: {@code "Provider***Name"}. */
+  /// Separator used in composite BOM keys: `"Provider***Name"`.
   private static final String COMPOSITE_KEY_SEPARATOR = "***";
 
   private static final int COMPOSITE_KEY_SEPARATOR_LENGTH = COMPOSITE_KEY_SEPARATOR.length();
@@ -39,11 +39,9 @@ public final class FullListResponseTransformer {
           Map.entry("target_services", "service"),
           Map.entry("hosted_component_instances", "componentinstance"));
 
-  /**
-   * Maps LOCAL field names (snake_case from mixins) to Python field names. Derived from the inverse
-   * of the {@code propertyTranslator} map in AbstractBaseResourceIT, plus the ref-array key renames
-   * derived from the remove-underscores convention.
-   */
+  /// Maps LOCAL field names (snake_case from mixins) to Python field names. Derived from the
+  /// inverse of the `propertyTranslator` map in AbstractBaseResourceIT, plus the ref-array key
+  /// renames derived from the remove-underscores convention.
   private static final Map<String, String> FIELD_RENAME_MAP =
       Map.ofEntries(
           Map.entry("macro_phase", "macrophase"),
@@ -123,19 +121,17 @@ public final class FullListResponseTransformer {
     return mapper.writeValueAsBytes(responseNode);
   }
 
-  /**
-   * For each field in an item:
-   *
-   * <ul>
-   *   <li>{@code tags}: if it is an ObjectNode {@code {key: value, ...}}, convert it to the Python
-   *       format {@code [{"key":"...","value":"..."},...]}
-   *   <li>Known reference fields: rename key via {@link #FIELD_RENAME_MAP}; if elements are still
-   *       plain strings, convert them to {@code {"type":"<ref_type>","name":"<name>"}} where the
-   *       name is extracted from the composite key {@code "Provider***Name"} (part after {@code
-   *       ***})
-   *   <li>All other fields present in {@link #FIELD_RENAME_MAP}: rename key to Python convention
-   * </ul>
-   */
+  /// For each field in an item:
+  ///
+  ///   - `tags`: if it is an ObjectNode `{key: value, ...}`, convert it to the Python
+  ///       format `[{"key":"...","value":"..."},...]`
+  ///   - Known reference fields: rename key via [#FIELD_RENAME_MAP]; if elements are still
+  ///       plain strings, convert them to `{"type":"<ref_type>","name":"<name>"}` where the
+  ///       name is extracted from the composite key `"Provider***Name"` (part after ```
+  ///
+  ///       ***
+  /// ```)
+  ///   - All other fields present in [#FIELD_RENAME_MAP]: rename key to Python convention
   private static void transformItem(ObjectMapper mapper, ObjectNode item) {
     fixTypeField(item);
 
@@ -148,7 +144,7 @@ public final class FullListResponseTransformer {
     }
   }
 
-  /** Normalises the {@code type} field value: {@code "...instance"} → {@code "..._instance"}. */
+  /// Normalises the `type` field value: `"...instance"` → `"..._instance"`.
   private static void fixTypeField(ObjectNode item) {
     JsonNode typeNode = item.get("type");
     if (typeNode != null && typeNode.isTextual()) {
@@ -159,7 +155,7 @@ public final class FullListResponseTransformer {
     }
   }
 
-  /** Dispatches a single field to the appropriate transformation. */
+  /// Dispatches a single field to the appropriate transformation.
   private static void transformField(ObjectMapper mapper, ObjectNode item, String fieldName) {
     if (CIDRS.equals(fieldName)) {
       transformCidrsField(item);
@@ -182,7 +178,7 @@ public final class FullListResponseTransformer {
     transformGenericArrayField(mapper, item, fieldName);
   }
 
-  /** Converts the {@code cidrs} array to a comma-separated string (Python format). */
+  /// Converts the `cidrs` array to a comma-separated string (Python format).
   private static void transformCidrsField(ObjectNode item) {
     JsonNode cidrsNode = item.get(CIDRS);
     if (!(cidrsNode instanceof ArrayNode cidrsArr)) {
@@ -195,7 +191,7 @@ public final class FullListResponseTransformer {
     item.put(CIDRS, String.join(",", cidrList));
   }
 
-  /** Converts the {@code tags} object {@code {key: value}} to {@code [{key, value}]} array. */
+  /// Converts the `tags` object `{key: value}` to `[{key, value}]` array.
   private static void transformTagsField(ObjectMapper mapper, ObjectNode item) {
     JsonNode tagsNode = item.get("tags");
     if (!(tagsNode instanceof ObjectNode tagsObj)) {
@@ -204,21 +200,18 @@ public final class FullListResponseTransformer {
     ArrayNode tagsArray = mapper.createArrayNode();
     tagsObj
         .properties()
-        .forEach(
-            (Map.Entry<String, JsonNode> e) -> {
-              ObjectNode tagEntry = mapper.createObjectNode();
-              tagEntry.put("key", e.getKey());
-              tagEntry.set("value", e.getValue());
-              tagsArray.add(tagEntry);
-            });
+        .forEach((Map.Entry<String, JsonNode> e) -> {
+          ObjectNode tagEntry = mapper.createObjectNode();
+          tagEntry.put("key", e.getKey());
+          tagEntry.set("value", e.getValue());
+          tagsArray.add(tagEntry);
+        });
     item.set("tags", tagsArray);
   }
 
-  /**
-   * Handles a known reference-array field: converts plain-string elements to {@code {type, name}}
-   * objects (stripping the {@code Provider***} composite-key prefix), or recurses into existing
-   * object elements. Then renames the field key via {@link #FIELD_RENAME_MAP}.
-   */
+  /// Handles a known reference-array field: converts plain-string elements to `{type, name}`
+  /// objects (stripping the `Provider***` composite-key prefix), or recurses into existing object
+  /// elements. Then renames the field key via [#FIELD_RENAME_MAP].
   private static void transformRefArrayField(
       ObjectMapper mapper, ObjectNode item, String fieldName, String refType) {
     JsonNode fieldValue = item.get(fieldName);
@@ -231,10 +224,8 @@ public final class FullListResponseTransformer {
     item.set(pythonFieldName, result);
   }
 
-  /**
-   * Builds the transformed ref array: either converts string elements to {@code {type, name}}
-   * objects, or recurses into existing object elements.
-   */
+  /// Builds the transformed ref array: either converts string elements to `{type, name}` objects,
+  /// or recurses into existing object elements.
   private static ArrayNode buildRefArray(ObjectMapper mapper, ArrayNode original, String refType) {
     boolean allStrings = true;
     for (JsonNode el : original) {
@@ -254,7 +245,7 @@ public final class FullListResponseTransformer {
     return original;
   }
 
-  /** Converts each string element to a {@code {"type": refType, "name": name}} object node. */
+  /// Converts each string element to a `{"type": refType, "name": name}` object node.
   private static ArrayNode convertStringsToRefObjects(
       ObjectMapper mapper, ArrayNode original, String refType) {
     ArrayNode result = mapper.createArrayNode();
@@ -270,13 +261,13 @@ public final class FullListResponseTransformer {
     return result;
   }
 
-  /** Renames a field key in-place. */
+  /// Renames a field key in-place.
   private static void renameField(ObjectNode item, String oldName, String newName) {
     JsonNode value = item.remove(oldName);
     item.set(newName, value);
   }
 
-  /** Recurses into nested object elements of a generic array field (e.g. {@code members}). */
+  /// Recurses into nested object elements of a generic array field (e.g. `members`).
   private static void transformGenericArrayField(
       ObjectMapper mapper, ObjectNode item, String fieldName) {
     JsonNode val = item.get(fieldName);

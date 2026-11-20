@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.amadeus.aud.libraries.checker.models.Message;
 import com.amadeus.aud.libraries.checker.types.DomainCheck;
+import com.amadeus.aud.libraries.models.parsing.JsonSchemaHandler;
 import com.amadeus.aud.libraries.yaml.models.V1Component;
 import com.amadeus.aud.libraries.yaml.models.V1ComponentInstance;
 import com.amadeus.aud.libraries.yaml.models.V1Dependency;
@@ -17,17 +18,19 @@ import java.util.Map;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for {@link ModelsAnnotations}.
- *
- * <p>Key guarantee: our {@code META-INF/validation.xml} + {@code v1base-validation-override.xml} in
- * {@code service-http-apis} are NOT on the classpath here. This test uses {@code
- * Validation.buildDefaultValidatorFactory()} exactly as the real checker does, with no classpath
- * overrides — proving the checker's behaviour is unchanged.
- */
+/// Tests for [ModelsAnnotations].
+///
+/// Key guarantee: our `META-INF/validation.xml` + `v1base-validation-override.xml` in
+/// `service-http-apis` are NOT on the classpath here. This test uses ```
+///
+/// Validation.buildDefaultValidatorFactory()
+///
+/// ```exactly as the real checker does, with no classpath
+/// overrides — proving the checker's behaviour is unchanged.
+/// ```
 class ModelsAnnotationsTest {
   private static final String DOMAIN = "test-domain";
-  private final DomainCheck sut = new ModelsAnnotations();
+  private final DomainCheck sut = new ModelsAnnotations(new JsonSchemaHandler());
 
   @Test
   void checkId() {
@@ -74,7 +77,7 @@ class ModelsAnnotationsTest {
       assertThat(result)
           .singleElement()
           .satisfies(
-              m -> assertThat(m.message().toString()).isEqualTo("apiVersion must match \"v1\""));
+              m -> assertThat(m.message().toString()).isEqualTo("apiVersion must match \"^v1$\""));
     }
 
     @Test
@@ -121,7 +124,7 @@ class ModelsAnnotationsTest {
       element.setApiVersion("v1");
 
       Collection<Message> result =
-          new ModelsAnnotations()
+          new ModelsAnnotations(new JsonSchemaHandler())
               .check(DOMAIN, Map.of(V1ComponentInstance.class, List.of(element)));
 
       assertThat(result).isEmpty();
@@ -137,7 +140,7 @@ class ModelsAnnotationsTest {
       element.setMetadata(metadata);
 
       Collection<Message> result =
-          new ModelsAnnotations()
+          new ModelsAnnotations(new JsonSchemaHandler())
               .check(DOMAIN, Map.of(V1ComponentInstance.class, List.of(element)));
 
       assertThat(result)

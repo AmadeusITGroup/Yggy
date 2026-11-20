@@ -27,7 +27,7 @@ import java.util.logging.Logger;
 public class AccessControlDeny extends AbstractOpenApiSchema {
   private static final Logger log = Logger.getLogger(AccessControlDeny.class.getName());
 
-  /** A map of oneOf/anyOf descendants for each model class. */
+  /// A map of oneOf/anyOf descendants for each model class.
   private static final Map<Class<?>, Map<String, Class<?>>> modelDescendants = new HashMap<>();
 
   public static class AccessControlDenySerializer extends StdSerializer<AccessControlDeny> {
@@ -86,7 +86,7 @@ public class AccessControlDeny extends AbstractOpenApiSchema {
       throw new IOException("Failed deserialization for AccessControlDeny: no match found");
     }
 
-    /** Handle deserialization of the 'null' value. */
+    /// Handle deserialization of the 'null' value.
     @Override
     public AccessControlDeny getNullValue(DeserializationContext ctxt) throws JsonMappingException {
       throw new JsonMappingException(ctxt.getParser(), "AccessControlDeny cannot be null");
@@ -94,7 +94,7 @@ public class AccessControlDeny extends AbstractOpenApiSchema {
   }
 
   // store a list of schema names defined in anyOf
-  public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
+  public static final Map<String, Class<?>> schemas = new HashMap<>();
 
   public AccessControlDeny() {
     super("anyOf", Boolean.FALSE);
@@ -123,21 +123,19 @@ public class AccessControlDeny extends AbstractOpenApiSchema {
     return AccessControlDeny.schemas;
   }
 
-  /**
-   * Set the instance that matches the anyOf child schema, check the instance parameter is valid
-   * against the anyOf child schemas: AccessControlDenyAnyOf, AccessDenialMessage
-   *
-   * <p>It could be an instance of the 'anyOf' schemas. The anyOf child schemas may themselves be a
-   * composed schema (allOf, anyOf, anyOf).
-   */
+  /// Set the instance that matches the anyOf child schema, check the instance parameter is valid
+  /// against the anyOf child schemas: AccessControlDenyAnyOf, AccessDenialMessage
+  ///
+  /// It could be an instance of the 'anyOf' schemas. The anyOf child schemas may themselves be a
+  /// composed schema (allOf, anyOf, anyOf).
   @Override
   public void setActualInstance(Object instance) {
-    if (isInstanceOf(AccessControlDenyAnyOf.class, instance, new HashSet<Class<?>>())) {
+    if (isInstanceOf(AccessControlDenyAnyOf.class, instance, new HashSet<>())) {
       super.setActualInstance(instance);
       return;
     }
 
-    if (isInstanceOf(AccessDenialMessage.class, instance, new HashSet<Class<?>>())) {
+    if (isInstanceOf(AccessDenialMessage.class, instance, new HashSet<>())) {
       super.setActualInstance(instance);
       return;
     }
@@ -146,35 +144,20 @@ public class AccessControlDeny extends AbstractOpenApiSchema {
         "Invalid instance type. Must be AccessControlDenyAnyOf, AccessDenialMessage");
   }
 
-  /**
-   * Get the actual instance, which can be the following: AccessControlDenyAnyOf,
-   * AccessDenialMessage
-   *
-   * @return The actual instance (AccessControlDenyAnyOf, AccessDenialMessage)
-   */
-  @Override
-  public Object getActualInstance() {
-    return super.getActualInstance();
-  }
-
-  /**
-   * Get the actual instance of `AccessControlDenyAnyOf`. If the actual instance is not
-   * `AccessControlDenyAnyOf`, the ClassCastException will be thrown.
-   *
-   * @return The actual instance of `AccessControlDenyAnyOf`
-   * @throws ClassCastException if the instance is not `AccessControlDenyAnyOf`
-   */
+  /// Get the actual instance of `AccessControlDenyAnyOf`. If the actual instance is not
+  /// `AccessControlDenyAnyOf`, the ClassCastException will be thrown.
+  ///
+  /// @return The actual instance of `AccessControlDenyAnyOf`
+  /// @throws ClassCastException if the instance is not `AccessControlDenyAnyOf`
   public AccessControlDenyAnyOf getAccessControlDenyAnyOf() throws ClassCastException {
     return (AccessControlDenyAnyOf) super.getActualInstance();
   }
 
-  /**
-   * Get the actual instance of `AccessDenialMessage`. If the actual instance is not
-   * `AccessDenialMessage`, the ClassCastException will be thrown.
-   *
-   * @return The actual instance of `AccessDenialMessage`
-   * @throws ClassCastException if the instance is not `AccessDenialMessage`
-   */
+  /// Get the actual instance of `AccessDenialMessage`. If the actual instance is not
+  /// `AccessDenialMessage`, the ClassCastException will be thrown.
+  ///
+  /// @return The actual instance of `AccessDenialMessage`
+  /// @throws ClassCastException if the instance is not `AccessDenialMessage`
   public AccessDenialMessage getAccessDenialMessage() throws ClassCastException {
     return (AccessDenialMessage) super.getActualInstance();
   }
@@ -204,12 +187,10 @@ public class AccessControlDeny extends AbstractOpenApiSchema {
     return false;
   }
 
-  /**
-   * Register the oneOf/anyOf descendants of the modelClass.
-   *
-   * @param modelClass the model class
-   * @param descendants a map of oneOf/anyOf descendants.
-   */
+  /// Register the oneOf/anyOf descendants of the modelClass.
+  ///
+  /// @param modelClass the model class
+  /// @param descendants a map of oneOf/anyOf descendants.
   private static void registerDescendants(Class<?> modelClass, Map<String, Class<?>> descendants) {
     modelDescendants.put(modelClass, descendants);
   }

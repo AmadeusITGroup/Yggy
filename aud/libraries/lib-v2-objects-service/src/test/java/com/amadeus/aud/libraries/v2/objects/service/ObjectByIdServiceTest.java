@@ -73,16 +73,15 @@ class ObjectByIdServiceTest {
   @DisplayName("should throw NotFoundException when object id not found")
   void getObjectByIdResponseWithInvalidId() {
     TestVersion version = new TestVersion();
-    version.addRepository(ObjectTypeListNamesEnum.SERVICES, new ConcurrentRepository<BomElement>());
+    version.addRepository(ObjectTypeListNamesEnum.SERVICES, new ConcurrentRepository<>());
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getObjectByIdResponse(
-                        version, ObjectTypeListNamesEnum.SERVICES, "invalid-id", false)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getObjectByIdResponse(
+                    version, ObjectTypeListNamesEnum.SERVICES, "invalid-id", false)
+                .await()
+                .indefinitely());
     assertThat(thrown).isInstanceOf(NotFoundException.class);
   }
 
@@ -138,12 +137,8 @@ class ObjectByIdServiceTest {
   void getObjectByIdResponseRejectsUnknownObjectType() {
     TestVersion version = new TestVersion();
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getObjectByIdResponse(version, "unknown", "id", false)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service.getObjectByIdResponse(version, "unknown", "id", false).await().indefinitely());
 
     assertThat(thrown)
         .isInstanceOf(BadRequestException.class)
@@ -155,12 +150,11 @@ class ObjectByIdServiceTest {
     TestVersion version = new TestVersion();
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getObjectByIdResponse(version, ObjectTypeListNamesEnum.SERVICES, "id", false)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getObjectByIdResponse(version, ObjectTypeListNamesEnum.SERVICES, "id", false)
+                .await()
+                .indefinitely());
 
     assertThat(thrown)
         .isInstanceOf(NotFoundException.class)
@@ -175,12 +169,11 @@ class ObjectByIdServiceTest {
     version.addRepository(ObjectTypeListNamesEnum.SERVICES, repository);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getObjectByIdResponse(version, ObjectTypeListNamesEnum.SERVICES, "id", false)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getObjectByIdResponse(version, ObjectTypeListNamesEnum.SERVICES, "id", false)
+                .await()
+                .indefinitely());
 
     assertThat(thrown)
         .isInstanceOf(NotFoundException.class)
@@ -197,13 +190,11 @@ class ObjectByIdServiceTest {
     repository.put("second", second);
     version.addRepository(ObjectTypeListNamesEnum.SERVICES, repository);
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getObjectByIdResponse(
-                        version, ObjectTypeListNamesEnum.SERVICES, "duplicate", true)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getObjectByIdResponse(version, ObjectTypeListNamesEnum.SERVICES, "duplicate", true)
+                .await()
+                .indefinitely());
 
     assertThat(thrown)
         .isInstanceOf(IllegalStateException.class)
@@ -236,11 +227,10 @@ class ObjectByIdServiceTest {
     AtomicReference<BomElement> linkedObject = new AtomicReference<>();
     ObjectByIdService serviceWithDefaultLink =
         new ObjectByIdService(
-            new ObjectUtils(
-                (BomElement object) -> {
-                  linkedObject.set(object);
-                  return List.of(defaultLink);
-                }));
+            new ObjectUtils((BomElement object) -> {
+              linkedObject.set(object);
+              return List.of(defaultLink);
+            }));
 
     Response<Object> response =
         getResponse(serviceWithDefaultLink, ObjectTypeListNamesEnum.APPLICATIONIDS, applicationId);
@@ -951,17 +941,8 @@ class ObjectByIdServiceTest {
     }
   }
 
-  private static final class LinkCase {
-    private final ObjectTypeListNamesEnum objectType;
-    private final BomElement object;
-    private final List<String> expectedLinks;
-
-    private LinkCase(
-        ObjectTypeListNamesEnum objectType, BomElement object, List<String> expectedLinks) {
-      this.objectType = objectType;
-      this.object = object;
-      this.expectedLinks = expectedLinks;
-    }
+  private record LinkCase(
+      ObjectTypeListNamesEnum objectType, BomElement object, List<String> expectedLinks) {
 
     @Override
     public String toString() {

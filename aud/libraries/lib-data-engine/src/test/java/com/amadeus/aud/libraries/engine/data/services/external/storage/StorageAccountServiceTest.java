@@ -87,7 +87,7 @@ class StorageAccountServiceTest {
                       new BlobItem().setName("invalid/api.yml"),
                       new BlobItem().setName("2.0.0/metadata.yml"))));
       StorageAccountDataProcessor<String> processor =
-          (String version, String container, BlobService blobService, boolean jsonPreferred) ->
+          (String version, String _, BlobService _, boolean jsonPreferred) ->
               Uni.createFrom().item(version + ":" + jsonPreferred);
 
       String result =
@@ -102,7 +102,7 @@ class StorageAccountServiceTest {
       when(containerClient.listBlobs()).thenReturn(pagedFlux(List.of()));
       AtomicReference<Boolean> invoked = new AtomicReference<>(false);
       StorageAccountDataProcessor<String> processor =
-          (String version, String container, BlobService blobService, boolean jsonPreferred) -> {
+          (String version, String _, BlobService _, boolean _) -> {
             invoked.set(true);
             return Uni.createFrom().item(version);
           };
@@ -118,8 +118,7 @@ class StorageAccountServiceTest {
       when(containerClient.listBlobs())
           .thenReturn(failedPagedFlux(new IllegalStateException("listing failed")));
       StorageAccountDataProcessor<String> processor =
-          (String version, String container, BlobService blobService, boolean jsonPreferred) ->
-              Uni.createFrom().item("unused");
+          (String _, String _, BlobService _, boolean _) -> Uni.createFrom().item("unused");
 
       assertThatThrownBy(() -> sut.loadLatest("data", processor, false).await().atMost(TIMEOUT))
           .isInstanceOf(IllegalStateException.class)
@@ -129,7 +128,7 @@ class StorageAccountServiceTest {
     @Test
     void processorFailureIsPropagated() {
       StorageAccountDataProcessor<String> processor =
-          (String version, String container, BlobService blobService, boolean jsonPreferred) ->
+          (String _, String _, BlobService _, boolean _) ->
               Uni.createFrom().failure(new IllegalArgumentException("processing failed"));
 
       assertThatThrownBy(() -> sut.load("1.0.0", "data", processor, false).await().atMost(TIMEOUT))

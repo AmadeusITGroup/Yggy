@@ -54,13 +54,11 @@ public class ModelsService extends BaseService {
     return audService
         .getVersion(version)
         .onItem()
-        .transformToUni(
-            (Version ver) ->
-                Uni.createFrom()
-                    .item(
-                        Unchecked.supplier(
-                            () -> getResponse(ver, objectType, select, uriInfo, limit)))
-                    .runSubscriptionOn(Infrastructure.getDefaultWorkerPool()));
+        .transformToUni((Version ver) ->
+            Uni.createFrom()
+                .item(
+                    Unchecked.supplier(() -> getResponse(ver, objectType, select, uriInfo, limit)))
+                .runSubscriptionOn(Infrastructure.getDefaultWorkerPool()));
   }
 
   private static Map<String, Set<String>> getConditions(UriInfo uriInfo) {

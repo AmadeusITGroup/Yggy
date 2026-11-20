@@ -7,44 +7,38 @@ import jakarta.annotation.Nullable;
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Flyweight pool that deduplicates identical {@link StoredEdge}, {@link StoredNode}, and {@link
- * String} instances across graph versions.
- *
- * <p>Between consecutive graph versions, the vast majority of edges and nodes are identical.
- * Without deduplication, each version materializes its own copy of every object, causing memory
- * usage to scale linearly with the number of retained versions. This pool ensures that structurally
- * equal objects share a single canonical instance in the JVM heap.
- *
- * <p>Thread-safety is guaranteed by the underlying {@link ConcurrentHashMap}s.
- */
+/// Flyweight pool that deduplicates identical [StoredEdge], [StoredNode], and [String] instances
+/// across graph versions.
+///
+/// Between consecutive graph versions, the vast majority of edges and nodes are identical. Without
+/// deduplication, each version materializes its own copy of every object, causing memory usage to
+/// scale linearly with the number of retained versions. This pool ensures that structurally equal
+/// objects share a single canonical instance in the JVM heap.
+///
+/// Thread-safety is guaranteed by the underlying [ConcurrentHashMap]s.
 public final class InMemoryDeduplicationPool {
 
   private volatile ConcurrentHashMap<StoredEdge, StoredEdge> edgePool = new ConcurrentHashMap<>();
   private volatile ConcurrentHashMap<StoredNode, StoredNode> nodePool = new ConcurrentHashMap<>();
   private volatile ConcurrentHashMap<String, String> stringPool = new ConcurrentHashMap<>();
 
-  /**
-   * Return the canonical instance for the given edge. If an equal edge is already in the pool, the
-   * existing instance is returned (saving heap). Otherwise, the provided instance becomes
-   * canonical.
-   */
+  /// Return the canonical instance for the given edge. If an equal edge is already in the pool, the
+  /// existing instance is returned (saving heap). Otherwise, the provided instance becomes
+  /// canonical.
   StoredEdge internEdge(StoredEdge edge) {
     return edgePool.computeIfAbsent(edge, k -> k);
   }
 
-  /** Return the canonical instance for the given node. */
+  /// Return the canonical instance for the given node.
   StoredNode internNode(StoredNode node) {
     return nodePool.computeIfAbsent(node, k -> k);
   }
 
-  /**
-   * Return the canonical instance for the given string. This deduplicates the many repeated landing
-   * zone, platform, and target names that appear across thousands of edges/nodes.
-   *
-   * <p>Unlike {@link String#intern()}, this pool lives on the regular heap and is garbage-collected
-   * when the pool itself is discarded or rebuilt.
-   */
+  /// Return the canonical instance for the given string. This deduplicates the many repeated
+  /// landing zone, platform, and target names that appear across thousands of edges/nodes.
+  ///
+  /// Unlike [String#intern()], this pool lives on the regular heap and is garbage-collected when
+  /// the pool itself is discarded or rebuilt.
   @Nullable
   String internString(@Nullable String s) {
     if (s == null) {
@@ -53,10 +47,8 @@ public final class InMemoryDeduplicationPool {
     return stringPool.computeIfAbsent(s, k -> k);
   }
 
-  /**
-   * Rebuild all three pools from the edges and nodes still referenced by remaining graph versions.
-   * Called after a version is evicted so that references to removed data can be garbage-collected.
-   */
+  /// Rebuild all three pools from the edges and nodes still referenced by remaining graph versions.
+  /// Called after a version is evicted so that references to removed data can be garbage-collected.
   synchronized void rebuild(
       Collection<? extends Collection<StoredEdge>> remainingEdges,
       Collection<? extends Collection<StoredNode>> remainingNodes) {

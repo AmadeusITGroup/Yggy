@@ -18,8 +18,10 @@
 
   <dependencies>
     <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-jackson</artifactId>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-json-schema-api</artifactId>
+      <version>${project.version}</version>
+      <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>com.amadeus.aud.libraries</groupId>
@@ -27,10 +29,8 @@
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-json-schema-api</artifactId>
-      <version>${project.version}</version>
-      <scope>compile</scope>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-jackson</artifactId>
     </dependency>
   </dependencies>
 

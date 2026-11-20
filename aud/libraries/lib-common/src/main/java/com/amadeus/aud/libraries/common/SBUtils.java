@@ -1,6 +1,6 @@
 package com.amadeus.aud.libraries.common;
 
-/** Utility class for StringBuilder and StringBuffer operations. */
+/// Utility class for StringBuilder and StringBuffer operations.
 public final class SBUtils {
   private SBUtils() {
     throw new UnsupportedOperationException("Utility class");

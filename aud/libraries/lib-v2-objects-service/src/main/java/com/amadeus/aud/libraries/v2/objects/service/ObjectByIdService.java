@@ -33,13 +33,12 @@ public class ObjectByIdService {
       Version version, String objectType, String id, boolean rawData) {
     ObjectTypeListNamesEnum objectTypeEnum =
         ObjectTypeListNamesEnum.byUri(objectType)
-            .orElseThrow(
-                () ->
-                    new BadRequestException(
-                        "Unknown object type: "
-                            + objectType
-                            + ". Known types: "
-                            + ObjectTypeListNamesEnum.knownRepositoryKeys()));
+            .orElseThrow(() ->
+                new BadRequestException(
+                    "Unknown object type: "
+                        + objectType
+                        + ". Known types: "
+                        + ObjectTypeListNamesEnum.knownRepositoryKeys()));
 
     return getObjectByIdResponse(version, objectTypeEnum, id, rawData);
   }

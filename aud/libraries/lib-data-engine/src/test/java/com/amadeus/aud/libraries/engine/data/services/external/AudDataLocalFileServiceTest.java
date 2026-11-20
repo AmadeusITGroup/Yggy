@@ -77,11 +77,8 @@ class AudDataLocalFileServiceTest {
           .when(localFileService)
           .initObjects(eq("1.2.3"), any(String[].class), same(sut), eq(false));
 
-      assertThatThrownBy(
-              () ->
-                  sut.initObjects("1.2.3", false)
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.initObjects("1.2.3", false).await().atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(java.util.concurrent.CompletionException.class)
           .hasRootCauseInstanceOf(IOException.class)
           .hasRootCauseMessage("local load failed");

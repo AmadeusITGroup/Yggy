@@ -35,7 +35,7 @@ class SingleCheckTypeRunnerTest {
     Collection<WrappedCaller> checks =
         List.of(
             new WrappedCaller(
-                (FileCheck) (domain, path) -> List.of(),
+                (FileCheck) (_, _) -> List.of(),
                 () -> {
                   throw new ExecutionException(new RuntimeException("Bug in checker"));
                 }));
@@ -61,7 +61,7 @@ class SingleCheckTypeRunnerTest {
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Message message = Message.error("code", "message", null, null, List.of());
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -81,7 +81,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -106,7 +106,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -127,7 +127,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(2);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -154,7 +154,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -181,7 +181,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -209,7 +209,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -244,7 +244,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);
@@ -274,7 +274,7 @@ class SingleCheckTypeRunnerTest {
     Configuration configuration = new Configuration(defaults, specificErrors);
     CheckRunner sut = new SingleCheckTypeRunner(configuration);
     Collection<WrappedCaller> checks =
-        List.of(new WrappedCaller((FileCheck) (domain, path) -> List.of(), () -> List.of(message)));
+        List.of(new WrappedCaller((FileCheck) (_, _) -> List.of(), () -> List.of(message)));
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(1);
 
     boolean isError = sut.runChecks("name", checks, queue);

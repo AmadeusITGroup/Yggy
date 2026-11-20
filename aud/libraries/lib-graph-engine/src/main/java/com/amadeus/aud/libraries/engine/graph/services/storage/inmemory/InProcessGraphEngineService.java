@@ -15,6 +15,7 @@ import com.amadeus.aud.libraries.engine.graph.models.dto.Edge;
 import com.amadeus.aud.libraries.engine.graph.models.dto.Node;
 import com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection;
 import com.amadeus.aud.libraries.engine.graph.services.GraphService;
+import com.amadeus.aud.libraries.engine.graph.services.storage.DependencyInstanceLinkCounts;
 import com.amadeus.aud.libraries.engine.graph.services.storage.GraphEngineService;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
@@ -28,19 +29,18 @@ import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/**
- * In-process implementation of {@link GraphEngineService}. Builds the graph in-memory using {@link
- * GraphService}, converts it to denormalized {@link StoredEdge}/{@link StoredNode} records, and
- * discards the original {@code Graph} object. Identical records across versions are deduplicated
- * via an {@link InMemoryDeduplicationPool} (Flyweight pattern), so that multiple cached versions
- * share the same object references for unchanged edges — drastically reducing heap usage.
- *
- * <p>Phase 2 will replace this with a remote implementation backed by the connectivity-engine
- * microservice.
- */
+/// In-process implementation of [GraphEngineService]. Builds the graph in-memory using
+/// [GraphService], converts it to denormalized [StoredEdge]/[StoredNode] records, and discards the
+/// original `Graph` object. Identical records across versions are deduplicated via an
+/// [InMemoryDeduplicationPool] (Flyweight pattern), so that multiple cached versions share the same
+/// object references for unchanged edges — drastically reducing heap usage.
+///
+/// Phase 2 will replace this with a remote implementation backed by the connectivity-engine
+/// microservice.
 @InMemoryGraphEngine
 @Singleton
 public class InProcessGraphEngineService implements GraphEngineService {
@@ -71,7 +71,7 @@ public class InProcessGraphEngineService implements GraphEngineService {
     if (data != null) {
       Log.infof(
           "Evicted graph version %s (cause: %s, nodes: %d, edges: %d)",
-          version, cause, data.getNodes().size(), data.getEdges().size());
+          version, cause, data.nodes().size(), data.edges().size());
     }
     rebuildDeduplicationPool();
   }
@@ -110,7 +110,7 @@ public class InProcessGraphEngineService implements GraphEngineService {
   @Override
   public Uni<List<Edge>> getGraphEdges(
       String versionString, int page, int size, EdgeDirection direction) {
-    return getFilteredEdges(versionString, page, size, edge -> true);
+    return getFilteredEdges(versionString, page, size, _ -> true);
   }
 
   @Override
@@ -181,12 +181,11 @@ public class InProcessGraphEngineService implements GraphEngineService {
   public Uni<List<Node>> getGraphNodes(String versionString, int page, int size) {
     return resolveVersion(versionString)
         .onItem()
-        .transform(
-            (Version version) -> {
-              VersionData data = getOrBuildVersionData(version);
-              return com.amadeus.aud.libraries.engine.graph.models.StoredNodeFilters.filterAndPage(
-                  data.getNodes(), page, size, node -> true);
-            });
+        .transform((Version version) -> {
+          VersionData data = getOrBuildVersionData(version);
+          return com.amadeus.aud.libraries.engine.graph.models.StoredNodeFilters.filterAndPage(
+              data.nodes(), page, size, _ -> true);
+        });
   }
 
   @Override
@@ -217,11 +216,25 @@ public class InProcessGraphEngineService implements GraphEngineService {
   public Uni<GraphStatistics> getGraphStatistics(String versionString) {
     return resolveVersion(versionString)
         .onItem()
-        .transform(
-            (Version version) -> {
-              VersionData data = getOrBuildVersionData(version);
-              return data.getStatistics();
-            });
+        .transform((Version version) -> {
+          VersionData data = getOrBuildVersionData(version);
+          return data.statistics();
+        });
+  }
+
+  @Override
+  public Uni<Map<String, Long>> getDependencyInstanceLinkCounts(
+      String versionString, String scope) {
+    return resolveVersion(versionString)
+        .onItem()
+        .transform((Version version) -> {
+          Map<String, Long> counts = DependencyInstanceLinkCounts.forScope(version, scope);
+          VersionData data = getOrBuildVersionData(version);
+          for (StoredEdge edge : data.edges()) {
+            counts.computeIfPresent(edge.dependencyInstanceId(), (_, count) -> count + 1L);
+          }
+          return counts;
+        });
   }
 
   // ---- Internal helpers ----
@@ -230,22 +243,20 @@ public class InProcessGraphEngineService implements GraphEngineService {
       String versionString, int page, int size, Predicate<StoredEdge> filter) {
     return resolveVersion(versionString)
         .onItem()
-        .transform(
-            (Version version) -> {
-              VersionData data = getOrBuildVersionData(version);
-              return StoredEdgeFilters.filterAndPage(data.getEdges(), page, size, filter);
-            });
+        .transform((Version version) -> {
+          VersionData data = getOrBuildVersionData(version);
+          return StoredEdgeFilters.filterAndPage(data.edges(), page, size, filter);
+        });
   }
 
   private Uni<List<Node>> getFilteredNodes(
       String versionString, int page, int size, Predicate<StoredNode> filter) {
     return resolveVersion(versionString)
         .onItem()
-        .transform(
-            (Version version) -> {
-              VersionData data = getOrBuildVersionData(version);
-              return StoredNodeFilters.filterAndPage(data.getNodes(), page, size, filter);
-            });
+        .transform((Version version) -> {
+          VersionData data = getOrBuildVersionData(version);
+          return StoredNodeFilters.filterAndPage(data.nodes(), page, size, filter);
+        });
   }
 
   private Uni<Version> resolveVersion(String versionString) {
@@ -257,13 +268,13 @@ public class InProcessGraphEngineService implements GraphEngineService {
 
   private VersionData getOrBuildVersionData(Version version) {
     return store.get(
-        version.getVersionNumber(), (String unused) -> dataMapper.buildVersionData(version));
+        version.getVersionNumber(), (String _) -> dataMapper.buildVersionData(version));
   }
 
   private void rebuildDeduplicationPool() {
     Collection<VersionData> snapshot = store.asMap().values();
     deduplicationPool.rebuild(
-        snapshot.stream().map(VersionData::getEdges).toList(),
-        snapshot.stream().map(VersionData::getNodes).toList());
+        snapshot.stream().map(VersionData::edges).toList(),
+        snapshot.stream().map(VersionData::nodes).toList());
   }
 }

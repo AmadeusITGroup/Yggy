@@ -114,9 +114,9 @@ class ScopeDiffServiceTest {
 
       assertThat(response.getStatus()).isEqualTo(200);
       assertThat(body.getScopes().getDiff()).hasSize(1);
-      assertThat(body.getScopes().getDiff().get(0).getScope()).isEqualTo("network");
-      assertThat(body.getScopes().getDiff().get(0).getOldVersion()).isEqualTo("N/A");
-      assertThat(body.getScopes().getDiff().get(0).getNewVersion()).isEqualTo("1.0.0");
+      assertThat(body.getScopes().getDiff().getFirst().getScope()).isEqualTo("network");
+      assertThat(body.getScopes().getDiff().getFirst().getOldVersion()).isEqualTo("N/A");
+      assertThat(body.getScopes().getDiff().getFirst().getNewVersion()).isEqualTo("1.0.0");
     }
 
     @Test
@@ -134,9 +134,9 @@ class ScopeDiffServiceTest {
 
       assertThat(response.getStatus()).isEqualTo(200);
       assertThat(body.getScopes().getDiff()).hasSize(1);
-      assertThat(body.getScopes().getDiff().get(0).getScope()).isEqualTo("network");
-      assertThat(body.getScopes().getDiff().get(0).getOldVersion()).isEqualTo("1.0.0");
-      assertThat(body.getScopes().getDiff().get(0).getNewVersion()).isEqualTo("N/A");
+      assertThat(body.getScopes().getDiff().getFirst().getScope()).isEqualTo("network");
+      assertThat(body.getScopes().getDiff().getFirst().getOldVersion()).isEqualTo("1.0.0");
+      assertThat(body.getScopes().getDiff().getFirst().getNewVersion()).isEqualTo("N/A");
     }
 
     @Test
@@ -153,9 +153,9 @@ class ScopeDiffServiceTest {
 
       assertThat(response.getStatus()).isEqualTo(200);
       assertThat(body.getScopes().getDiff()).hasSize(1);
-      assertThat(body.getScopes().getDiff().get(0).getScope()).isEqualTo("firewall");
-      assertThat(body.getScopes().getDiff().get(0).getOldVersion()).isEqualTo("1.0.0");
-      assertThat(body.getScopes().getDiff().get(0).getNewVersion()).isEqualTo("2.0.0");
+      assertThat(body.getScopes().getDiff().getFirst().getScope()).isEqualTo("firewall");
+      assertThat(body.getScopes().getDiff().getFirst().getOldVersion()).isEqualTo("1.0.0");
+      assertThat(body.getScopes().getDiff().getFirst().getNewVersion()).isEqualTo("2.0.0");
     }
 
     @Test
@@ -202,7 +202,7 @@ class ScopeDiffServiceTest {
       ScopeDiffResponse body = extractResponseBody(response);
 
       assertThat(body.getScopes().getDiff()).hasSize(1);
-      assertThat(body.getScopes().getDiff().get(0).getPrs()).hasSize(2);
+      assertThat(body.getScopes().getDiff().getFirst().getPrs()).hasSize(2);
     }
   }
 

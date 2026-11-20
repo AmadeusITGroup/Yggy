@@ -55,13 +55,12 @@ public class ReferencesService {
       Version version, String objectType, String entityId) {
     ObjectTypeListNamesEnum objectTypeEnum =
         ObjectTypeListNamesEnum.byUri(objectType)
-            .orElseThrow(
-                () ->
-                    new BadRequestException(
-                        "Unknown object type: "
-                            + objectType
-                            + ". Known types: "
-                            + ObjectTypeListNamesEnum.knownRepositoryKeys()));
+            .orElseThrow(() ->
+                new BadRequestException(
+                    "Unknown object type: "
+                        + objectType
+                        + ". Known types: "
+                        + ObjectTypeListNamesEnum.knownRepositoryKeys()));
 
     return Uni.createFrom()
         .item(() -> computeReferences(version, objectTypeEnum, entityId))
@@ -137,7 +136,7 @@ public class ReferencesService {
     }
     Boolean isInterface = resolveIsInterface(element);
     directReferencesByType
-        .computeIfAbsent(objectType.getUri(), k -> new ArrayList<>())
+        .computeIfAbsent(objectType.getUri(), _ -> new ArrayList<>())
         .add(
             new ReferenceEntry(
                 base.id(),
@@ -420,15 +419,13 @@ public class ReferencesService {
     return FIELDS_CACHE.computeIfAbsent(clazz, ReferencesService::collectDeclaredFields);
   }
 
-  /**
-   * Walks the class hierarchy and collects all non-static, non-synthetic fields, except the
-   * Component ancestor cache.
-   *
-   * <p><b>JEP 500 warning:</b> this method uses {@link Field#setAccessible(boolean)}, which may be
-   * restricted in future JDK versions (see <a href="https://openjdk.org/jeps/500">JEP 500</a>). If
-   * that becomes an issue, the alternative is to replace reflection with explicit per-type
-   * field-extraction logic (i.e. switch on the object type and extract references manually).
-   */
+  /// Walks the class hierarchy and collects all non-static, non-synthetic fields, except the
+  /// Component ancestor cache.
+  ///
+  /// **JEP 500 warning:** this method uses [Field#setAccessible(boolean)], which may be restricted
+  /// in future JDK versions (see <a href="https://openjdk.org/jeps/500">JEP 500</a>). If that
+  /// becomes an issue, the alternative is to replace reflection with explicit per-type
+  /// field-extraction logic (i.e. switch on the object type and extract references manually).
   @SuppressWarnings("java:S3011") // setAccessible is intentional
   private static List<Field> collectDeclaredFields(Class<?> clazz) {
     List<Field> fields = new ArrayList<>();

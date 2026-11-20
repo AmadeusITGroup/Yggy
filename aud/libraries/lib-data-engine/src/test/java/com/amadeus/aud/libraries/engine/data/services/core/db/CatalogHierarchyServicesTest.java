@@ -285,7 +285,7 @@ class CatalogHierarchyServicesTest {
 
       // Act
       sut.initAutomaticTemplateInstances(
-          fixture.version, templates, ignored -> callbackCount.incrementAndGet());
+          fixture.version, templates, _ -> callbackCount.incrementAndGet());
 
       // Assert
       AutomaticTemplateInstance linked =

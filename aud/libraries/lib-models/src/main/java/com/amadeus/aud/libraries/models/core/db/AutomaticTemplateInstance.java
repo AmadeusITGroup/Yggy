@@ -127,16 +127,14 @@ public class AutomaticTemplateInstance extends BaseInstance<V1ComponentInstance>
     this.excludedFunctionalTypes = excludedFunctionalTypes;
   }
 
-  /**
-   * Method that checks if the landing zone functional types match the inclusion and not the
-   * exclusion conditions.
-   *
-   * <p>Please refer to {@link #matchesLandingZoneFunctionalTypes(List, Set)} for more details on
-   * the logic applied to the inclusion adn exclusion conditions.
-   *
-   * @param landingZoneFunctionalTypes Set of functional types associated with the landing zone
-   * @return true if the landing zone functional types match the conditions
-   */
+  /// Method that checks if the landing zone functional types match the inclusion and not the
+  /// exclusion conditions.
+  ///
+  /// Please refer to [#matchesLandingZoneFunctionalTypes(List, Set)] for more details on the logic
+  /// applied to the inclusion adn exclusion conditions.
+  ///
+  /// @param landingZoneFunctionalTypes Set of functional types associated with the landing zone
+  /// @return true if the landing zone functional types match the conditions
   public boolean matchesLandingZoneFunctionalTypes(
       @Nullable Set<LandingZoneFunctionalType> landingZoneFunctionalTypes) {
     if (landingZoneFunctionalTypes == null) {
@@ -160,17 +158,14 @@ public class AutomaticTemplateInstance extends BaseInstance<V1ComponentInstance>
             this.excludedFunctionalTypes, landingZoneFunctionalTypeNames);
   }
 
-  /**
-   * Method that checks if the landing zone functional types match the conditions.
-   *
-   * <p>The conditions are a list of ANDs and ORs. The data structure is as follows:
-   * List<Set<String>> where each Set<String> is a set of OR conditions and the List is list of AND
-   * conditions.
-   *
-   * @param functionalTypes List of conditions as defined above.
-   * @param landingZoneFunctionalTypeNames Set of functional type names
-   * @return true if the landing zone functional types match the conditions
-   */
+  /// Method that checks if the landing zone functional types match the conditions.
+  ///
+  /// The conditions are a list of ANDs and ORs. The data structure is as follows: List<Set<String>>
+  /// where each Set<String> is a set of OR conditions and the List is list of AND conditions.
+  ///
+  /// @param functionalTypes List of conditions as defined above.
+  /// @param landingZoneFunctionalTypeNames Set of functional type names
+  /// @return true if the landing zone functional types match the conditions
   private static boolean matchesLandingZoneFunctionalTypes(
       @Nullable List<Set<String>> functionalTypes, Set<String> landingZoneFunctionalTypeNames) {
     if (functionalTypes == null || functionalTypes.isEmpty()) {

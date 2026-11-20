@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1OutboundSNATSpec */
+/// V1OutboundSNATSpec
 @JsonPropertyOrder({
   V1OutboundSNATSpec.JSON_PROPERTY_TRANSLATEDIP,
   V1OutboundSNATSpec.JSON_PROPERTY_MACROPHASE,
@@ -54,7 +54,7 @@ public class V1OutboundSNATSpec {
   public static final String JSON_PROPERTY_DESTINATION_FQDNS = "destination_fqdns";
   @Nullable private List<String> destinationFqdns;
 
-  /** protocol */
+  /// protocol
   public enum ProtocolEnum {
     ANY("Any"),
     TCP("Tcp"),
@@ -97,11 +97,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * IP used for SNAT result
-   *
-   * @return translatedip
-   */
+  /// IP used for SNAT result
+  ///
+  /// @return translatedip
   @NotNull
   @Schema(required = true, description = "IP used for SNAT result")
   @JsonProperty(value = JSON_PROPERTY_TRANSLATEDIP, required = true)
@@ -121,11 +119,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * Name of macrophase.
-   *
-   * @return macrophase
-   */
+  /// Name of macrophase.
+  ///
+  /// @return macrophase
   @NotNull
   @Schema(required = true, description = "Name of macrophase.")
   @JsonProperty(value = JSON_PROPERTY_MACROPHASE, required = true)
@@ -145,11 +141,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * Name of continent.
-   *
-   * @return continent
-   */
+  /// Name of continent.
+  ///
+  /// @return continent
   @NotNull
   @Schema(required = true, description = "Name of continent.")
   @JsonProperty(value = JSON_PROPERTY_CONTINENT, required = true)
@@ -169,11 +163,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * Name of securityzone.
-   *
-   * @return zonetype
-   */
+  /// Name of securityzone.
+  ///
+  /// @return zonetype
   @NotNull
   @Schema(required = true, description = "Name of securityzone.")
   @JsonProperty(value = JSON_PROPERTY_ZONETYPE, required = true)
@@ -201,11 +193,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * List of component
-   *
-   * @return components
-   */
+  /// List of component
+  ///
+  /// @return components
   @Schema(description = "List of component")
   @JsonProperty(value = JSON_PROPERTY_COMPONENTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -232,11 +222,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * List of component_instance
-   *
-   * @return componentInstances
-   */
+  /// List of component_instance
+  ///
+  /// @return componentInstances
   @Schema(description = "List of component_instance")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT_INSTANCES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -263,11 +251,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * List of vnet
-   *
-   * @return cidrs
-   */
+  /// List of vnet
+  ///
+  /// @return cidrs
   @Schema(description = "List of vnet")
   @JsonProperty(value = JSON_PROPERTY_CIDRS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -294,11 +280,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * List of vnet
-   *
-   * @return destinationCidrs
-   */
+  /// List of vnet
+  ///
+  /// @return destinationCidrs
   @Schema(description = "List of vnet")
   @JsonProperty(value = JSON_PROPERTY_DESTINATION_CIDRS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -325,11 +309,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * List of fqdn
-   *
-   * @return destinationFqdns
-   */
+  /// List of fqdn
+  ///
+  /// @return destinationFqdns
   @Schema(description = "List of fqdn")
   @JsonProperty(value = JSON_PROPERTY_DESTINATION_FQDNS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -348,11 +330,9 @@ public class V1OutboundSNATSpec {
     return this;
   }
 
-  /**
-   * protocol
-   *
-   * @return protocol
-   */
+  /// protocol
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "protocol")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -367,7 +347,7 @@ public class V1OutboundSNATSpec {
     this.protocol = protocol;
   }
 
-  /** Return true if this v1.OutboundSNATSpec object is equal to o. */
+  /// Return true if this v1.OutboundSNATSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -422,9 +402,8 @@ public class V1OutboundSNATSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

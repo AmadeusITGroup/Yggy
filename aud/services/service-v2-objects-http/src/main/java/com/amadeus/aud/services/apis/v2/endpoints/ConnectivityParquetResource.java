@@ -1,15 +1,13 @@
 package com.amadeus.aud.services.apis.v2.endpoints;
 
+import com.amadeus.aud.libraries.aud.AudService;
+import com.amadeus.aud.libraries.common.Constants;
 import com.amadeus.aud.libraries.v2.objects.service.ConnectivityParquetService;
 import io.smallrye.mutiny.Uni;
-import io.smallrye.mutiny.infrastructure.Infrastructure;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Response;
-import java.net.URI;
-import java.time.Duration;
-import java.time.OffsetDateTime;
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponses;
@@ -19,44 +17,34 @@ import org.eclipse.microprofile.openapi.annotations.tags.Tags;
 @Path("")
 public class ConnectivityParquetResource {
 
+  private final AudService audService;
   private final ConnectivityParquetService connectivityParquetService;
 
   @Inject
-  public ConnectivityParquetResource(ConnectivityParquetService connectivityParquetService) {
+  public ConnectivityParquetResource(
+      AudService audService, ConnectivityParquetService connectivityParquetService) {
+    this.audService = audService;
     this.connectivityParquetService = connectivityParquetService;
   }
 
   @GET
   @Path("v2/versions/latest/connectivity")
   @Operation(
-      summary = "Redirect to temporary SAS URL for connectivity parquet file",
+      summary = "Connectivity parquet file for the latest version",
       description =
-          "Returns a 307 Temporary Redirect to the Azure Blob Storage SAS URL for direct HTTP Range requests.")
+          "Returns the latest connectivity parquet file, served from a version-keyed cache.")
   @Tags(value = @Tag(name = "v2/Webui"))
   @APIResponses(
       value = {
-        @APIResponse(
-            responseCode = "307",
-            description = "Temporary redirect to Azure Blob Storage SAS URL"),
-        @APIResponse(responseCode = "500", description = "Failed to generate SAS URL")
+        @APIResponse(responseCode = "200", description = "Connectivity parquet file content"),
+        @APIResponse(responseCode = "500", description = "Failed to load parquet file")
       })
-  public Uni<Response> getParquetFileRedirect() {
-    return Uni.createFrom()
-        .item(connectivityParquetService::getSasUrlInfo)
-        .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
+  public Uni<Response> getParquetFile() {
+    return audService
+        .getVersionData(Constants.LATEST)
         .onItem()
-        .transform(
-            (ConnectivityParquetService.SasUrlInfo info) -> {
-              long remainingSeconds =
-                  Math.max(
-                      0,
-                      Duration.between(OffsetDateTime.now(), info.expiryTime().minusMinutes(5))
-                          .toSeconds());
-              long maxAge = Math.min(remainingSeconds, 300);
-
-              return Response.temporaryRedirect(URI.create(info.url()))
-                  .header("Cache-Control", "private, max-age=" + maxAge)
-                  .build();
-            });
+        .transformToUni(connectivityParquetService::getParquetContent)
+        .onItem()
+        .transform(bytes -> Response.ok(bytes, "application/vnd.apache.parquet").build());
   }
 }

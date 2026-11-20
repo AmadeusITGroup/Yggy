@@ -57,13 +57,13 @@ class GraphEngineCoreTest {
       VersionData result = sut.buildVersionData(fixture.version);
 
       // Assert
-      assertThat(result.getNodes())
+      assertThat(result.nodes())
           .containsExactlyInAnyOrder(
               new StoredNode("src-id", "source-lz", "source-platform", "source-target"),
               new StoredNode(
                   "dst-id", "destination-lz", "destination-platform", "destination-target"));
 
-      assertThat(result.getEdges())
+      assertThat(result.edges())
           .containsExactly(
               new StoredEdge(
                   fixture.edge.getName(),
@@ -81,7 +81,7 @@ class GraphEngineCoreTest {
                   "destination-platform",
                   "destination-target"));
 
-      GraphStatistics statistics = result.getStatistics();
+      GraphStatistics statistics = result.statistics();
       assertThat(statistics.scopeNbLink()).containsEntry("dependency-scope", 1L);
       assertThat(statistics.scopeNbNode())
           .containsEntry("source-scope", 1L)
@@ -105,10 +105,10 @@ class GraphEngineCoreTest {
       VersionData result = sut.buildVersionData(fixture.version);
 
       // Assert
-      assertThat(result.getNodes())
+      assertThat(result.nodes())
           .contains(new StoredNode("src-id", null, null, null))
           .contains(new StoredNode("dst-id", "destination-lz", null, "destination-target"));
-      assertThat(result.getEdges())
+      assertThat(result.edges())
           .containsExactly(
               new StoredEdge(
                   fixture.edge.getName(),
@@ -169,7 +169,7 @@ class GraphEngineCoreTest {
       VersionData result = sut.buildVersionData(version);
 
       // Assert
-      assertThat(result.getEdges()).hasSize(1);
+      assertThat(result.edges()).hasSize(1);
     }
 
     @Test
@@ -184,8 +184,8 @@ class GraphEngineCoreTest {
       VersionData result = sut.buildVersionData(fixture.version);
 
       // Assert
-      assertThat(result.getStatistics().scopeNbLink()).containsEntry("unknown", 1L);
-      assertThat(result.getStatistics().scopeNbNode())
+      assertThat(result.statistics().scopeNbLink()).containsEntry("unknown", 1L);
+      assertThat(result.statistics().scopeNbNode())
           .containsEntry("source-scope", 1L)
           .containsEntry("destination-scope", 1L);
     }

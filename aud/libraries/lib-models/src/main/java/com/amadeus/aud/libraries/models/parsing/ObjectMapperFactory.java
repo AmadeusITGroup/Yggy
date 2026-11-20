@@ -10,30 +10,24 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.yaml.snakeyaml.LoaderOptions;
 
-/**
- * Factory for creating and configuring ObjectMapper instances. Centralizes configuration to ensure
- * consistency across services.
- */
+/// Factory for creating and configuring ObjectMapper instances. Centralizes configuration to ensure
+/// consistency across services.
 public final class ObjectMapperFactory {
 
   private ObjectMapperFactory() {}
 
-  /**
-   * Create a JSON ObjectMapper with standard configuration.
-   *
-   * @return Configured JSON ObjectMapper
-   */
+  /// Create a JSON ObjectMapper with standard configuration.
+  ///
+  /// @return Configured JSON ObjectMapper
   public static ObjectMapper createJsonMapper() {
     ObjectMapper mapper = new ObjectMapper();
     configureMapper(mapper);
     return mapper;
   }
 
-  /**
-   * Create a YAML ObjectMapper with standard configuration and security settings.
-   *
-   * @return Configured YAML ObjectMapper
-   */
+  /// Create a YAML ObjectMapper with standard configuration and security settings.
+  ///
+  /// @return Configured YAML ObjectMapper
   public static ObjectMapper createYamlMapper() {
     LoaderOptions loaderOptions = new LoaderOptions();
     // Security settings to prevent YAML bombs
@@ -48,11 +42,9 @@ public final class ObjectMapperFactory {
     return mapper;
   }
 
-  /**
-   * Apply common configuration to an ObjectMapper.
-   *
-   * @param objectMapper The mapper to configure
-   */
+  /// Apply common configuration to an ObjectMapper.
+  ///
+  /// @param objectMapper The mapper to configure
   private static void configureMapper(ObjectMapper objectMapper) {
     objectMapper.registerModule(new JavaTimeModule());
     objectMapper

@@ -17,6 +17,7 @@ class UriLinkTest {
     assertThat(output)
         .isEqualTo(
             """
-         {"title":"Hello","uri":"file://this.txt","display":"href","type":"uri"}""");
+            {"title":"Hello","uri":"file://this.txt","display":"href","type":"uri"}\
+            """);
   }
 }

@@ -78,11 +78,8 @@ public class ApplicationPhaseFilter {
             || componentInstances.isEmpty()
             || (applicationPhase.getComponentInstances() != null
                 && componentInstances.stream()
-                    .allMatch(
-                        ci ->
-                            FilterUtils.anyStringFilterMatches(
-                                ci,
-                                applicationPhase.getComponentInstances(),
-                                AbstractBase::getName))));
+                    .allMatch(ci ->
+                        FilterUtils.anyStringFilterMatches(
+                            ci, applicationPhase.getComponentInstances(), AbstractBase::getName))));
   }
 }

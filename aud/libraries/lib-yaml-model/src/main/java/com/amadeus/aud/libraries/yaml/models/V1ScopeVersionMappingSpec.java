@@ -7,7 +7,7 @@ import jakarta.annotation.Nullable;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1ScopeVersionMappingSpec */
+/// V1ScopeVersionMappingSpec
 @JsonPropertyOrder({
   V1ScopeVersionMappingSpec.JSON_PROPERTY_VERSION_DATETIME,
   V1ScopeVersionMappingSpec.JSON_PROPERTY_SCOPE_VERSION,
@@ -31,11 +31,9 @@ public class V1ScopeVersionMappingSpec {
     return this;
   }
 
-  /**
-   * Timestamp of scope version creation
-   *
-   * @return versionDatetime
-   */
+  /// Timestamp of scope version creation
+  ///
+  /// @return versionDatetime
   @Schema(description = "Timestamp of scope version creation")
   @JsonProperty(value = JSON_PROPERTY_VERSION_DATETIME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -54,11 +52,9 @@ public class V1ScopeVersionMappingSpec {
     return this;
   }
 
-  /**
-   * Version of the scope
-   *
-   * @return scopeVersion
-   */
+  /// Version of the scope
+  ///
+  /// @return scopeVersion
   @Schema(description = "Version of the scope")
   @JsonProperty(value = JSON_PROPERTY_SCOPE_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -77,11 +73,9 @@ public class V1ScopeVersionMappingSpec {
     return this;
   }
 
-  /**
-   * Version of the scope
-   *
-   * @return audVersion
-   */
+  /// Version of the scope
+  ///
+  /// @return audVersion
   @Schema(description = "Version of the scope")
   @JsonProperty(value = JSON_PROPERTY_AUD_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -95,7 +89,7 @@ public class V1ScopeVersionMappingSpec {
     this.audVersion = audVersion;
   }
 
-  /** Return true if this v1.ScopeVersionMappingSpec object is equal to o. */
+  /// Return true if this v1.ScopeVersionMappingSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -126,9 +120,8 @@ public class V1ScopeVersionMappingSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

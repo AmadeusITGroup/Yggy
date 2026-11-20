@@ -52,12 +52,8 @@ class ReferencesServiceTest {
 
     @Test
     void unknownObjectTypeThrowsBadRequestException() {
-      assertThatThrownBy(
-              () ->
-                  referencesService
-                      .getReferences(version, "unknown-type", "id")
-                      .await()
-                      .indefinitely())
+      assertThatThrownBy(() ->
+              referencesService.getReferences(version, "unknown-type", "id").await().indefinitely())
           .isInstanceOf(BadRequestException.class)
           .hasMessage(
               """
@@ -65,8 +61,6 @@ class ReferencesServiceTest {
               applicationphase
               automatictemplateinstance
               blacklist
-              blacklistedcidr
-              blacklistedurl
               blockedport
               certification
               component
@@ -78,6 +72,7 @@ class ReferencesServiceTest {
               connectionapprovalscopeskip
               connectionphase
               continent
+              customresourcedefinition
               dependency
               dependencyinstance
               firewallgroup
@@ -104,7 +99,8 @@ class ReferencesServiceTest {
               target
               targettype
               zoneinstance
-              zonetype""");
+              zonetype\
+              """);
     }
   }
 
@@ -115,10 +111,9 @@ class ReferencesServiceTest {
     void entityNotFoundThrowsNotFoundException() {
       version.addRepository(new ComponentsRepository());
 
-      assertThatThrownBy(
-              () ->
-                  referencesService.computeReferences(
-                      version, ObjectTypeListNamesEnum.COMPONENTS, "non-existent"))
+      assertThatThrownBy(() ->
+              referencesService.computeReferences(
+                  version, ObjectTypeListNamesEnum.COMPONENTS, "non-existent"))
           .isInstanceOf(NotFoundException.class);
     }
 
@@ -145,7 +140,7 @@ class ReferencesServiceTest {
       List<ReferenceEntry> entries =
           response.direct().get(ObjectTypeListNamesEnum.SERVICES.getUri());
       assertThat(entries).hasSize(1);
-      assertThat(entries.get(0).id()).isEqualTo("Target Component***Referring Service");
+      assertThat(entries.getFirst().id()).isEqualTo("Target Component***Referring Service");
     }
 
     @Test
@@ -210,8 +205,9 @@ class ReferencesServiceTest {
       List<ReferenceEntry> inheritedEntries =
           response.inherited().get(ObjectTypeListNamesEnum.SERVICES.getUri());
       assertThat(inheritedEntries).hasSize(1);
-      assertThat(inheritedEntries.get(0).fromParent()).isEqualTo("Parent Component");
-      assertThat(inheritedEntries.get(0).id()).isEqualTo("Parent Component***Inherited Service");
+      assertThat(inheritedEntries.getFirst().fromParent()).isEqualTo("Parent Component");
+      assertThat(inheritedEntries.getFirst().id())
+          .isEqualTo("Parent Component***Inherited Service");
     }
 
     @Test
@@ -266,17 +262,18 @@ class ReferencesServiceTest {
               version, ObjectTypeListNamesEnum.COMPONENTS, targetId);
 
       assertThat(response.direct()).containsKey(ObjectTypeListNamesEnum.COMPONENTS.getUri());
-      assertThat(response.direct().get(ObjectTypeListNamesEnum.COMPONENTS.getUri()).get(0).id())
+      assertThat(response.direct().get(ObjectTypeListNamesEnum.COMPONENTS.getUri()).getFirst().id())
           .isEqualTo("direct-ref-id");
 
       assertThat(response.inherited()).containsKey(ObjectTypeListNamesEnum.SERVICES.getUri());
-      assertThat(response.inherited().get(ObjectTypeListNamesEnum.SERVICES.getUri()).get(0).id())
+      assertThat(
+              response.inherited().get(ObjectTypeListNamesEnum.SERVICES.getUri()).getFirst().id())
           .isEqualTo("Parent Component***Service From Parent");
       assertThat(
               response
                   .inherited()
                   .get(ObjectTypeListNamesEnum.SERVICES.getUri())
-                  .get(0)
+                  .getFirst()
                   .fromParent())
           .isEqualTo("Parent Component");
     }
@@ -359,15 +356,13 @@ class ReferencesServiceTest {
       repositoryWithoutData.setData(null);
       versionWithoutData.addRepository(repositoryWithoutData);
 
-      assertThatThrownBy(
-              () ->
-                  referencesService.computeReferences(
-                      versionWithoutRepository, ObjectTypeListNamesEnum.COMPONENTS, "missing"))
+      assertThatThrownBy(() ->
+              referencesService.computeReferences(
+                  versionWithoutRepository, ObjectTypeListNamesEnum.COMPONENTS, "missing"))
           .isInstanceOf(NotFoundException.class);
-      assertThatThrownBy(
-              () ->
-                  referencesService.computeReferences(
-                      versionWithoutData, ObjectTypeListNamesEnum.COMPONENTS, "missing"))
+      assertThatThrownBy(() ->
+              referencesService.computeReferences(
+                  versionWithoutData, ObjectTypeListNamesEnum.COMPONENTS, "missing"))
           .isInstanceOf(NotFoundException.class);
     }
 
@@ -444,11 +439,10 @@ class ReferencesServiceTest {
 
       assertThat(response.inherited().get(ObjectTypeListNamesEnum.DEPENDENCYINSTANCES.getUri()))
           .singleElement()
-          .satisfies(
-              (ReferenceEntry entry) -> {
-                assertThat(entry.id()).isEqualTo("destination-instance");
-                assertThat(entry.fromParent()).isEqualTo("Parent");
-              });
+          .satisfies((ReferenceEntry entry) -> {
+            assertThat(entry.id()).isEqualTo("destination-instance");
+            assertThat(entry.fromParent()).isEqualTo("Parent");
+          });
       assertThat(response.direct().get(ObjectTypeListNamesEnum.DEPENDENCYINSTANCES.getUri()))
           .extracting(ReferenceEntry::id)
           .containsExactly("duplicate-instance");
@@ -575,11 +569,10 @@ class ReferencesServiceTest {
 
       assertThat(response.inherited().get(ObjectTypeListNamesEnum.DEPENDENCYINSTANCES.getUri()))
           .singleElement()
-          .satisfies(
-              (ReferenceEntry entry) -> {
-                assertThat(entry.id()).isEqualTo("matching-instance");
-                assertThat(entry.fromParent()).isNull();
-              });
+          .satisfies((ReferenceEntry entry) -> {
+            assertThat(entry.id()).isEqualTo("matching-instance");
+            assertThat(entry.fromParent()).isNull();
+          });
     }
 
     @Test

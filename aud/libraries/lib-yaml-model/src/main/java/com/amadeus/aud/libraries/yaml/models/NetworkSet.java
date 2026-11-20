@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** NetworkSet */
+/// NetworkSet
 @Schema(description = "NetworkSet")
 @JsonPropertyOrder({NetworkSet.JSON_PROPERTY_NAME, NetworkSet.JSON_PROPERTY_ENDPOINTS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -30,11 +30,9 @@ public class NetworkSet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -62,11 +60,9 @@ public class NetworkSet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get endpoints
-   *
-   * @return endpoints
-   */
+  /// Get endpoints
+  ///
+  /// @return endpoints
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_ENDPOINTS, required = true)
@@ -87,7 +83,7 @@ public class NetworkSet extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this NetworkSet object is equal to o. */
+  /// Return true if this NetworkSet object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -118,9 +114,8 @@ public class NetworkSet extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

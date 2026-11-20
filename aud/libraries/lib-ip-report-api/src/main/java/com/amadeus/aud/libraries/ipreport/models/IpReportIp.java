@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 
-/** IpReportIp specification */
+/// IpReportIp specification
 @JsonPropertyOrder({
   IpReportIp.JSON_PROPERTY_NAME,
   IpReportIp.JSON_PROPERTY_HOST,
@@ -94,11 +94,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -117,11 +115,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get host
-   *
-   * @return host
-   */
+  /// Get host
+  ///
+  /// @return host
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_HOST, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -140,11 +136,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get scope
-   *
-   * @return scope
-   */
+  /// Get scope
+  ///
+  /// @return scope
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -163,11 +157,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get winapproachAssignee
-   *
-   * @return winapproachAssignee
-   */
+  /// Get winapproachAssignee
+  ///
+  /// @return winapproachAssignee
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_WINAPPROACH_ASSIGNEE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -186,11 +178,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get provider
-   *
-   * @return provider
-   */
+  /// Get provider
+  ///
+  /// @return provider
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -209,11 +199,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get continent
-   *
-   * @return continent
-   */
+  /// Get continent
+  ///
+  /// @return continent
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_CONTINENT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -232,11 +220,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get region
-   *
-   * @return region
-   */
+  /// Get region
+  ///
+  /// @return region
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_REGION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -255,11 +241,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get target
-   *
-   * @return target
-   */
+  /// Get target
+  ///
+  /// @return target
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_TARGET, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -278,11 +262,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get firewallgroup
-   *
-   * @return firewallgroup
-   */
+  /// Get firewallgroup
+  ///
+  /// @return firewallgroup
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_FIREWALLGROUP, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -301,11 +283,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get landingzone
-   *
-   * @return landingzone
-   */
+  /// Get landingzone
+  ///
+  /// @return landingzone
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_LANDINGZONE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -324,11 +304,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get macrophase
-   *
-   * @return macrophase
-   */
+  /// Get macrophase
+  ///
+  /// @return macrophase
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_MACROPHASE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -347,11 +325,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get component
-   *
-   * @return component
-   */
+  /// Get component
+  ///
+  /// @return component
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_COMPONENT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -370,11 +346,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get componentInstance
-   *
-   * @return componentInstance
-   */
+  /// Get componentInstance
+  ///
+  /// @return componentInstance
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_COMPONENT_INSTANCE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -393,11 +367,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get applicationphase
-   *
-   * @return applicationphase
-   */
+  /// Get applicationphase
+  ///
+  /// @return applicationphase
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_APPLICATIONPHASE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -416,11 +388,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get implementationZone
-   *
-   * @return implementationZone
-   */
+  /// Get implementationZone
+  ///
+  /// @return implementationZone
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_IMPLEMENTATION_ZONE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -439,11 +409,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get ipaUrlHash
-   *
-   * @return ipaUrlHash
-   */
+  /// Get ipaUrlHash
+  ///
+  /// @return ipaUrlHash
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_IPA_URL_HASH, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -462,11 +430,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get reUrlHash
-   *
-   * @return reUrlHash
-   */
+  /// Get reUrlHash
+  ///
+  /// @return reUrlHash
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_RE_URL_HASH, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -485,11 +451,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get ciUrlHash
-   *
-   * @return ciUrlHash
-   */
+  /// Get ciUrlHash
+  ///
+  /// @return ciUrlHash
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_CI_URL_HASH, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -508,11 +472,9 @@ public class IpReportIp {
     return this;
   }
 
-  /**
-   * Get izUrlHash
-   *
-   * @return izUrlHash
-   */
+  /// Get izUrlHash
+  ///
+  /// @return izUrlHash
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_IZ_URL_HASH, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -526,7 +488,7 @@ public class IpReportIp {
     this.izUrlHash = izUrlHash;
   }
 
-  /** Return true if this IpReportIp object is equal to o. */
+  /// Return true if this IpReportIp object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -610,9 +572,8 @@ public class IpReportIp {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

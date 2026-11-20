@@ -14,23 +14,23 @@
   <properties/>
 
   <dependencies>
-    <!--        Quarkus-->
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-jackson</artifactId>
-    </dependency>
-
     <dependency>
       <groupId>com.amadeus.aud.libraries</groupId>
       <artifactId>lib-data-engine-api</artifactId>
       <version>${project.version}</version>
       <scope>compile</scope>
     </dependency>
+
     <dependency>
       <groupId>com.amadeus.aud.libraries</groupId>
       <artifactId>lib-graph-engine-api</artifactId>
       <version>${project.version}</version>
       <scope>compile</scope>
+    </dependency>
+    <!--        Quarkus-->
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-jackson</artifactId>
     </dependency>
   </dependencies>
 </project>

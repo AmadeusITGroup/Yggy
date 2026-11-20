@@ -26,7 +26,7 @@ import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 import reactor.core.publisher.Mono;
 
-/** Service for accessing and retrieving data from Azure Blob Storage. */
+/// Service for accessing and retrieving data from Azure Blob Storage.
 public class BlobService {
   private static final int CHUNK_SIZE = 16 * 1024;
   private final BlobServiceAsyncClient blobServiceAsyncClient;
@@ -35,13 +35,11 @@ public class BlobService {
     this.blobServiceAsyncClient = blobServiceAsyncClient;
   }
 
-  /**
-   * Retrieve a blob from Azure Blob Storage.
-   *
-   * @param containerName The container name
-   * @param blobName The blob name
-   * @return A Uni emitting the blob content as a string
-   */
+  /// Retrieve a blob from Azure Blob Storage.
+  ///
+  /// @param containerName The container name
+  /// @param blobName The blob name
+  /// @return A Uni emitting the blob content as a string
   public Uni<String> getBlobUni(String containerName, String blobName, boolean decodeGzipped) {
     Log.debugf("BlobService::getBlobUni : container=%s; blob=%s", containerName, blobName);
     BlobAsyncClient blobAsyncClient =
@@ -55,16 +53,15 @@ public class BlobService {
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
         .transform(
-            Unchecked.function(
-                (BinaryData binaryData) -> {
-                  String response;
-                  if (decodeGzipped) {
-                    response = FileUtils.decodeGzipped(binaryData);
-                  } else {
-                    response = binaryData.toString().trim();
-                  }
-                  return response;
-                }));
+            Unchecked.function((BinaryData binaryData) -> {
+              String response;
+              if (decodeGzipped) {
+                response = FileUtils.decodeGzipped(binaryData);
+              } else {
+                response = binaryData.toString().trim();
+              }
+              return response;
+            }));
   }
 
   public Uni<BlockBlobItem> saveBlobUni(
@@ -80,37 +77,35 @@ public class BlobService {
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
         .transformToUni(
-            Unchecked.function(
-                (String s) -> {
-                  BinaryData data;
-                  if (compressGzip) {
-                    data = FileUtils.encodeGzip(s);
-                  } else {
-                    data = BinaryData.fromString(s);
-                  }
-                  Mono<BlockBlobItem> upload = blobAsyncClient.upload(data, true);
-                  return Uni.createFrom()
-                      .converter(UniReactorConverters.fromMono(), upload)
-                      .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
-                      .emitOn(Infrastructure.getDefaultWorkerPool());
-                }));
+            Unchecked.function((String s) -> {
+              BinaryData data;
+              if (compressGzip) {
+                data = FileUtils.encodeGzip(s);
+              } else {
+                data = BinaryData.fromString(s);
+              }
+              Mono<BlockBlobItem> upload = blobAsyncClient.upload(data, true);
+              return Uni.createFrom()
+                  .converter(UniReactorConverters.fromMono(), upload)
+                  .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
+                  .emitOn(Infrastructure.getDefaultWorkerPool());
+            }));
   }
 
-  /**
-   * Upload a local file as a blob, overwriting any existing blob with the same name.
-   *
-   * <p>When {@code gzip} is true, the file is gzip-compressed on the fly while reading (streaming,
-   * only the compressed output is buffered in memory) and the blob is stored with {@code
-   * Content-Encoding: gzip} together with the provided {@code contentType}, so consumers can stream
-   * the bytes back to HTTP clients without re-compressing.
-   *
-   * @param containerName container name
-   * @param blobName blob name
-   * @param path local file to upload
-   * @param contentType content type to set on the blob HTTP headers when gzipping; ignored (and may
-   *     be {@code null}) when {@code gzip} is false
-   * @param gzip whether to gzip the file before upload
-   */
+  /// Upload a local file as a blob, overwriting any existing blob with the same name.
+  ///
+  /// When `gzip` is true, the file is gzip-compressed on the fly while reading (streaming, only the
+  /// compressed output is buffered in memory) and the blob is stored with ```
+  ///
+  /// Content-Encoding: gzip ``` together with the provided `contentType`, so consumers can stream
+  /// the bytes back to HTTP clients without re-compressing.
+  ///
+  /// @param containerName container name
+  /// @param blobName blob name
+  /// @param path local file to upload
+  /// @param contentType content type to set on the blob HTTP headers when gzipping; ignored (and
+  ///   may be `null`) when `gzip` is false
+  /// @param gzip whether to gzip the file before upload
   public Uni<BlockBlobItem> saveAndOverrideBlobFromFile(
       String containerName,
       String blobName,
@@ -136,29 +131,25 @@ public class BlobService {
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
-        .transformToUni(
-            (BinaryData data) -> {
-              BlobHttpHeaders headers = new BlobHttpHeaders().setContentEncoding("gzip");
-              if (contentType != null) {
-                headers.setContentType(contentType);
-              }
-              BlobParallelUploadOptions opts =
-                  new BlobParallelUploadOptions(data).setHeaders(headers);
-              Mono<BlockBlobItem> upload =
-                  blobAsyncClient.uploadWithResponse(opts).map(Response::getValue);
-              return Uni.createFrom()
-                  .converter(UniReactorConverters.fromMono(), upload)
-                  .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
-                  .emitOn(Infrastructure.getDefaultWorkerPool());
-            });
+        .transformToUni((BinaryData data) -> {
+          BlobHttpHeaders headers = new BlobHttpHeaders().setContentEncoding("gzip");
+          if (contentType != null) {
+            headers.setContentType(contentType);
+          }
+          BlobParallelUploadOptions opts = new BlobParallelUploadOptions(data).setHeaders(headers);
+          Mono<BlockBlobItem> upload =
+              blobAsyncClient.uploadWithResponse(opts).map(Response::getValue);
+          return Uni.createFrom()
+              .converter(UniReactorConverters.fromMono(), upload)
+              .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
+              .emitOn(Infrastructure.getDefaultWorkerPool());
+        });
   }
 
-  /**
-   * Stream-compress a file with gzip and return the compressed bytes as {@link BinaryData}.
-   *
-   * <p>Source bytes are read in 8 KiB chunks (via {@link InputStream#transferTo}); only the
-   * compressed output is held in memory.
-   */
+  /// Stream-compress a file with gzip and return the compressed bytes as [BinaryData].
+  ///
+  /// Source bytes are read in 8 KiB chunks (via [InputStream#transferTo]); only the compressed
+  /// output is held in memory.
   private static BinaryData gzipFile(Path path) throws IOException {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     try (InputStream in = Files.newInputStream(path);
@@ -168,10 +159,8 @@ public class BlobService {
     return BinaryData.fromBytes(outputStream.toByteArray());
   }
 
-  /**
-   * Returns a Uni emitting a BufferedReader for the decompressed content of a gzipped blob. The
-   * caller is responsible for closing the BufferedReader.
-   */
+  /// Returns a Uni emitting a BufferedReader for the decompressed content of a gzipped blob. The
+  /// caller is responsible for closing the BufferedReader.
   public Uni<BufferedReader> getDecompressedBlobReader(String containerName, String blobName) {
     BlobAsyncClient blobAsyncClient =
         blobServiceAsyncClient
@@ -181,15 +170,14 @@ public class BlobService {
         .converter(UniReactorConverters.fromMono(), blobAsyncClient.downloadContent())
         .onItem()
         .transform(
-            Unchecked.function(
-                (BinaryData binaryData) -> {
-                  try {
-                    GZIPInputStream gzipInputStream = new GZIPInputStream(binaryData.toStream());
-                    return new BufferedReader(
-                        new InputStreamReader(gzipInputStream, StandardCharsets.UTF_8), CHUNK_SIZE);
-                  } catch (IOException e) {
-                    throw new RuntimeException("Failed to create decompressed reader", e);
-                  }
-                }));
+            Unchecked.function((BinaryData binaryData) -> {
+              try {
+                GZIPInputStream gzipInputStream = new GZIPInputStream(binaryData.toStream());
+                return new BufferedReader(
+                    new InputStreamReader(gzipInputStream, StandardCharsets.UTF_8), CHUNK_SIZE);
+              } catch (IOException e) {
+                throw new RuntimeException("Failed to create decompressed reader", e);
+              }
+            }));
   }
 }

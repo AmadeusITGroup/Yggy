@@ -17,14 +17,12 @@ import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Access Control entity for managing component inheritance and dependency access rules.
- *
- * <p>Implements BomElement to allow loading via bom.list(AccessControl.class, domain).
- *
- * <p>Note: This is a simplified implementation. The full YAML model integration requires updates to
- * the schema to make AccessControl extend V1Base.
- */
+/// Access Control entity for managing component inheritance and dependency access rules.
+///
+/// Implements BomElement to allow loading via bom.list(AccessControl.class, domain).
+///
+/// Note: This is a simplified implementation. The full YAML model integration requires updates to
+/// the schema to make AccessControl extend V1Base.
 @Entity
 public class AccessControlEntity extends AbstractModelEntity<AccessControl> {
 
@@ -60,9 +58,7 @@ public class AccessControlEntity extends AbstractModelEntity<AccessControl> {
     super();
   }
 
-  /**
-   * @param adata corresponding yaml model entity
-   */
+  /// @param adata corresponding yaml model entity
   private void initializeProperties(AccessControl adata) {
 
     this.globalDenyMessageText = null;

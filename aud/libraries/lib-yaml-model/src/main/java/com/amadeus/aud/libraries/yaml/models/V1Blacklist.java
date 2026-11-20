@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Unified blacklist entry (FQDN or CIDR) */
+/// Unified blacklist entry (FQDN or CIDR)
 @Schema(description = "Unified blacklist entry (FQDN or CIDR)")
 @JsonPropertyOrder({V1Blacklist.JSON_PROPERTY_SPEC})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -83,9 +83,8 @@ public class V1Blacklist extends V1Base {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

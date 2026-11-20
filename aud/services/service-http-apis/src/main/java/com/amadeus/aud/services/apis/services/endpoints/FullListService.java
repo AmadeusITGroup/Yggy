@@ -48,9 +48,7 @@ public class FullListService extends BaseService {
   private static final String TARGET_TYPE = "targettype";
   private static final String ZONE_INSTANCE = "zoneinstance";
 
-  /**
-   * Object types that support SNOW offset/limit pagination via SNOWStartFilter+SNOWNumberFilter.
-   */
+  /// Object types that support SNOW offset/limit pagination via SNOWStartFilter+SNOWNumberFilter.
   private static final java.util.Set<String> SNOW_PAGINATED_TYPES =
       java.util.Set.of("service", "component");
 
@@ -70,7 +68,7 @@ public class FullListService extends BaseService {
     this.objectMapper.findAndRegisterModules();
   }
 
-  /** SDN Fulllist endpoint not aligned with python */
+  /// SDN Fulllist endpoint not aligned with python
   public Uni<Response> getFullListJavaFormat(String version, String objectType, UriInfo uriInfo) {
     return audService
         .getVersion(version)
@@ -115,7 +113,7 @@ public class FullListService extends BaseService {
             values));
   }
 
-  /** Fulllist endpoint aligned with python format */
+  /// Fulllist endpoint aligned with python format
   public Uni<Response> getFullListPythonFormat(String version, String objectType, UriInfo uriInfo) {
     return getFullListPythonFormat(version, objectType, uriInfo, null);
   }
@@ -128,9 +126,8 @@ public class FullListService extends BaseService {
     return audService
         .getVersion(version)
         .onItem()
-        .transformToUni(
-            (Version ver) ->
-                getFullListPythonFormatFiltered(ver, objectType, uriInfo, queryParams));
+        .transformToUni((Version ver) ->
+            getFullListPythonFormatFiltered(ver, objectType, uriInfo, queryParams));
   }
 
   public Uni<Response> getFullListPythonFormatFiltered(
@@ -492,8 +489,7 @@ public class FullListService extends BaseService {
     List<Map<String, Object>> enrichedList = new ArrayList<>();
 
     for (BomElement item : items) {
-      Map<String, Object> itemMap =
-          objectMapper.convertValue(item, new TypeReference<Map<String, Object>>() {});
+      Map<String, Object> itemMap = objectMapper.convertValue(item, new TypeReference<>() {});
 
       switch (lowerCase) {
         case TARGET_TYPE:

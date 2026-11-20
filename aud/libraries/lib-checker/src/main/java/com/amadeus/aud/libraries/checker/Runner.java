@@ -39,27 +39,23 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
-/**
- * Runner takes a list of checks, and runs them according to their types.
- *
- * <p>When {@code failFast} is enabled (the default), each layer is run only if no error is returned
- * by the previous layer. When {@code failFast} is disabled, subsequent layers continue to run even
- * if earlier layers encounter errors.
- *
- * <p>- FileChecks runs first, in parallel, on the provided file path (when checking local files).
- *
- * <p>- DomainChecks runs next, in parallel, on the provided domain data (when checking local
- * files).
- *
- * <p>- ModelsChecks runs next, in parallel, on the provided parsed models.
- *
- * <p>- BomChecks runs next, in parallel, on the provided BOM.
- *
- * <p>- OtherChecks runs in parallel, on the full data, including links/edges partitioned per
- * domain.
- *
- * <p>- GlobalChecks runs last, in parallel, on the full data, including full links/edges
- */
+/// Runner takes a list of checks, and runs them according to their types.
+///
+/// When `failFast` is enabled (the default), each layer is run only if no error is returned by the
+/// previous layer. When `failFast` is disabled, subsequent layers continue to run even if earlier
+/// layers encounter errors.
+///
+/// - FileChecks runs first, in parallel, on the provided file path (when checking local files).
+///
+/// - DomainChecks runs next, in parallel, on the provided domain data (when checking local files).
+///
+/// - ModelsChecks runs next, in parallel, on the provided parsed models.
+///
+/// - BomChecks runs next, in parallel, on the provided BOM.
+///
+/// - OtherChecks runs in parallel, on the full data, including links/edges partitioned per domain.
+///
+/// - GlobalChecks runs last, in parallel, on the full data, including full links/edges
 public final class Runner {
   private final Collection<CheckType> checks;
   private final Supplier<Instant> now;
@@ -350,7 +346,7 @@ public final class Runner {
     queue.put(List.of(Message.context(this.timingToMarkdownTable())));
   }
 
-  /** convert timings to a sorted Markdown table from slowest to fastest */
+  /// convert timings to a sorted Markdown table from slowest to fastest
   private String timingToMarkdownTable() {
     int keyLength = this.timings.keySet().stream().mapToInt(String::length).max().orElse(10);
 

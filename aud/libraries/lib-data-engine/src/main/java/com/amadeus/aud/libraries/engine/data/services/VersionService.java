@@ -9,8 +9,6 @@ import com.amadeus.aud.libraries.engine.data.repositories.core.AudRequirementsRe
 import com.amadeus.aud.libraries.engine.data.services.core.db.AccessControlService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.ApplicationIdService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.ApplicationPhaseService;
-import com.amadeus.aud.libraries.engine.data.services.core.db.BlackListedCIDRService;
-import com.amadeus.aud.libraries.engine.data.services.core.db.BlackListedURLService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.BlacklistService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.BlockedPortService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.ComponentInstanceService;
@@ -20,6 +18,7 @@ import com.amadeus.aud.libraries.engine.data.services.core.db.ConnectionApproval
 import com.amadeus.aud.libraries.engine.data.services.core.db.ConnectionPhaseService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.ConnectionService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.ContinentService;
+import com.amadeus.aud.libraries.engine.data.services.core.db.CustomResourceDefinitionService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.DependencyInstanceService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.DependencyService;
 import com.amadeus.aud.libraries.engine.data.services.core.db.FirewallGroupService;
@@ -78,8 +77,6 @@ public class VersionService implements VersionBuilder {
   private final ApplicationIdService applicationIdService;
   private final ApplicationPhaseService applicationPhaseService;
   private final BlacklistService blacklistService;
-  private final BlackListedURLService blackListedURLService;
-  private final BlackListedCIDRService blackListedCIDRService;
   private final BlockedPortService blockedPortService;
   private final ComponentInstanceService componentInstanceService;
   private final ComponentService componentService;
@@ -88,6 +85,7 @@ public class VersionService implements VersionBuilder {
   private final ConnectionPhaseService connectionPhaseService;
   private final ConnectionService connectionService;
   private final ContinentService continentService;
+  private final CustomResourceDefinitionService customResourceDefinitionService;
   private final DependencyInstanceService dependencyInstanceService;
   private final DependencyService dependencyService;
   private final FirewallGroupService firewallGroupService;
@@ -127,8 +125,6 @@ public class VersionService implements VersionBuilder {
       ApplicationPhaseService applicationPhaseService,
       BlockedPortService blockedPortService,
       BlacklistService blacklistService,
-      BlackListedURLService blackListedURLService,
-      BlackListedCIDRService blackListedCIDRService,
       ComponentInstanceService componentInstanceService,
       ComponentService componentService,
       ConnectionApprovalComponentSkipService connectionApprovalComponentSkipService,
@@ -136,6 +132,7 @@ public class VersionService implements VersionBuilder {
       ConnectionPhaseService connectionPhaseService,
       ConnectionService connectionService,
       ContinentService continentService,
+      CustomResourceDefinitionService customResourceDefinitionService,
       DependencyInstanceService dependencyInstanceService,
       DependencyService dependencyService,
       FirewallGroupService firewallGroupService,
@@ -172,8 +169,7 @@ public class VersionService implements VersionBuilder {
     this.applicationPhaseService = applicationPhaseService;
     this.blockedPortService = blockedPortService;
     this.blacklistService = blacklistService;
-    this.blackListedURLService = blackListedURLService;
-    this.blackListedCIDRService = blackListedCIDRService;
+    this.customResourceDefinitionService = customResourceDefinitionService;
     this.componentInstanceService = componentInstanceService;
     this.componentService = componentService;
     this.connectionApprovalComponentSkipService = connectionApprovalComponentSkipService;
@@ -227,14 +223,13 @@ public class VersionService implements VersionBuilder {
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
-        .transformToUni(
-            (Version currentVersion) -> {
-              if (currentVersion == null) {
-                return audVersionsService.checkNewVersion();
-              } else {
-                return audVersionsService.checkNewVersion(currentVersion.getVersionNumber());
-              }
-            });
+        .transformToUni((Version currentVersion) -> {
+          if (currentVersion == null) {
+            return audVersionsService.checkNewVersion();
+          } else {
+            return audVersionsService.checkNewVersion(currentVersion.getVersionNumber());
+          }
+        });
   }
 
   public Uni<Version> getVersion(String versionNumber) {
@@ -259,15 +254,14 @@ public class VersionService implements VersionBuilder {
       version.setAudDataRepository(overrideDataRepository);
       return initModels(version, false)
           .onItem()
-          .transform(
-              (Void ignored) -> {
-                String currentVersion = this.currentVersion.get();
-                if (currentVersion == null || key.compareTo(currentVersion) > 0) {
-                  this.currentVersion.set(key);
-                }
-                this.versionPostInit.run(version);
-                return version;
-              })
+          .transform((Void _) -> {
+            String currentVersion = this.currentVersion.get();
+            if (currentVersion == null || key.compareTo(currentVersion) > 0) {
+              this.currentVersion.set(key);
+            }
+            this.versionPostInit.run(version);
+            return version;
+          })
           .onFailure()
           .invoke((Throwable throwable) -> Log.errorf(throwable.getMessage()))
           .await()
@@ -279,49 +273,46 @@ public class VersionService implements VersionBuilder {
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
-        .transformToUni(
-            (AudRequirementsRepository requirementsRepository) -> {
-              version.setAudRequirementsRepository(requirementsRepository);
+        .transformToUni((AudRequirementsRepository requirementsRepository) -> {
+          version.setAudRequirementsRepository(requirementsRepository);
 
-              String requirementsVersion = requirementsRepository.getDataVersion();
+          String requirementsVersion = requirementsRepository.getDataVersion();
 
-              Log.infof(
-                  "AUD Requirements (%s) have been initialized in %s",
-                  requirementsVersion, Duration.between(audReqStartTime, Instant.now()));
+          Log.infof(
+              "AUD Requirements (%s) have been initialized in %s",
+              requirementsVersion, Duration.between(audReqStartTime, Instant.now()));
 
-              Temporal audDataStartTime = Instant.now();
-              return audDataService
-                  .initObjectsWithFallback(requirementsVersion)
-                  .onItem()
-                  .transformToUni(
-                      (AudDataRepository dataRepository) -> {
-                        version.setAudDataRepository(dataRepository);
+          Temporal audDataStartTime = Instant.now();
+          return audDataService
+              .initObjectsWithFallback(requirementsVersion)
+              .onItem()
+              .transformToUni((AudDataRepository dataRepository) -> {
+                version.setAudDataRepository(dataRepository);
 
-                        Log.infof(
-                            "AUD Data (%s) has been initialized in %s",
-                            requirementsVersion, Duration.between(audDataStartTime, Instant.now()));
+                Log.infof(
+                    "AUD Data (%s) has been initialized in %s",
+                    requirementsVersion, Duration.between(audDataStartTime, Instant.now()));
 
-                        Temporal audServicesStartTime = Instant.now();
-                        return initModels(version, true)
-                            .onItem()
-                            .transform(
-                                (Void ignored) -> {
-                                  Log.infof(
-                                      "All model services for version %s have been initialized in %s",
-                                      requirementsVersion,
-                                      Duration.between(audServicesStartTime, Instant.now()));
+                Temporal audServicesStartTime = Instant.now();
+                return initModels(version, true)
+                    .onItem()
+                    .transform((Void _) -> {
+                      Log.infof(
+                          "All model services for version %s have been initialized in %s",
+                          requirementsVersion,
+                          Duration.between(audServicesStartTime, Instant.now()));
 
-                                  String currentVersion = this.currentVersion.get();
-                                  if (currentVersion == null || key.compareTo(currentVersion) > 0) {
-                                    this.currentVersion.set(key);
-                                  }
-                                  this.versionPostInit.run(version);
-                                  return version;
-                                })
-                            .onFailure()
-                            .invoke((Throwable throwable) -> Log.errorf(throwable.getMessage()));
-                      });
-            })
+                      String currentVersion = this.currentVersion.get();
+                      if (currentVersion == null || key.compareTo(currentVersion) > 0) {
+                        this.currentVersion.set(key);
+                      }
+                      this.versionPostInit.run(version);
+                      return version;
+                    })
+                    .onFailure()
+                    .invoke((Throwable throwable) -> Log.errorf(throwable.getMessage()));
+              });
+        })
         .await()
         .indefinitely();
   }
@@ -331,11 +322,10 @@ public class VersionService implements VersionBuilder {
     return versionPreInitHook
         .run(version, associateWithRequirement)
         .onItem()
-        .transformToUni(
-            (Void ignored) -> {
-              initBomVersion(version);
-              return Uni.createFrom().voidItem();
-            });
+        .transformToUni((Void _) -> {
+          initBomVersion(version);
+          return Uni.createFrom().voidItem();
+        });
   }
 
   public void initBomVersion(Version version) {
@@ -349,51 +339,45 @@ public class VersionService implements VersionBuilder {
 
     CompletableFuture<Void> futureRoles = managedExecutor.runAsync(() -> roleService.init(version));
 
+    CompletableFuture<Void> futureCustomResourceDefinitions =
+        managedExecutor.runAsync(() -> customResourceDefinitionService.init(version));
+
     CompletableFuture<Void> futureBlockedPorts =
         managedExecutor.runAsync(() -> blockedPortService.init(version));
     CompletableFuture<Void> futureBlacklists =
         managedExecutor.runAsync(() -> blacklistService.init(version));
-    CompletableFuture<Void> futureBlackListedURLs =
-        managedExecutor.runAsync(() -> blackListedURLService.init(version));
-    CompletableFuture<Void> futureBlackListedCIDRs =
-        managedExecutor.runAsync(() -> blackListedCIDRService.init(version));
     CompletableFuture<Void> futureLandingZoneFunctionalTypes =
         managedExecutor.runAsync(() -> landingZoneFunctionalTypeService.init(version));
     CompletableFuture<Void> futureMacroPhase =
-        managedExecutor.runAsync(
-            () -> {
-              futureLandingZoneFunctionalTypes.join();
-              macroPhaseService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureLandingZoneFunctionalTypes.join();
+          macroPhaseService.init(version);
+        });
 
     CompletableFuture<Void> futureApplicationPhases =
-        managedExecutor.runAsync(
-            () -> {
-              futureMacroPhase.join();
-              applicationPhaseService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureMacroPhase.join();
+          applicationPhaseService.init(version);
+        });
 
     CompletableFuture<Void> futureSubnetTypes =
         managedExecutor.runAsync(() -> subnetTypeService.init(version));
     CompletableFuture<Void> futureProviders =
-        managedExecutor.runAsync(
-            () -> {
-              futureLandingZoneFunctionalTypes.join();
-              providerService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureLandingZoneFunctionalTypes.join();
+          providerService.init(version);
+        });
     CompletableFuture<Void> futureContinents =
-        managedExecutor.runAsync(
-            () -> {
-              futureLandingZoneFunctionalTypes.join();
-              continentService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureLandingZoneFunctionalTypes.join();
+          continentService.init(version);
+        });
 
     CompletableFuture<Void> futureRegions =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureProviders, futureContinents).join();
-              regionService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureProviders, futureContinents).join();
+          regionService.init(version);
+        });
 
     CompletableFuture<Void> futureNamespaces =
         managedExecutor.runAsync(() -> namespaceService.init(version));
@@ -403,27 +387,25 @@ public class VersionService implements VersionBuilder {
         managedExecutor.runAsync(() -> targetTypeService.init(version));
 
     CompletableFuture<Void> futureTargets =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(
-                      futureLandingZoneFunctionalTypes,
-                      futureProviders,
-                      futureTargetTypes,
-                      futureMacroPhase,
-                      futureContinents)
-                  .join();
-              targetService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(
+                  futureLandingZoneFunctionalTypes,
+                  futureProviders,
+                  futureTargetTypes,
+                  futureMacroPhase,
+                  futureContinents)
+              .join();
+          targetService.init(version);
+        });
 
     CompletableFuture<Void> futureFirewallVendors =
         managedExecutor.runAsync(() -> firewallVendorService.init(version));
 
     CompletableFuture<Void> futureFirewallGroups =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureFirewallVendors, futureTargets).join();
-              firewallGroupService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureFirewallVendors, futureTargets).join();
+          firewallGroupService.init(version);
+        });
 
     CompletableFuture<Void> futureLandingZoneTypes =
         managedExecutor.runAsync(() -> landingZoneTypeService.init(version));
@@ -431,53 +413,47 @@ public class VersionService implements VersionBuilder {
         managedExecutor.runAsync(() -> zoneTypeService.init(version));
 
     CompletableFuture<Void> futureConnectionPhases =
-        managedExecutor.runAsync(
-            () -> {
-              futureMacroPhase.join();
-              connectionPhaseService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureMacroPhase.join();
+          connectionPhaseService.init(version);
+        });
 
     CompletableFuture<Void> futureConnections =
-        managedExecutor.runAsync(
-            () -> {
-              futureZoneTypes.join();
-              connectionService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureZoneTypes.join();
+          connectionService.init(version);
+        });
 
     CompletableFuture<Void> futureApplicationIds =
         managedExecutor.runAsync(() -> applicationIdService.init(version));
 
     CompletableFuture<Void> futureLandingZones =
-        managedExecutor.runAsync(
-            () -> {
-              // We need to wait for all the processes that create items in
-              // LandingZoneFunctionalTypesRepository
-              CompletableFuture.allOf(
-                      futureTargets,
-                      futureRegions,
-                      futureContinents,
-                      futureLandingZoneTypes,
-                      futureMacroPhase,
-                      futureLandingZoneFunctionalTypes)
-                  .join();
-              landingZoneService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          // We need to wait for all the processes that create items in
+          // LandingZoneFunctionalTypesRepository
+          CompletableFuture.allOf(
+                  futureTargets,
+                  futureRegions,
+                  futureContinents,
+                  futureLandingZoneTypes,
+                  futureMacroPhase,
+                  futureLandingZoneFunctionalTypes)
+              .join();
+          landingZoneService.init(version);
+        });
 
     CompletableFuture<Void> futureZoneInstances =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureLandingZones, futureZoneTypes, futureFirewallGroups)
-                  .join();
-              zoneInstanceService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureLandingZones, futureZoneTypes, futureFirewallGroups).join();
+          zoneInstanceService.init(version);
+        });
 
     CompletableFuture<Void> futureSubnetInstances =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureLandingZones, futureSubnetTypes, futureZoneInstances)
-                  .join();
-              subnetInstanceService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureLandingZones, futureSubnetTypes, futureZoneInstances)
+              .join();
+          subnetInstanceService.init(version);
+        });
 
     CompletableFuture<Void> futureComponents =
         managedExecutor.runAsync(() -> componentService.init(version));
@@ -493,120 +469,104 @@ public class VersionService implements VersionBuilder {
         managedExecutor.runAsync(() -> connectionApprovalScopeSkipService.init(version));
 
     CompletableFuture<Void> futureServices =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureApplicationIds, futureBlockedPorts, futureComponents)
-                  .join();
-              serviceService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureApplicationIds, futureBlockedPorts, futureComponents)
+              .join();
+          serviceService.init(version);
+        });
 
     CompletableFuture<Void> futureConnectionApprovals =
-        managedExecutor.runAsync(
-            () ->
-                CompletableFuture.allOf(
-                        futureConnectionPhases, futureConnections, futureServices, futureComponents)
-                    .join());
+        managedExecutor.runAsync(() ->
+            CompletableFuture.allOf(
+                    futureConnectionPhases, futureConnections, futureServices, futureComponents)
+                .join());
 
     CompletableFuture<Void> futureDependencies =
-        managedExecutor.runAsync(
-            () -> {
-              futureComponents.join();
-              dependencyService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureComponents.join();
+          dependencyService.init(version);
+        });
 
     CompletableFuture<Void> futureComponentInstances =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(
-                      futureLandingZones,
-                      futureComponents,
-                      futureApplicationPhases,
-                      futureServiceTags,
-                      futureZoneTypes,
-                      futureSubnetInstances,
-                      futureZoneInstances,
-                      futureNamespaces)
-                  .join();
-              componentInstanceService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(
+                  futureLandingZones,
+                  futureComponents,
+                  futureApplicationPhases,
+                  futureServiceTags,
+                  futureZoneTypes,
+                  futureSubnetInstances,
+                  futureZoneInstances,
+                  futureNamespaces)
+              .join();
+          componentInstanceService.init(version);
+        });
 
     CompletableFuture<Void> futureIPAddressInstances =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureLandingZones, futureComponentInstances).join();
-              ipAddressInstanceService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureLandingZones, futureComponentInstances).join();
+          ipAddressInstanceService.init(version);
+        });
 
     CompletableFuture<Void> futureDependencyInstances =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(
-                      futureLandingZones,
-                      futureComponentInstances,
-                      futureDependencies,
-                      futureServices)
-                  .join();
-              dependencyInstanceService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(
+                  futureLandingZones, futureComponentInstances, futureDependencies, futureServices)
+              .join();
+          dependencyInstanceService.init(version);
+        });
 
     futureServices.join();
 
     CompletableFuture<Void> futureOutboundSNATs =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(
-                      futureMacroPhase,
-                      futureContinents,
-                      futureZoneTypes,
-                      futureComponents,
-                      futureComponentInstances)
-                  .join();
-              outboundSNATService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(
+                  futureMacroPhase,
+                  futureContinents,
+                  futureZoneTypes,
+                  futureComponents,
+                  futureComponentInstances)
+              .join();
+          outboundSNATService.init(version);
+        });
 
     CompletableFuture<Void> futureComponentInstancesInternals =
-        managedExecutor.runAsync(
-            () -> {
-              futureIPAddressInstances.join();
-              componentInstanceService.initInternals(version);
-            });
+        managedExecutor.runAsync(() -> {
+          futureIPAddressInstances.join();
+          componentInstanceService.initInternals(version);
+        });
 
     CompletableFuture<Void> futureLandingZoneInstanceInternals =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureLandingZones, futureSubnetInstances).join();
-              landingZoneService.initInternals(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureLandingZones, futureSubnetInstances).join();
+          landingZoneService.initInternals(version);
+        });
 
     CompletableFuture<Void> futureTargetServiceInternals =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureTargets, futureLandingZoneInstanceInternals).join();
-              targetService.initInternals(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureTargets, futureLandingZoneInstanceInternals).join();
+          targetService.initInternals(version);
+        });
 
     CompletableFuture<Void> futureZoneInstanceInternals =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureZoneInstances, futureSubnetInstances).join();
-              zoneInstanceService.initInternals(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureZoneInstances, futureSubnetInstances).join();
+          zoneInstanceService.initInternals(version);
+        });
 
     CompletableFuture<Void> futureAccessControls =
-        managedExecutor.runAsync(
-            () -> {
-              CompletableFuture.allOf(futureComponents, futureDependencies).join();
-              accessControlService.init(version);
-            });
+        managedExecutor.runAsync(() -> {
+          CompletableFuture.allOf(futureComponents, futureDependencies).join();
+          accessControlService.init(version);
+        });
 
     CompletableFuture.allOf(
             futureScopeReleaseNotes,
             futureScopeVersionMappings,
             futureRoles,
+            futureCustomResourceDefinitions,
             futureBlockedPorts,
             futureBlacklists,
-            futureBlackListedURLs,
-            futureBlackListedCIDRs,
             futureApplicationPhases,
             futureSubnetTypes,
             futureNamespaces,

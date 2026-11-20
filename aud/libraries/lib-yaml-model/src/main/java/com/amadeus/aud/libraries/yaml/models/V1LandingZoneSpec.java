@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1LandingZoneSpec */
+/// V1LandingZoneSpec
 @JsonPropertyOrder({
   V1LandingZoneSpec.JSON_PROPERTY_TARGET,
   V1LandingZoneSpec.JSON_PROPERTY_REGION,
@@ -46,11 +46,9 @@ public class V1LandingZoneSpec {
     return this;
   }
 
-  /**
-   * Name of target
-   *
-   * @return target
-   */
+  /// Name of target
+  ///
+  /// @return target
   @NotNull
   @Schema(required = true, description = "Name of target")
   @JsonProperty(value = JSON_PROPERTY_TARGET, required = true)
@@ -70,11 +68,9 @@ public class V1LandingZoneSpec {
     return this;
   }
 
-  /**
-   * Name of the region
-   *
-   * @return region
-   */
+  /// Name of the region
+  ///
+  /// @return region
   @NotNull
   @Schema(required = true, description = "Name of the region")
   @JsonProperty(value = JSON_PROPERTY_REGION, required = true)
@@ -94,11 +90,9 @@ public class V1LandingZoneSpec {
     return this;
   }
 
-  /**
-   * Name of the macrophase
-   *
-   * @return macrophase
-   */
+  /// Name of the macrophase
+  ///
+  /// @return macrophase
   @Schema(description = "Name of the macrophase")
   @JsonProperty(value = JSON_PROPERTY_MACROPHASE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -125,11 +119,9 @@ public class V1LandingZoneSpec {
     return this;
   }
 
-  /**
-   * List of vnet
-   *
-   * @return cidrs
-   */
+  /// List of vnet
+  ///
+  /// @return cidrs
   @NotNull
   @Schema(required = true, description = "List of vnet")
   @JsonProperty(value = JSON_PROPERTY_CIDRS, required = true)
@@ -149,11 +141,9 @@ public class V1LandingZoneSpec {
     return this;
   }
 
-  /**
-   * Type of the Landing Zone
-   *
-   * @return landingzonetype
-   */
+  /// Type of the Landing Zone
+  ///
+  /// @return landingzonetype
   @NotNull
   @Schema(required = true, description = "Type of the Landing Zone")
   @JsonProperty(value = JSON_PROPERTY_LANDINGZONETYPE, required = true)
@@ -181,11 +171,9 @@ public class V1LandingZoneSpec {
     return this;
   }
 
-  /**
-   * Functional types of the Landing Zone
-   *
-   * @return functionaltypes
-   */
+  /// Functional types of the Landing Zone
+  ///
+  /// @return functionaltypes
   @Schema(description = "Functional types of the Landing Zone")
   @JsonProperty(value = JSON_PROPERTY_FUNCTIONALTYPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -199,7 +187,7 @@ public class V1LandingZoneSpec {
     this.functionaltypes = functionaltypes;
   }
 
-  /** Return true if this v1.LandingZoneSpec object is equal to o. */
+  /// Return true if this v1.LandingZoneSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -236,9 +224,8 @@ public class V1LandingZoneSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

@@ -3,7 +3,7 @@ package com.amadeus.aud.libraries.checker.models;
 import static com.amadeus.aud.libraries.models.parsing.YamlService.LOCATION_LABEL;
 
 import com.amadeus.aud.libraries.checker.config.SpecificError;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import jakarta.annotation.Nullable;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -52,7 +52,8 @@ public record Message(
     return Message.error(code, message, null, null, links);
   }
 
-  public static Message errorWithDetails(CharSequence code, CharSequence message, V1Base element) {
+  public static Message errorWithDetails(
+      CharSequence code, CharSequence message, BaseResource<?> element) {
     Details details =
         new Details(
             element.getMetadata().getScope(), element.getKind(), element.getMetadata().getName());
@@ -61,7 +62,7 @@ public record Message(
     if (labels != null && labels.get(LOCATION_LABEL) != null) {
       try {
         links.add(new URIBuilder().setScheme("file").setPath(labels.get(LOCATION_LABEL)).build());
-      } catch (URISyntaxException e) {
+      } catch (URISyntaxException _) {
         // unreachable
       }
     }
@@ -82,7 +83,7 @@ public record Message(
   }
 
   public static Message warningWithDetails(
-      CharSequence code, CharSequence message, V1Base element) {
+      CharSequence code, CharSequence message, BaseResource<?> element) {
     Details details =
         new Details(
             element.getMetadata().getScope(), element.getKind(), element.getMetadata().getName());
@@ -91,7 +92,7 @@ public record Message(
     if (labels != null && labels.get(LOCATION_LABEL) != null) {
       try {
         links.add(new URIBuilder().setScheme("file").setPath(labels.get(LOCATION_LABEL)).build());
-      } catch (URISyntaxException e) {
+      } catch (URISyntaxException _) {
         // unreachable
       }
     }
@@ -111,7 +112,8 @@ public record Message(
     return Message.info(code, message, null, null, links);
   }
 
-  public static Message infoWithDetails(CharSequence code, CharSequence message, V1Base element) {
+  public static Message infoWithDetails(
+      CharSequence code, CharSequence message, BaseResource<?> element) {
     Details details =
         new Details(
             element.getMetadata().getScope(), element.getKind(), element.getMetadata().getName());
@@ -120,7 +122,7 @@ public record Message(
     if (labels != null && labels.get(LOCATION_LABEL) != null) {
       try {
         links.add(new URIBuilder().setScheme("file").setPath(labels.get(LOCATION_LABEL)).build());
-      } catch (URISyntaxException e) {
+      } catch (URISyntaxException _) {
         // unreachable
       }
     }

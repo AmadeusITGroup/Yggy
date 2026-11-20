@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Api providing all routing */
+/// Api providing all routing
 @Schema(description = "Api providing all routing")
 @JsonPropertyOrder({Routing.JSON_PROPERTY_ROUTES})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -33,11 +33,9 @@ public class Routing extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get routes
-   *
-   * @return routes
-   */
+  /// Get routes
+  ///
+  /// @return routes
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_ROUTES, required = true)
@@ -76,7 +74,7 @@ public class Routing extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this Routing object is equal to o. */
+  /// Return true if this Routing object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -104,9 +102,8 @@ public class Routing extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

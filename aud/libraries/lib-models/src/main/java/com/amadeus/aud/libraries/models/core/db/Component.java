@@ -16,6 +16,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Transient;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -95,6 +96,11 @@ public class Component extends AbstractBase<V1Component> implements WithDeprecat
   @Override
   public @Nullable String getDeprecatedMessage() {
     return getData().getSpec().getDeprecatedMessage();
+  }
+
+  @Override
+  public @Nullable LocalDate getDeprecationBlockingFrom() {
+    return getData().getSpec().getDeprecationBlockingFrom();
   }
 
   public @Nullable Map<String, Object> getAccessControl() {

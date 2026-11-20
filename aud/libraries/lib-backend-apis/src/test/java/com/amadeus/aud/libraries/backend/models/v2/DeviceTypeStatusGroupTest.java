@@ -40,7 +40,7 @@ class DeviceTypeStatusGroupTest {
 
     assertThat(group.deviceType()).isEqualTo("type1");
     assertThat(group.versions()).hasSize(1);
-    assertThat(group.versions().get(0).audVersion()).isEqualTo("v1");
-    assertThat(group.versions().get(0).deviceNames()).containsExactly("d1");
+    assertThat(group.versions().getFirst().audVersion()).isEqualTo("v1");
+    assertThat(group.versions().getFirst().deviceNames()).containsExactly("d1");
   }
 }

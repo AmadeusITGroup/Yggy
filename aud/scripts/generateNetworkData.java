@@ -22,7 +22,7 @@ import java.util.stream.Stream;
 ///
 /// The directory must contain a `Scope/` directory of YAML descriptors plus one directory per
 /// scope. The four aggregated files documented in `aud/README.md` are written to
-/// `<data-directory>/network-data`.
+/// `<data-directory>/network-data/1.0.1`.
 ///
 /// The argument is required: no fixture data set ships with this repository, so there is nothing
 /// sensible to default to.
@@ -52,7 +52,7 @@ void main(String[] args) {
 
 void generateNetworkData(Path dataDirectory) throws IOException {
   Path scopeDirectory = dataDirectory.resolve("Scope");
-  Path outputDirectory = dataDirectory.resolve("network-data");
+  Path outputDirectory = dataDirectory.resolve("network-data/1.0.1");
 
   requireDirectory(dataDirectory, "data directory not found");
   requireDirectory(scopeDirectory, "Scope directory not found");

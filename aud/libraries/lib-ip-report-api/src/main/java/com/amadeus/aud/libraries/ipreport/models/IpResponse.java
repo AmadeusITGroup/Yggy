@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** Ip Report Response */
+/// Ip Report Response
 @JsonPropertyOrder({
   IpResponse.JSON_PROPERTY_URL,
   IpResponse.JSON_PROPERTY_URL_VERSION,
@@ -54,11 +54,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get url
-   *
-   * @return url
-   */
+  /// Get url
+  ///
+  /// @return url
   @JsonProperty(value = JSON_PROPERTY_URL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable String getUrl() {
@@ -76,11 +74,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get urlVersion
-   *
-   * @return urlVersion
-   */
+  /// Get urlVersion
+  ///
+  /// @return urlVersion
   @JsonProperty(value = JSON_PROPERTY_URL_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable String getUrlVersion() {
@@ -98,11 +94,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get version
-   *
-   * @return version
-   */
+  /// Get version
+  ///
+  /// @return version
   @JsonProperty(value = JSON_PROPERTY_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable String getVersion() {
@@ -120,11 +114,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get apiVersion
-   *
-   * @return apiVersion
-   */
+  /// Get apiVersion
+  ///
+  /// @return apiVersion
   @JsonProperty(value = JSON_PROPERTY_API_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable String getApiVersion() {
@@ -150,11 +142,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get subnets
-   *
-   * @return subnets
-   */
+  /// Get subnets
+  ///
+  /// @return subnets
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_SUBNETS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -181,11 +171,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get cidrs
-   *
-   * @return cidrs
-   */
+  /// Get cidrs
+  ///
+  /// @return cidrs
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_CIDRS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -212,11 +200,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get ips
-   *
-   * @return ips
-   */
+  /// Get ips
+  ///
+  /// @return ips
   @NotNull
   @JsonProperty(value = JSON_PROPERTY_IPS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -243,11 +229,9 @@ public class IpResponse {
     return this;
   }
 
-  /**
-   * Get errors
-   *
-   * @return errors
-   */
+  /// Get errors
+  ///
+  /// @return errors
   @JsonProperty(value = JSON_PROPERTY_ERRORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable List<String> getErrors() {
@@ -260,7 +244,7 @@ public class IpResponse {
     this.errors = errors;
   }
 
-  /** Return true if this IpResponse object is equal to o. */
+  /// Return true if this IpResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -301,9 +285,8 @@ public class IpResponse {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

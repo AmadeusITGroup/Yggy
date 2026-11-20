@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Subnet */
+/// Subnet
 @JsonPropertyOrder({
   Subnet.JSON_PROPERTY_NAME,
   Subnet.JSON_PROPERTY_SUBNET_TYPE,
@@ -59,11 +59,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -83,11 +81,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get subnetType
-   *
-   * @return subnetType
-   */
+  /// Get subnetType
+  ///
+  /// @return subnetType
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_SUBNET_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -106,11 +102,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get associatedNSG
-   *
-   * @return associatedNSG
-   */
+  /// Get associatedNSG
+  ///
+  /// @return associatedNSG
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_ASSOCIATED_N_S_G)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -129,11 +123,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get cidr
-   *
-   * @return cidr
-   */
+  /// Get cidr
+  ///
+  /// @return cidr
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_CIDR, required = true)
@@ -153,11 +145,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get zoneType
-   *
-   * @return zoneType
-   */
+  /// Get zoneType
+  ///
+  /// @return zoneType
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_ZONE_TYPE, required = true)
@@ -177,11 +167,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get zoneName
-   *
-   * @return zoneName
-   */
+  /// Get zoneName
+  ///
+  /// @return zoneName
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_ZONE_NAME, required = true)
@@ -201,11 +189,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * The name of the landing zone
-   *
-   * @return landingZone
-   */
+  /// The name of the landing zone
+  ///
+  /// @return landingZone
   @Schema(description = "The name of the landing zone")
   @JsonProperty(value = JSON_PROPERTY_LANDING_ZONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -224,11 +210,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get providerSpecific
-   *
-   * @return providerSpecific
-   */
+  /// Get providerSpecific
+  ///
+  /// @return providerSpecific
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_PROVIDER_SPECIFIC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -255,11 +239,9 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get tags
-   *
-   * @return tags
-   */
+  /// Get tags
+  ///
+  /// @return tags
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_TAGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -279,7 +261,7 @@ public class Subnet extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this Subnet object is equal to o. */
+  /// Return true if this Subnet object is equal to o.
   @Override
   public boolean equals(@jakarta.annotation.Nullable Object o) {
     if (this == o) {
@@ -334,9 +316,8 @@ public class Subnet extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

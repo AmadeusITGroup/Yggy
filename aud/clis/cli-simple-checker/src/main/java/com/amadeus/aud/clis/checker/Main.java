@@ -113,6 +113,12 @@ public class Main implements Runnable {
       Log.infof("Keeping only check with name: %s", this.checkName);
       this.checks.removeIf(check -> !check.getClass().getSimpleName().equals(this.checkName));
     }
+
+    if (this.checks.isEmpty()) {
+      Log.info("No checks to run");
+      return;
+    }
+
     Log.info("Number of checks: " + this.checks.size());
     Runner runner =
         new Runner.RunnerBuilder()

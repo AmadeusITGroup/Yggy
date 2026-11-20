@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** this has to do with the workload owner of the specific subnet e.g Oracle, SQL or Kafka. */
+/// this has to do with the workload owner of the specific subnet e.g Oracle, SQL or Kafka.
 @Schema(
     description =
         "this has to do with the workload owner of the specific subnet e.g Oracle, SQL or Kafka.")
@@ -32,7 +32,7 @@ public class V1SubnetType extends V1Base {
     return this;
   }
 
-  /** Return true if this v1.SubnetType object is equal to o. */
+  /// Return true if this v1.SubnetType object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -58,9 +58,8 @@ public class V1SubnetType extends V1Base {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

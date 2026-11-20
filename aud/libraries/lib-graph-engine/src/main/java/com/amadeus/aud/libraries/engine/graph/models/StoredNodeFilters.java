@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** Stateless utility methods for filtering, paginating, and converting {@link StoredNode}s. */
+/// Stateless utility methods for filtering, paginating, and converting [StoredNode]s.
 public final class StoredNodeFilters {
   private StoredNodeFilters() {}
 

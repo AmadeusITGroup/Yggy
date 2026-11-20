@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ZoneType specification */
+/// ZoneType specification
 @Schema(description = "ZoneType specification")
 @JsonPropertyOrder({
   V1ZoneTypeSpec.JSON_PROPERTY_IS_TECHNICAL,
@@ -33,11 +33,9 @@ public class V1ZoneTypeSpec {
     return this;
   }
 
-  /**
-   * is this part of control or data plane?
-   *
-   * @return isTechnical
-   */
+  /// is this part of control or data plane?
+  ///
+  /// @return isTechnical
   @NotNull
   @Schema(required = true, description = "is this part of control or data plane?")
   @JsonProperty(value = JSON_PROPERTY_IS_TECHNICAL, required = true)
@@ -57,11 +55,9 @@ public class V1ZoneTypeSpec {
     return this;
   }
 
-  /**
-   * is this used for ACS?
-   *
-   * @return isPaas
-   */
+  /// is this used for ACS?
+  ///
+  /// @return isPaas
   @Schema(description = "is this used for ACS?")
   @JsonProperty(value = JSON_PROPERTY_IS_PAAS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -80,11 +76,9 @@ public class V1ZoneTypeSpec {
     return this;
   }
 
-  /**
-   * does it contain an actual Amadeus workload?
-   *
-   * @return isReal
-   */
+  /// does it contain an actual Amadeus workload?
+  ///
+  /// @return isReal
   @Schema(description = "does it contain an actual Amadeus workload?")
   @JsonProperty(value = JSON_PROPERTY_IS_REAL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -98,7 +92,7 @@ public class V1ZoneTypeSpec {
     this.isReal = isReal;
   }
 
-  /** Return true if this v1.ZoneTypeSpec object is equal to o. */
+  /// Return true if this v1.ZoneTypeSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -129,9 +123,8 @@ public class V1ZoneTypeSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

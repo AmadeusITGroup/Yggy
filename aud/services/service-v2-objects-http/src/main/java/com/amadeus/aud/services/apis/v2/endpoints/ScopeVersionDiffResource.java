@@ -83,11 +83,11 @@ public class ScopeVersionDiffResource {
                     schema = @Schema(implementation = Error.class),
                     example =
                         """
-          {
-              "code": 400,
-              "message": "oldVersion query parameter is required"
-          }
-          """)),
+                        {
+                            "code": 400,
+                            "message": "oldVersion query parameter is required"
+                        }
+                        """)),
         @APIResponse(responseCode = "401", ref = "#/components/responses/UnauthorizedError"),
         @APIResponse(responseCode = "403", ref = "#/components/responses/ForbiddenError"),
         @APIResponse(responseCode = "404", ref = "#/components/responses/NotFoundError"),
@@ -128,30 +128,27 @@ public class ScopeVersionDiffResource {
     return this.audVersionService
         .listAllVersions()
         .onItem()
-        .transformToUni(
-            (List<SingleVersion> availableVersions) -> {
-              if (availableVersions.isEmpty()) {
-                throw new ServiceUnavailableException("No versions available");
-              }
+        .transformToUni((List<SingleVersion> availableVersions) -> {
+          if (availableVersions.isEmpty()) {
+            throw new ServiceUnavailableException("No versions available");
+          }
 
-              String latestVersionId = availableVersions.getLast().version();
+          String latestVersionId = availableVersions.getLast().version();
 
-              validateVersionExists(oldVersionId, "oldVersion", availableVersions, latestVersionId);
-              validateVersionExists(newVersionId, "newVersion", availableVersions, latestVersionId);
+          validateVersionExists(oldVersionId, "oldVersion", availableVersions, latestVersionId);
+          validateVersionExists(newVersionId, "newVersion", availableVersions, latestVersionId);
 
-              return this.audService
-                  .getVersion(oldVersionId)
-                  .onItem()
-                  .transformToUni(
-                      (Version oldVersion) ->
-                          this.audService
-                              .getVersion(newVersionId)
-                              .onItem()
-                              .transformToUni(
-                                  (Version newVersion) ->
-                                      this.scopeVersionDiffService.getScopeVersionDiffResponse(
-                                          oldVersion, newVersion, pageNum, pageSize)));
-            })
+          return this.audService
+              .getVersion(oldVersionId)
+              .onItem()
+              .transformToUni((Version oldVersion) ->
+                  this.audService
+                      .getVersion(newVersionId)
+                      .onItem()
+                      .transformToUni((Version newVersion) ->
+                          this.scopeVersionDiffService.getScopeVersionDiffResponse(
+                              oldVersion, newVersion, pageNum, pageSize)));
+        })
         .onItem()
         .transform(response -> jakarta.ws.rs.core.Response.ok(response).build());
   }

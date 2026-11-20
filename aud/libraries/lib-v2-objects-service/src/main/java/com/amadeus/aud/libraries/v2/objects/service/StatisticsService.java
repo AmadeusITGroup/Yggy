@@ -21,7 +21,6 @@ import com.amadeus.aud.libraries.yaml.models.Statistics;
 import com.amadeus.aud.libraries.yaml.models.StatisticsObject;
 import com.amadeus.aud.libraries.yaml.models.StatisticsObjects;
 import com.amadeus.aud.libraries.yaml.models.StatisticsScope;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.quarkus.cache.CacheResult;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.infrastructure.Infrastructure;
@@ -67,40 +66,47 @@ public class StatisticsService {
   public Uni<com.amadeus.aud.libraries.backend.models.v2.Response<StatisticsScope>>
       getStatisticsForScope(Version version, String scope) {
     return Uni.createFrom()
-        .<com.amadeus.aud.libraries.backend.models.v2.Response<StatisticsScope>>item(
-            Unchecked.supplier(
-                () -> {
-                  StatisticsContext ctx = buildStatisticsContext(version);
-                  StatisticsScope statisticsScope = findStatisticsByScope(ctx, scope);
+        .item(
+            Unchecked.supplier(() -> {
+              StatisticsContext ctx = buildStatisticsContext(version);
+              StatisticsScope statisticsScope = findStatisticsByScope(ctx, scope);
 
-                  if (statisticsScope == null) {
-                    throw new NotFoundException("Scope not found: " + scope);
-                  }
+              if (statisticsScope == null) {
+                throw new NotFoundException("Scope not found: " + scope);
+              }
 
-                  return new com.amadeus.aud.libraries.backend.models.v2.Response<>(
-                      statisticsScope, null);
-                }))
+              statisticsScope.setDependencyInstanceLinkCounts(
+                  graphEngineService
+                      .getDependencyInstanceLinkCounts(
+                          version.getVersionNumber(), statisticsScope.getScope())
+                      .await()
+                      .indefinitely());
+
+              return new com.amadeus.aud.libraries.backend.models.v2.Response<>(
+                  statisticsScope, null);
+            }))
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultExecutor());
   }
 
-  private StatisticsScope findStatisticsByScope(StatisticsContext ctx, String scope) {
-    return getStatisticsPerScope(
+  private @Nullable StatisticsScope findStatisticsByScope(StatisticsContext ctx, String scope) {
+    for (StatisticsScope statistics :
+        getStatisticsPerScope(
             ctx.depRepo(),
             ctx.depInstanceRepo(),
             ctx.compRepo(),
             ctx.compInstanceRepo(),
             ctx.serviceRepo(),
-            ctx.edgeStats())
-        .stream()
-        .filter(s -> s.getScope().equalsIgnoreCase(scope))
-        .findFirst()
-        .orElse(null);
+            ctx.edgeStats())) {
+      if (statistics.getScope().equalsIgnoreCase(scope)) {
+        return statistics;
+      }
+    }
+    return null;
   }
 
   private Statistics getStatisticsResponse(
-      Version version, String requestUri, String versionedRequestUri)
-      throws JsonProcessingException {
+      Version version, String requestUri, String versionedRequestUri) {
     String versionNumber = version.getVersionNumber();
     StatisticsContext ctx = buildStatisticsContext(version);
 
@@ -192,6 +198,12 @@ public class StatisticsService {
 
     Map<String, Integer> scopeNbNode = edgeStats.scopeNbNode();
     Set<String> scopes = new HashSet<>(scopeNbNode.keySet());
+    scopes.addAll(edgeStats.scopeNbLink().keySet());
+    scopes.addAll(scopeNbDependency.keySet());
+    scopes.addAll(scopeNbDependencyInstance.keySet());
+    scopes.addAll(scopeNbComponent.keySet());
+    scopes.addAll(scopeNbComponentInstance.keySet());
+    scopes.addAll(scopeNbService.keySet());
     List<StatisticsScope> output = new ArrayList<>();
 
     for (String scope : scopes) {

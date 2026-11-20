@@ -55,40 +55,39 @@ public class GraphService extends BaseService {
         .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
         .transform(
-            Unchecked.function(
-                (Version versionObj) -> {
-                  if (versionObj == null) {
-                    if (version == null) {
-                      Log.error("No latest version found.");
-                      throw new InternalServerErrorException("No latest version found.");
-                    } else {
-                      Log.infof("Version %s not found.", version);
-                      throw new NotFoundException("Version not found: " + version);
-                    }
-                  }
+            Unchecked.function((Version versionObj) -> {
+              if (versionObj == null) {
+                if (version == null) {
+                  Log.error("No latest version found.");
+                  throw new InternalServerErrorException("No latest version found.");
+                } else {
+                  Log.infof("Version %s not found.", version);
+                  throw new NotFoundException("Version not found: " + version);
+                }
+              }
 
-                  String versionNumber = versionObj.getVersionNumber();
+              String versionNumber = versionObj.getVersionNumber();
 
-                  List<Edge> edges =
-                      graphEngineService.getAllEdgesByNodeIds(versionNumber, List.of(), List.of());
+              List<Edge> edges =
+                  graphEngineService.getAllEdgesByNodeIds(versionNumber, List.of(), List.of());
 
-                  Set<String> nodeIds = new LinkedHashSet<>();
-                  List<String> edgeNames = new ArrayList<>();
-                  for (Edge edge : edges) {
-                    nodeIds.add(edge.getSourceNodeId());
-                    nodeIds.add(edge.getTargetNodeId());
-                    edgeNames.add(edge.getName());
-                  }
+              Set<String> nodeIds = new LinkedHashSet<>();
+              List<String> edgeNames = new ArrayList<>();
+              for (Edge edge : edges) {
+                nodeIds.add(edge.getSourceNodeId());
+                nodeIds.add(edge.getTargetNodeId());
+                edgeNames.add(edge.getName());
+              }
 
-                  return Response.ok(
-                          new GraphResponse(
-                              UrlUtils.getUrl(uriInfo),
-                              UrlUtils.getVersionedUrl(uriInfo, versionNumber),
-                              versionNumber,
-                              audApiConfig.version(),
-                              new ArrayList<>(nodeIds),
-                              edgeNames))
-                      .build();
-                }));
+              return Response.ok(
+                      new GraphResponse(
+                          UrlUtils.getUrl(uriInfo),
+                          UrlUtils.getVersionedUrl(uriInfo, versionNumber),
+                          versionNumber,
+                          audApiConfig.version(),
+                          new ArrayList<>(nodeIds),
+                          edgeNames))
+                  .build();
+            }));
   }
 }

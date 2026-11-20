@@ -6,37 +6,34 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Represents the diff between two consecutive graph versions. Used by the version-range storage
- * backend to persist only the ~1% that changed instead of the full graph.
- *
- * @param addedNodes nodes present in the new version but absent in the previous one
- * @param removedNodeIds {@code uniqueId}s of nodes present in the previous version but absent in
- *     the new one
- * @param addedEdges edges present in the new version but absent in the previous one (or whose
- *     content changed — same id, different {@code equals})
- * @param removedEdgeIds edge ids present in the previous version but absent in the new one (or
- *     whose content changed)
- */
+/// Represents the diff between two consecutive graph versions. Used by the version-range storage
+/// backend to persist only the ~1% that changed instead of the full graph.
+///
+/// @param addedNodes nodes present in the new version but absent in the previous one
+/// @param removedNodeIds `uniqueId`s of nodes present in the previous version but absent in the new
+///   one
+/// @param addedEdges edges present in the new version but absent in the previous one (or whose
+///   content changed — same id, different `equals`)
+/// @param removedEdgeIds edge ids present in the previous version but absent in the new one (or
+///   whose content changed)
 public record GraphDiff(
     Map<String, ComponentInstance> addedNodes,
     Set<String> removedNodeIds,
     Map<String, Edge> addedEdges,
     Set<String> removedEdgeIds) {
 
-  /**
-   * Computes the diff between two graph versions.
-   *
-   * <p>Identity is determined by map key ({@code ComponentInstance.getUniqueId()} for nodes, {@code
-   * Edge.getId()} for edges). Content equality uses the standard {@code equals()} method — if an
-   * edge has the same id but different content (e.g. changed {@code governanceActive}), it is
-   * treated as a remove + add.
-   *
-   * @param previousNodeIds set of node {@code uniqueId}s active in the previous version
-   * @param previousEdgeIds set of edge ids active in the previous version
-   * @param current the new graph to compare against
-   * @return a diff containing only the changes
-   */
+  /// Computes the diff between two graph versions.
+  ///
+  /// Identity is determined by map key (`ComponentInstance.getUniqueId()` for nodes, ```
+  ///
+  /// Edge.getId() ``` for edges). Content equality uses the standard `equals()` method — if an edge
+  /// has the same id but different content (e.g. changed `governanceActive`), it is treated as a
+  /// remove + add.
+  ///
+  /// @param previousNodeIds set of node `uniqueId`s active in the previous version
+  /// @param previousEdgeIds set of edge ids active in the previous version
+  /// @param current the new graph to compare against
+  /// @return a diff containing only the changes
   public static GraphDiff compute(
       Set<String> previousNodeIds, Set<String> previousEdgeIds, Graph current) {
 
@@ -82,7 +79,7 @@ public record GraphDiff(
         Set.copyOf(removedEdgeIds));
   }
 
-  /** Returns {@code true} if there are no changes between the two versions. */
+  /// Returns `true` if there are no changes between the two versions.
   public boolean isEmpty() {
     return addedNodes.isEmpty()
         && removedNodeIds.isEmpty()

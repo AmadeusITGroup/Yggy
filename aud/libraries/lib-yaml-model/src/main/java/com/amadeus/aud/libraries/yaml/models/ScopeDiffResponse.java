@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({ScopeDiffResponse.JSON_PROPERTY_SCOPES})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -24,11 +24,9 @@ public class ScopeDiffResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get scopes
-   *
-   * @return scopes
-   */
+  /// Get scopes
+  ///
+  /// @return scopes
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -68,7 +66,7 @@ public class ScopeDiffResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this ScopeDiffResponse object is equal to o. */
+  /// Return true if this ScopeDiffResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -96,9 +94,8 @@ public class ScopeDiffResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

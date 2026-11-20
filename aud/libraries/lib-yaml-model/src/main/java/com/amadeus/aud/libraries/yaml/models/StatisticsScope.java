@@ -5,15 +5,23 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.annotation.Nullable;
 import jakarta.validation.constraints.NotNull;
+import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** StatisticsScope */
-@JsonPropertyOrder({StatisticsScope.JSON_PROPERTY_SCOPE})
+/// StatisticsScope
+@JsonPropertyOrder({
+  StatisticsScope.JSON_PROPERTY_SCOPE,
+  StatisticsScope.JSON_PROPERTY_DEPENDENCY_INSTANCE_LINK_COUNTS
+})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class StatisticsScope extends StatisticsObject {
   public static final String JSON_PROPERTY_SCOPE = "scope";
   private String scope;
+
+  public static final String JSON_PROPERTY_DEPENDENCY_INSTANCE_LINK_COUNTS =
+      "dependency_instance_link_counts";
+  @Nullable private Map<String, Long> dependencyInstanceLinkCounts;
 
   public StatisticsScope() {}
 
@@ -22,11 +30,9 @@ public class StatisticsScope extends StatisticsObject {
     return this;
   }
 
-  /**
-   * Get scope
-   *
-   * @return scope
-   */
+  /// Get scope
+  ///
+  /// @return scope
   @NotNull
   @Schema(
       examples = {"Network"},
@@ -42,6 +48,31 @@ public class StatisticsScope extends StatisticsObject {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setScope(String scope) {
     this.scope = scope;
+  }
+
+  public StatisticsScope dependencyInstanceLinkCounts(
+      @Nullable Map<String, Long> dependencyInstanceLinkCounts) {
+    this.dependencyInstanceLinkCounts = dependencyInstanceLinkCounts;
+    return this;
+  }
+
+  @Schema(
+      description =
+          """
+          Graph link counts keyed by full dependency instance ID for instances owned by this scope. \
+          Includes zero-link instances and is populated by the scope statistics endpoint.\
+          """)
+  @JsonProperty(JSON_PROPERTY_DEPENDENCY_INSTANCE_LINK_COUNTS)
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public @Nullable Map<String, Long> getDependencyInstanceLinkCounts() {
+    return dependencyInstanceLinkCounts;
+  }
+
+  @JsonProperty(JSON_PROPERTY_DEPENDENCY_INSTANCE_LINK_COUNTS)
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public void setDependencyInstanceLinkCounts(
+      @Nullable Map<String, Long> dependencyInstanceLinkCounts) {
+    this.dependencyInstanceLinkCounts = dependencyInstanceLinkCounts;
   }
 
   @Override
@@ -92,7 +123,7 @@ public class StatisticsScope extends StatisticsObject {
     return this;
   }
 
-  /** Return true if this StatisticsScope object is equal to o. */
+  /// Return true if this StatisticsScope object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -102,12 +133,15 @@ public class StatisticsScope extends StatisticsObject {
       return false;
     }
     StatisticsScope statisticsScope = (StatisticsScope) o;
-    return Objects.equals(this.scope, statisticsScope.scope) && super.equals(o);
+    return Objects.equals(this.scope, statisticsScope.scope)
+        && Objects.equals(
+            this.dependencyInstanceLinkCounts, statisticsScope.dependencyInstanceLinkCounts)
+        && super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(scope, super.hashCode());
+    return Objects.hash(scope, dependencyInstanceLinkCounts, super.hashCode());
   }
 
   @Override
@@ -116,13 +150,15 @@ public class StatisticsScope extends StatisticsObject {
     sb.append("class StatisticsScope {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    dependencyInstanceLinkCounts: ")
+        .append(toIndentedString(dependencyInstanceLinkCounts))
+        .append("\n");
     sb.append("}");
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

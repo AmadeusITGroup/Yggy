@@ -17,7 +17,8 @@ class JsonPathPatternLinkTest {
     assertThat(output)
         .isEqualTo(
             """
-          {"title":null,"path":"$.a.b","replacement":"{value}","display":"href","type":"jsonpathpattern"}""");
+            {"title":null,"path":"$.a.b","replacement":"{value}","display":"href","type":"jsonpathpattern"}\
+            """);
   }
 
   @Test
@@ -29,6 +30,7 @@ class JsonPathPatternLinkTest {
     assertThat(output)
         .isEqualTo(
             """
-          {"title":"Hello","path":"$.a[*]","replacement":"{value}","display":"href","type":"jsonpathpattern"}""");
+            {"title":"Hello","path":"$.a[*]","replacement":"{value}","display":"href","type":"jsonpathpattern"}\
+            """);
   }
 }

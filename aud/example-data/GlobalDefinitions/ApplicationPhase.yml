@@ -8,3 +8,13 @@ metadata:
 spec:
   macroPhase: PRD
   isCustomerFacing: true
+---
+apiVersion: v1
+kind: ApplicationPhase
+metadata:
+  scope: GlobalDefinitions
+  name: TST
+  comment: Test
+spec:
+  macroPhase: RND
+  isCustomerFacing: false

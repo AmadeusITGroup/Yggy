@@ -33,63 +33,64 @@ public class PostgresNodeRepository implements PanacheRepository<NodeEntity> {
   // ---------- Version-range WHERE clause used by all read queries ----------
   private static final String VERSION_RANGE_CLAUSE =
       """
-            v.addedInVersionRank <= :versionRank \
-            AND (v.removedInVersionRank IS NULL OR v.removedInVersionRank > :versionRank)""";
+      v.addedInVersionRank <= :versionRank \
+      AND (v.removedInVersionRank IS NULL OR v.removedInVersionRank > :versionRank)\
+      """;
 
   private static final String PARAM_VERSION_RANK = "versionRank";
 
   // Query strings using version-range filter instead of graph_id
   private static final String FIND_BY_GRAPH_QUERY =
       """
-            SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
-            v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
-            FROM NodeEntity v \
-            WHERE\
-            """
+      SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
+      v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
+      FROM NodeEntity v \
+      WHERE\
+      """
           + " "
           + VERSION_RANGE_CLAUSE
           + " ORDER BY v.id";
 
   private static final String FIND_BY_GRAPH_WITH_LANDING_ZONES_QUERY =
       """
-            SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
-            v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
-            FROM NodeEntity v \
-            WHERE\
-            """
+      SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
+      v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
+      FROM NodeEntity v \
+      WHERE\
+      """
           + " "
           + VERSION_RANGE_CLAUSE
           + " AND v.landingZoneName IN :landingZones ORDER BY v.id";
 
   private static final String FIND_BY_GRAPH_WITH_PLATFORMS_QUERY =
       """
-                SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
-                v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
-                FROM NodeEntity v \
-                WHERE\
-                """
+      SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
+      v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
+      FROM NodeEntity v \
+      WHERE\
+      """
           + " "
           + VERSION_RANGE_CLAUSE
           + " AND v.platformName IN :platforms ORDER BY v.id";
 
   private static final String FIND_BY_GRAPH_WITH_LANDING_ZONES_AND_PLATFORMS_QUERY =
       """
-                SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
-                v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
-                FROM NodeEntity v \
-                WHERE\
-                """
+      SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
+      v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
+      FROM NodeEntity v \
+      WHERE\
+      """
           + " "
           + VERSION_RANGE_CLAUSE
           + " AND v.landingZoneName IN :landingZones AND v.platformName IN :platforms ORDER BY v.id";
 
   private static final String FIND_BY_GRAPH_WITH_TARGETS_QUERY =
       """
-            SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
-            v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
-            FROM NodeEntity v \
-            WHERE\
-            """
+      SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Node(\
+      v.componentInstanceId, v.landingZoneName, v.platformName, v.targetName) \
+      FROM NodeEntity v \
+      WHERE\
+      """
           + " "
           + VERSION_RANGE_CLAUSE
           + " AND v.targetName IN :targets ORDER BY v.id";
@@ -212,13 +213,14 @@ public class PostgresNodeRepository implements PanacheRepository<NodeEntity> {
 
   // ==================== VERSION-RANGE WRITE OPERATIONS ====================
 
-  /** Returns the set of active node component instance IDs at the given version rank. */
+  /// Returns the set of active node component instance IDs at the given version rank.
   public Set<String> findActiveNodeIds(int versionRank) {
     String sql =
         """
-                SELECT componentinstanceid FROM nodes \
-                WHERE added_in_version_rank <= ? \
-                AND (removed_in_version_rank IS NULL OR removed_in_version_rank > ?)""";
+        SELECT componentinstanceid FROM nodes \
+        WHERE added_in_version_rank <= ? \
+        AND (removed_in_version_rank IS NULL OR removed_in_version_rank > ?)\
+        """;
 
     Set<String> ids = new HashSet<>();
     try (Connection connection = dataSourceInstance.get().getConnection();
@@ -237,15 +239,14 @@ public class PostgresNodeRepository implements PanacheRepository<NodeEntity> {
     return ids;
   }
 
-  /**
-   * Returns a map of (componentInstanceId → database ID) for all active nodes at the given rank.
-   */
+  /// Returns a map of (componentInstanceId → database ID) for all active nodes at the given rank.
   public Map<String, Long> loadActiveNodeIdMap(int versionRank) {
     String sql =
         """
-                SELECT id, componentinstanceid FROM nodes \
-                WHERE added_in_version_rank <= ? \
-                AND (removed_in_version_rank IS NULL OR removed_in_version_rank > ?)""";
+        SELECT id, componentinstanceid FROM nodes \
+        WHERE added_in_version_rank <= ? \
+        AND (removed_in_version_rank IS NULL OR removed_in_version_rank > ?)\
+        """;
 
     Map<String, Long> map = new HashMap<>();
     try (Connection connection = dataSourceInstance.get().getConnection();
@@ -264,15 +265,16 @@ public class PostgresNodeRepository implements PanacheRepository<NodeEntity> {
     return map;
   }
 
-  /** Closes the version range (sets removed_in_version_rank) for the given node IDs. */
+  /// Closes the version range (sets removed_in_version_rank) for the given node IDs.
   public void closeNodeVersionRanges(Set<String> nodeIds, int newRank) {
     if (nodeIds.isEmpty()) {
       return;
     }
     String sql =
         """
-                UPDATE nodes SET removed_in_version_rank = ? \
-                WHERE componentinstanceid = ? AND removed_in_version_rank IS NULL""";
+        UPDATE nodes SET removed_in_version_rank = ? \
+        WHERE componentinstanceid = ? AND removed_in_version_rank IS NULL\
+        """;
 
     try (Connection connection = dataSourceInstance.get().getConnection();
         PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -291,7 +293,7 @@ public class PostgresNodeRepository implements PanacheRepository<NodeEntity> {
 
   // ==================== HIGH-PERFORMANCE VERTEX BATCH WRITE OPERATIONS ====================
 
-  /** Ultra-high-performance batch insert for nodes using PostgreSQL COPY */
+  /// Ultra-high-performance batch insert for nodes using PostgreSQL COPY
   public Map<ComponentInstance, Long> batchInsertNodesCopy(
       int versionRank, Collection<ComponentInstance> nodes) {
     return PostgresNodeCopyWriter.batchInsertNodesCopy(
@@ -305,7 +307,7 @@ public class PostgresNodeRepository implements PanacheRepository<NodeEntity> {
     return new org.postgresql.copy.CopyManager(baseConnection);
   }
 
-  /** Optimized delete for nodes added at a specific version rank — uses native SQL */
+  /// Optimized delete for nodes added at a specific version rank — uses native SQL
   public void clearNodesForVersionRank(int versionRank) {
     Instant startTime = Instant.now();
     // Delete nodes that were created at this rank
@@ -329,7 +331,7 @@ public class PostgresNodeRepository implements PanacheRepository<NodeEntity> {
     }
   }
 
-  /** Reopen nodes that were closed (removed) at a specific version rank. */
+  /// Reopen nodes that were closed (removed) at a specific version rank.
   public void reopenNodesClosedAtRank(int versionRank) {
     String sql =
         "UPDATE nodes SET removed_in_version_rank = NULL WHERE removed_in_version_rank = ?";

@@ -18,7 +18,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ConnectionApprovalScopeSkip specification. Filled by Security */
+/// ConnectionApprovalScopeSkip specification. Filled by Security
 @JsonPropertyOrder({
   V1ConnectionApprovalScopeSkipSpec.JSON_PROPERTY_SOURCE,
   V1ConnectionApprovalScopeSkipSpec.JSON_PROPERTY_DESTINATION
@@ -42,11 +42,9 @@ public class V1ConnectionApprovalScopeSkipSpec {
     return this;
   }
 
-  /**
-   * Skip if source
-   *
-   * @return source
-   */
+  /// Skip if source
+  ///
+  /// @return source
   @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
   @Schema(required = true, description = "Skip if source.")
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -65,11 +63,9 @@ public class V1ConnectionApprovalScopeSkipSpec {
     return this;
   }
 
-  /**
-   * Skip if destination
-   *
-   * @return destination
-   */
+  /// Skip if destination
+  ///
+  /// @return destination
   @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
   @Schema(required = true, description = "Skip if destination.")
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -83,7 +79,7 @@ public class V1ConnectionApprovalScopeSkipSpec {
     this.destination = destination;
   }
 
-  /** Return true if this v1.ConnectionApprovalScopeSkipSpec object is equal to o. */
+  /// Return true if this v1.ConnectionApprovalScopeSkipSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -113,9 +109,8 @@ public class V1ConnectionApprovalScopeSkipSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     if (o == null) {
       return "null";

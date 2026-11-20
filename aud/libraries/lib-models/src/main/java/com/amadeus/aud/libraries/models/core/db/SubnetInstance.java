@@ -15,6 +15,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Transient;
 import java.math.BigInteger;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -65,7 +66,7 @@ public class SubnetInstance extends BaseInstance<V1SubnetInstance> implements Wi
         && !Objects.equals(cidr, Constants.N_A)) {
       try {
         cidrRangeTmp = IPv4Utils.toRange(cidr);
-      } catch (Exception e) {
+      } catch (Exception _) {
         Log.debugf("Failed to parse CIDR %s", cidr);
       }
     }
@@ -125,6 +126,11 @@ public class SubnetInstance extends BaseInstance<V1SubnetInstance> implements Wi
   @Override
   public @Nullable String getDeprecatedMessage() {
     return getData().getSpec().getDeprecatedMessage();
+  }
+
+  @Override
+  public @Nullable LocalDate getDeprecationBlockingFrom() {
+    return getData().getSpec().getDeprecationBlockingFrom();
   }
 
   public @Nullable String getSubnetTypeName() {

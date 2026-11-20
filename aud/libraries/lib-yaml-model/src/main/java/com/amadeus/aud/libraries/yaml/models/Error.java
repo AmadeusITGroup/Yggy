@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Error */
+/// Error
 @JsonPropertyOrder({Error.JSON_PROPERTY_CODE, Error.JSON_PROPERTY_MESSAGE})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Error {
@@ -24,11 +24,9 @@ public class Error {
     return this;
   }
 
-  /**
-   * Get code
-   *
-   * @return code
-   */
+  /// Get code
+  ///
+  /// @return code
   @NotNull
   @Schema(
       examples = {"500"},
@@ -51,11 +49,9 @@ public class Error {
     return this;
   }
 
-  /**
-   * Get message
-   *
-   * @return message
-   */
+  /// Get message
+  ///
+  /// @return message
   @NotNull
   @Schema(
       examples = {"SYSTEM ERROR HAS OCCURRED"},
@@ -73,7 +69,7 @@ public class Error {
     this.message = message;
   }
 
-  /** Return true if this Error object is equal to o. */
+  /// Return true if this Error object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -101,9 +97,8 @@ public class Error {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

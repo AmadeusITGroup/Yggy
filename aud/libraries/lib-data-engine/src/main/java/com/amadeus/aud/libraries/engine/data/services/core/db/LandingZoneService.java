@@ -237,19 +237,18 @@ public class LandingZoneService extends BaseService<LandingZone, V1LandingZone> 
 
               List<String> functionalTypes = spec.getFunctionaltypes();
               if (functionalTypes != null) {
-                functionalTypes.forEach(
-                    (String functionalTypeName) -> {
-                      LandingZoneFunctionalType functionalType =
-                          landingZoneFunctionalTypesRepository.get(functionalTypeName);
-                      if (functionalType == null) {
-                        logModelWarning(
-                            "LandingZone %s references a non-existing LandingZoneFunctionalType %s",
-                            landingZone.id(), functionalTypeName);
-                      } else {
-                        landingZone.addLandingZoneFunctionalType(functionalType);
-                        functionalType.addLandingZone(landingZone);
-                      }
-                    });
+                functionalTypes.forEach((String functionalTypeName) -> {
+                  LandingZoneFunctionalType functionalType =
+                      landingZoneFunctionalTypesRepository.get(functionalTypeName);
+                  if (functionalType == null) {
+                    logModelWarning(
+                        "LandingZone %s references a non-existing LandingZoneFunctionalType %s",
+                        landingZone.id(), functionalTypeName);
+                  } else {
+                    landingZone.addLandingZoneFunctionalType(functionalType);
+                    functionalType.addLandingZone(landingZone);
+                  }
+                });
               }
             });
 

@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** AccessControlDenyAnyOf */
+/// AccessControlDenyAnyOf
 @JsonPropertyOrder({AccessControlDenyAnyOf.JSON_PROPERTY_ACCESS_RIGHTS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class AccessControlDenyAnyOf {
@@ -33,11 +33,9 @@ public class AccessControlDenyAnyOf {
     return this;
   }
 
-  /**
-   * the section specifying access rights to deny
-   *
-   * @return accessRights
-   */
+  /// the section specifying access rights to deny
+  ///
+  /// @return accessRights
   @Schema(description = "the section specifying access rights to deny")
   @JsonProperty(value = JSON_PROPERTY_ACCESS_RIGHTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -51,7 +49,7 @@ public class AccessControlDenyAnyOf {
     this.accessRights = accessRights;
   }
 
-  /** Return true if this AccessControlDeny_anyOf object is equal to o. */
+  /// Return true if this AccessControlDeny_anyOf object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -78,9 +76,8 @@ public class AccessControlDenyAnyOf {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

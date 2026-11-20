@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Message */
+/// Message
 @JsonPropertyOrder({
   Message.JSON_PROPERTY_MESSAGE,
   Message.JSON_PROPERTY_TIMESTAMP,
@@ -31,11 +31,9 @@ public class Message {
     return this;
   }
 
-  /**
-   * Get message
-   *
-   * @return message
-   */
+  /// Get message
+  ///
+  /// @return message
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
@@ -55,11 +53,9 @@ public class Message {
     return this;
   }
 
-  /**
-   * Get timestamp
-   *
-   * @return timestamp
-   */
+  /// Get timestamp
+  ///
+  /// @return timestamp
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
@@ -79,11 +75,9 @@ public class Message {
     return this;
   }
 
-  /**
-   * Get url
-   *
-   * @return url
-   */
+  /// Get url
+  ///
+  /// @return url
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_URL, required = true)
@@ -98,7 +92,7 @@ public class Message {
     this.url = url;
   }
 
-  /** Return true if this Message object is equal to o. */
+  /// Return true if this Message object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -129,9 +123,8 @@ public class Message {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

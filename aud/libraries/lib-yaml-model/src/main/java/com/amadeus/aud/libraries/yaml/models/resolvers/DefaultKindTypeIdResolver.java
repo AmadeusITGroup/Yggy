@@ -1,6 +1,6 @@
 package com.amadeus.aud.libraries.yaml.models.resolvers;
 
-import com.amadeus.aud.libraries.yaml.models.V1Base;
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.utils.DefaultKindMapper;
 import com.amadeus.aud.libraries.yaml.models.utils.KindMapper;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -23,8 +23,8 @@ public class DefaultKindTypeIdResolver implements TypeIdResolver {
 
   @Override
   public @Nullable String idFromValue(Object value) {
-    if (value instanceof V1Base base) {
-      return base.getKind();
+    if (value instanceof BaseResource<?> resource) {
+      return resource.kind();
     }
     return null;
   }

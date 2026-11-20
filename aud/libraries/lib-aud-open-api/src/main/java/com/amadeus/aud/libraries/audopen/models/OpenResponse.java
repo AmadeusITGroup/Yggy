@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({
   OpenResponse.JSON_PROPERTY_URL,
@@ -56,11 +56,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get url
-   *
-   * @return url
-   */
+  /// Get url
+  ///
+  /// @return url
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_URL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -79,11 +77,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get urlVersion
-   *
-   * @return urlVersion
-   */
+  /// Get urlVersion
+  ///
+  /// @return urlVersion
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_URL_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -102,11 +98,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get version
-   *
-   * @return version
-   */
+  /// Get version
+  ///
+  /// @return version
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -125,11 +119,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get apiVersion
-   *
-   * @return apiVersion
-   */
+  /// Get apiVersion
+  ///
+  /// @return apiVersion
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_API_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -156,11 +148,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get rules
-   *
-   * @return rules
-   */
+  /// Get rules
+  ///
+  /// @return rules
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_RULES, required = true)
@@ -180,11 +170,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get srcIsIp
-   *
-   * @return srcIsIp
-   */
+  /// Get srcIsIp
+  ///
+  /// @return srcIsIp
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_SRC_IS_IP, required = true)
@@ -204,11 +192,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get dstIsIp
-   *
-   * @return dstIsIp
-   */
+  /// Get dstIsIp
+  ///
+  /// @return dstIsIp
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_DST_IS_IP, required = true)
@@ -236,11 +222,9 @@ public class OpenResponse {
     return this;
   }
 
-  /**
-   * Get errors
-   *
-   * @return errors
-   */
+  /// Get errors
+  ///
+  /// @return errors
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_ERRORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -254,7 +238,7 @@ public class OpenResponse {
     this.errors = errors;
   }
 
-  /** Return true if this OpenResponse object is equal to o. */
+  /// Return true if this OpenResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -295,9 +279,8 @@ public class OpenResponse {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

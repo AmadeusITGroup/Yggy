@@ -55,10 +55,8 @@ public class DataProcessorProducer {
         : audRequirementsStorageAccountService;
   }
 
-  /**
-   * Default {@link AudDataLoader}, for modules that only see {@code lib-data-engine-api} and cannot
-   * use {@link StorageAccountQualifier}. Always loads from the storage account.
-   */
+  /// Default [AudDataLoader], for modules that only see `lib-data-engine-api` and cannot use
+  /// [StorageAccountQualifier]. Always loads from the storage account.
   @Produces
   @Singleton
   public AudDataLoader storageAccountAudDataLoader() {

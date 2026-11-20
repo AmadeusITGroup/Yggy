@@ -5,15 +5,13 @@ import com.amadeus.aud.libraries.engine.data.utils.HashUtils;
 import io.quarkus.logging.Log;
 import java.security.NoSuchAlgorithmException;
 
-/** Service for processing data, including hash calculation and size measurement. */
+/// Service for processing data, including hash calculation and size measurement.
 public class DataProcessingService {
 
-  /**
-   * Calculate hash values for a set of responses using standard Java libraries.
-   *
-   * @param repository The repository to store the hash values in
-   * @param responses The responses to hash
-   */
+  /// Calculate hash values for a set of responses using standard Java libraries.
+  ///
+  /// @param repository The repository to store the hash values in
+  /// @param responses The responses to hash
   public void calculateHashes(BaseRepository<?> repository, String[] responses) {
     if (responses.length > 0) {
       try {

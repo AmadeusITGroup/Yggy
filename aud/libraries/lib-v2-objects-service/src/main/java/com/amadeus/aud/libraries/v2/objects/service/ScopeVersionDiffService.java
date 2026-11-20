@@ -68,15 +68,14 @@ public class ScopeVersionDiffService {
     return audVersionService
         .listAllVersions()
         .onItem()
-        .transformToUni(
-            (List<SingleVersion> availableVersions) -> {
-              validateVersionOrder(oldVersion, newVersion, availableVersions);
+        .transformToUni((List<SingleVersion> availableVersions) -> {
+          validateVersionOrder(oldVersion, newVersion, availableVersions);
 
-              return Uni.createFrom()
-                  .item(Unchecked.supplier(() -> computeDiffItemsTraced(oldVersion, newVersion)))
-                  .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
-                  .emitOn(Infrastructure.getDefaultWorkerPool());
-            });
+          return Uni.createFrom()
+              .item(Unchecked.supplier(() -> computeDiffItemsTraced(oldVersion, newVersion)))
+              .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
+              .emitOn(Infrastructure.getDefaultWorkerPool());
+        });
   }
 
   // @WithSpan would silently no-op here: this is called from a lambda, which bypasses the CDI
@@ -89,15 +88,13 @@ public class ScopeVersionDiffService {
             .setAttribute("aud.old_version", oldVersion.getVersionNumber())
             .setAttribute("aud.new_version", newVersion.getVersionNumber())
             .startSpan();
-    io.opentelemetry.context.Scope scope = span.makeCurrent();
-    try {
+    try (io.opentelemetry.context.Scope _ = span.makeCurrent()) {
       return computeDiffItems(oldVersion, newVersion);
     } catch (RuntimeException e) {
       span.recordException(e);
       span.setStatus(StatusCode.ERROR);
       throw e;
     } finally {
-      scope.close();
       span.end();
     }
   }

@@ -7,7 +7,7 @@ import jakarta.annotation.Nullable;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** NatRulesAllOf */
+/// NatRulesAllOf
 @JsonPropertyOrder({
   NatRulesAllOf.JSON_PROPERTY_UID,
   NatRulesAllOf.JSON_PROPERTY_NAME,
@@ -55,11 +55,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get uid
-   *
-   * @return uid
-   */
+  /// Get uid
+  ///
+  /// @return uid
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_UID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -78,11 +76,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -101,11 +97,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get description
-   *
-   * @return description
-   */
+  /// Get description
+  ///
+  /// @return description
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_DESCRIPTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -124,11 +118,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get macrophase
-   *
-   * @return macrophase
-   */
+  /// Get macrophase
+  ///
+  /// @return macrophase
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_MACROPHASE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -147,11 +139,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get zoneType
-   *
-   * @return zoneType
-   */
+  /// Get zoneType
+  ///
+  /// @return zoneType
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_ZONE_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -170,11 +160,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get continent
-   *
-   * @return continent
-   */
+  /// Get continent
+  ///
+  /// @return continent
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_CONTINENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -193,11 +181,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get protocol
-   *
-   * @return protocol
-   */
+  /// Get protocol
+  ///
+  /// @return protocol
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -216,11 +202,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get originalPacket
-   *
-   * @return originalPacket
-   */
+  /// Get originalPacket
+  ///
+  /// @return originalPacket
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_ORIGINAL_PACKET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -239,11 +223,9 @@ public class NatRulesAllOf {
     return this;
   }
 
-  /**
-   * Get translatedPacket
-   *
-   * @return translatedPacket
-   */
+  /// Get translatedPacket
+  ///
+  /// @return translatedPacket
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_TRANSLATED_PACKET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -257,7 +239,7 @@ public class NatRulesAllOf {
     this.translatedPacket = translatedPacket;
   }
 
-  /** Return true if this NatRules_allOf object is equal to o. */
+  /// Return true if this NatRules_allOf object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -309,9 +291,8 @@ public class NatRulesAllOf {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

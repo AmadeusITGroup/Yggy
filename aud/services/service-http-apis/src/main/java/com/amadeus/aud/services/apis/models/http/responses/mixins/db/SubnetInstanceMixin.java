@@ -15,7 +15,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.google.common.collect.Range;
 import io.quarkus.jackson.JacksonMixin;
+import jakarta.annotation.Nullable;
 import java.math.BigInteger;
+import java.time.LocalDate;
 import java.util.Set;
 
 @JsonPropertyOrder({
@@ -36,6 +38,7 @@ import java.util.Set;
   SubnetInstanceMixin.JSON_PROPERTY_ZONE_INSTANCE,
   SubnetInstanceMixin.JSON_PROPERTY_DEPRECATED_STATUS,
   SubnetInstanceMixin.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  SubnetInstanceMixin.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM,
 })
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JacksonMixin(SubnetInstance.class)
@@ -51,6 +54,7 @@ public interface SubnetInstanceMixin extends BaseInstanceMixin<V1SubnetInstance>
   String JSON_PROPERTY_PARENT = "parent";
   String JSON_PROPERTY_DEPRECATED_STATUS = "deprecated_status";
   String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecated_message";
+  String JSON_PROPERTY_DEPRECATION_BLOCKING_FROM = "deprecation_blocking_from";
 
   @JsonProperty(JSON_PROPERTY_VLAN)
   String getVlan();
@@ -81,6 +85,10 @@ public interface SubnetInstanceMixin extends BaseInstanceMixin<V1SubnetInstance>
 
   @JsonProperty(JSON_PROPERTY_DEPRECATED_MESSAGE)
   String getDeprecatedMessage();
+
+  @JsonProperty(JSON_PROPERTY_DEPRECATION_BLOCKING_FROM)
+  @Nullable
+  LocalDate getDeprecationBlockingFrom();
 
   @JsonIgnore
   SubnetType getSubnetType();

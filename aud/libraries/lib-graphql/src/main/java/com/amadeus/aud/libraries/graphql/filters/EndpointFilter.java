@@ -36,10 +36,8 @@ public class EndpointFilter {
     return true;
   }
 
-  /**
-   * Check if CIDR ranges match. Returns true if the filter CIDR contains (encloses) the endpoint
-   * CIDR. This ensures we only match endpoints that are within the specified filter range.
-   */
+  /// Check if CIDR ranges match. Returns true if the filter CIDR contains (encloses) the endpoint
+  /// CIDR. This ensures we only match endpoints that are within the specified filter range.
   private boolean cidrMatches(String filterCidr, String endpointCidr) {
     try {
       Range<BigInteger> filterRange = IPv4Utils.toRange(filterCidr);
@@ -52,7 +50,7 @@ public class EndpointFilter {
       // Only match if the filter range contains/encloses the endpoint range
       // This means the endpoint CIDR is within the filter CIDR
       return filterRange.encloses(endpointRange);
-    } catch (Exception e) {
+    } catch (Exception _) {
       // If CIDR parsing fails, fall back to string contains
       return endpointCidr.contains(filterCidr);
     }

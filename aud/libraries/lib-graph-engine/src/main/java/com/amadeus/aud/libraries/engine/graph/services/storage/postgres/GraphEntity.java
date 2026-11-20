@@ -143,7 +143,7 @@ public class GraphEntity implements GraphVersion {
         statisticsScopeNbNode != null ? Map.copyOf(statisticsScopeNbNode) : null;
   }
 
-  /** Build a {@link GraphStatistics} DTO from the pre-computed fields stored on this entity. */
+  /// Build a [GraphStatistics] DTO from the pre-computed fields stored on this entity.
   @Override
   public GraphStatistics toStatistics() {
     return new GraphStatistics(
@@ -153,7 +153,7 @@ public class GraphEntity implements GraphVersion {
         statisticsGlobalLinksCount);
   }
 
-  /** Applies pre-computed statistics from a {@link GraphStatistics} instance to this entity. */
+  /// Applies pre-computed statistics from a [GraphStatistics] instance to this entity.
   public void applyStatistics(GraphStatistics statistics) {
     this.statisticsGlobalLinksCount = statistics.globalLinksCount();
     this.statisticsGlobalNodesCount = statistics.globalNodesCount();
@@ -161,10 +161,8 @@ public class GraphEntity implements GraphVersion {
     this.statisticsScopeNbNode = statistics.scopeNbNode();
   }
 
-  /**
-   * Computes statistics from a {@link Graph} and applies them to this entity. Convenience method
-   * that avoids callers needing to depend on {@link GraphStatistics} directly.
-   */
+  /// Computes statistics from a [Graph] and applies them to this entity. Convenience method that
+  /// avoids callers needing to depend on [GraphStatistics] directly.
   public void computeAndApplyStatistics(Graph graph, Version version) {
     applyStatistics(GraphStatisticsComputer.compute(graph, version));
   }

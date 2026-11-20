@@ -12,46 +12,41 @@
   <inceptionYear>2025</inceptionYear>
 
   <properties>
-    <!-- Keep to java 21 as long as python image is using jvm 21 -->
-    <maven.compiler.release>21</maven.compiler.release>
     <unittests.instruction.coverage>0.41</unittests.instruction.coverage>
     <unittests.branch.coverage>0.15</unittests.branch.coverage>
-
-    <annotations.version>4.10.5</annotations.version>
   </properties>
 
   <dependencies>
     <dependency>
-      <groupId>com.github.spotbugs</groupId>
-      <artifactId>spotbugs-annotations</artifactId>
-      <version>${annotations.version}</version>
-      <scope>provided</scope>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-checker-api</artifactId>
+      <version>${project.version}</version>
     </dependency>
 
     <dependency>
-      <groupId>com.fasterxml.jackson.datatype</groupId>
-      <artifactId>jackson-datatype-jsr310</artifactId>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-models</artifactId>
+      <version>${project.version}</version>
     </dependency>
-    <dependency>
-      <groupId>com.fasterxml.jackson.dataformat</groupId>
-      <artifactId>jackson-dataformat-yaml</artifactId>
-    </dependency>
-
     <dependency>
       <groupId>com.amadeus.aud.libraries</groupId>
       <artifactId>lib-yaml-model</artifactId>
       <version>${project.version}</version>
       <scope>compile</scope>
     </dependency>
+
     <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-checker-api</artifactId>
-      <version>${project.version}</version>
+      <groupId>com.fasterxml.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-yaml</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-models</artifactId>
-      <version>${project.version}</version>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs-annotations</artifactId>
+      <scope>provided</scope>
     </dependency>
   </dependencies>
 

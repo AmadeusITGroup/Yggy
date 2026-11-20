@@ -1,8 +1,8 @@
 package com.amadeus.aud.libraries.models.parsing;
 
 import com.amadeus.aud.libraries.common.SBUtils;
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.ModelElement;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.MappingIterator;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -71,30 +72,28 @@ public final class YamlService extends AbstractDocumentParsingService {
     return data;
   }
 
-  /**
-   * Only used for the checker, do not use elsewhere.
-   *
-   * <p>Enforces two AUD-specific invariants in addition to YAML syntax:
-   *
-   * <ul>
-   *   <li>The file must be pure US-ASCII (any byte {@code > 0x7F} is rejected).
-   *   <li>The first non-blank, non-comment line must be the document-start marker {@code ---}.
-   * </ul>
-   *
-   * Violations are reported via the typed {@link NonAsciiYamlException} / {@link
-   * MissingDocumentStartException} (both extend {@link IOException}).
-   */
+  /// Only used for the checker, do not use elsewhere.
+  ///
+  /// Enforces two AUD-specific invariants in addition to YAML syntax:
+  ///
+  /// - The file must be pure US-ASCII (any byte `> 0x7F` is rejected).
+  /// - The first non-blank, non-comment line must be the document-start marker `---`.
+  ///
+  /// Violations are reported via the typed [NonAsciiYamlException] /
+  /// [MissingDocumentStartException] (both extend [IOException]). The [#LOCATION_LABEL]
+  /// deserialization attribute carries a source URI with the document line, including when binding
+  /// fails before a model can be created.
   public static void importFromFile(
       YAMLFactory yamlFactory,
       ObjectMapper mapper,
       Path path,
-      Map<Class<? extends V1Base>, List<V1Base>> data)
+      Map<Class<? extends ModelElement>, List<ModelElement>> data)
       throws IOException {
     String content = readStrictAsciiContent(path);
     requireDocumentStartMarker(content);
     try (Reader reader = new StringReader(content);
         YAMLParser yamlParser = yamlFactory.createParser(reader)) {
-      importDocumentsForV1Base(mapper, yamlParser, path, data);
+      importDocumentsForResources(mapper, yamlParser, path, data);
     }
   }
 
@@ -171,7 +170,7 @@ public final class YamlService extends AbstractDocumentParsingService {
     return i;
   }
 
-  /** Thrown when a checker YAML file contains any non-ASCII byte. */
+  /// Thrown when a checker YAML file contains any non-ASCII byte.
   public static final class NonAsciiYamlException extends IOException {
     private final int line;
 
@@ -188,7 +187,7 @@ public final class YamlService extends AbstractDocumentParsingService {
     }
   }
 
-  /** Thrown when a checker YAML file is missing its leading {@code ---} document-start marker. */
+  /// Thrown when a checker YAML file is missing its leading `---` document-start marker.
   public static final class MissingDocumentStartException extends IOException {
     MissingDocumentStartException() {
       super(
@@ -196,11 +195,11 @@ public final class YamlService extends AbstractDocumentParsingService {
     }
   }
 
-  private static void importDocumentsForV1Base(
+  private static void importDocumentsForResources(
       ObjectMapper mapper,
       YAMLParser yamlParser,
       Path path,
-      Map<Class<? extends V1Base>, List<V1Base>> data)
+      Map<Class<? extends ModelElement>, List<ModelElement>> data)
       throws IOException {
     String pathName = path.toString();
     final MappingIterator<JsonNode> iterator = mapper.readValues(yamlParser, JsonNode.class);
@@ -213,29 +212,34 @@ public final class YamlService extends AbstractDocumentParsingService {
     while (iterator.hasNext()) {
       int lineNumber = iterator.getCurrentLocation().getLineNr();
       final JsonNode node = iterator.next();
-      final Object o = mapper.treeToValue(node, Object.class);
+      String location = pathName + ":" + lineNumber;
+      final Object o =
+          mapper
+              .readerFor(Object.class)
+              .withAttribute(LOCATION_LABEL, URI.create(path.toUri() + ":" + lineNumber))
+              .readValue(node);
 
       SBUtils.reset(nullFields);
       SBUtils.reset(nullListFields);
       SBUtils.reset(specFields);
       SBUtils.reset(metadataFields);
-      if (o instanceof V1Base v1Base) {
-        v1Base.getMetadata().putLabelsItem(LOCATION_LABEL, pathName + ":" + lineNumber);
+      if (o instanceof BaseResource<?> resource) {
+        resource.getMetadata().putLabelsItem(LOCATION_LABEL, location);
 
         collectFieldKeys(node.get("metadata"), "metadata", nullFields, null, metadataFields);
         SBUtils.removeLastChar(metadataFields);
-        v1Base.getMetadata().putLabelsItem(METADATA_KEYS_LABEL, metadataFields.toString());
+        resource.getMetadata().putLabelsItem(METADATA_KEYS_LABEL, metadataFields.toString());
 
         collectFieldKeys(node.get("spec"), "spec", nullFields, nullListFields, specFields);
         SBUtils.removeLastChar(specFields);
-        v1Base.getMetadata().putLabelsItem(SPEC_KEYS_LABEL, specFields.toString());
+        resource.getMetadata().putLabelsItem(SPEC_KEYS_LABEL, specFields.toString());
 
         SBUtils.removeLastChar(nullFields);
-        v1Base.getMetadata().putLabelsItem(NULL_FIELDS_LABEL, nullFields.toString());
+        resource.getMetadata().putLabelsItem(NULL_FIELDS_LABEL, nullFields.toString());
         SBUtils.removeLastChar(nullListFields);
-        v1Base.getMetadata().putLabelsItem(NULL_LIST_ELEMENTS_LABEL, nullListFields.toString());
+        resource.getMetadata().putLabelsItem(NULL_LIST_ELEMENTS_LABEL, nullListFields.toString());
 
-        data.computeIfAbsent(v1Base.getClass(), k -> new ArrayList<>()).add(v1Base);
+        data.computeIfAbsent(resource.getClass(), _ -> new ArrayList<>()).add(resource);
       }
     }
   }
@@ -251,11 +255,10 @@ public final class YamlService extends AbstractDocumentParsingService {
     }
     sectionNode
         .fieldNames()
-        .forEachRemaining(
-            (String f) -> {
-              collectNullFields(sectionNode.get(f), sectionPrefix, f, nullFields, nullListFields);
-              fieldKeys.append(f).append(',');
-            });
+        .forEachRemaining((String f) -> {
+          collectNullFields(sectionNode.get(f), sectionPrefix, f, nullFields, nullListFields);
+          fieldKeys.append(f).append(',');
+        });
   }
 
   private static void collectNullFields(
@@ -292,8 +295,8 @@ public final class YamlService extends AbstractDocumentParsingService {
     while (iterator.hasNext()) {
       final Object o = iterator.next();
 
-      if (o instanceof V1Base v1Base) {
-        data.computeIfAbsent(v1Base.getClass(), k -> new ArrayList<>()).add(v1Base);
+      if (o instanceof BaseResource<?> resource) {
+        data.computeIfAbsent(resource.getClass(), _ -> new ArrayList<>()).add(resource);
       }
     }
   }

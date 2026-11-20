@@ -123,14 +123,12 @@ public class ScopeBlobService extends DataProcessingService
     }
   }
 
-  /**
-   * Load data from a specific version.
-   *
-   * @param containerName The container name to load from
-   * @param blobService The blob service to use for retrieving data
-   * @param jsonPreferred
-   * @return A Uni emitting the repository with the loaded data
-   */
+  /// Load data from a specific version.
+  ///
+  /// @param containerName The container name to load from
+  /// @param blobService The blob service to use for retrieving data
+  /// @param jsonPreferred
+  /// @return A Uni emitting the repository with the loaded data
   @Override
   public Uni<ScopesRepository> load(
       String versionString,
@@ -162,12 +160,9 @@ public class ScopeBlobService extends DataProcessingService
             .withStrategy(responses, responseProducerContext)
             .onItem()
             .transform(
-                Unchecked.function(
-                    (Collection<String> strings) ->
-                        processResponses(
-                            versionString,
-                            strings.toArray(new String[strings.size()]),
-                            jsonPreferred)));
+                Unchecked.function((Collection<String> strings) ->
+                    processResponses(
+                        versionString, strings.toArray(new String[0]), jsonPreferred)));
 
     if (responseProducerContext.getAudScopesConfig().associateScopeWithRequirements()
         && blobService != null) {
@@ -198,20 +193,18 @@ public class ScopeBlobService extends DataProcessingService
     return uniScopesRepository;
   }
 
-  /**
-   * Process the response and store it in the repository.
-   *
-   * @param versionString The version identifier
-   * @param responses The response strings to process
-   * @param jsonPreferred
-   * @return The repository containing the processed data
-   * @throws IOException If an error occurs during processing
-   */
+  /// Process the response and store it in the repository.
+  ///
+  /// @param versionString The version identifier
+  /// @param responses The response strings to process
+  /// @param jsonPreferred
+  /// @return The repository containing the processed data
+  /// @throws IOException If an error occurs during processing
   public ScopesRepository processResponses(
       String versionString, String[] responses, boolean jsonPreferred) throws IOException {
 
     ModelElementsProducerContext<V1Scope> modelElementProducerContext =
-        new ModelElementsBlobProducerContext<V1Scope>(
+        new ModelElementsBlobProducerContext<>(
             versionString,
             jsonPreferred ? BlobFormat.JSON : BlobFormat.YAML,
             audScopesConfig,
@@ -248,25 +241,22 @@ public class ScopeBlobService extends DataProcessingService
     return repository;
   }
 
-  /**
-   * <b>IMPORTANT</b>: It looks like the core-data/api.yaml file already contains the enhanced scope
-   * information. For the moment we are keeping the same logic that was used in the python version
-   * of the code, but perhaps we should automatically instantiate the Scope object from the first
-   * pass over the core-data repository. To load the scopes automatically from the yaml file, we
-   * would need to update the {@link Scope} class to extend the {@link V1Scope} class and add the
-   * following fields:
-   *
-   * <ul>
-   *   <li>{@code repository_url}
-   *   <li>{@code repository_files}
-   *   <li>{@code repository_version}
-   * </ul>
-   *
-   * <p>{@code repository_url} would be the URL of the core scope repository {@code
-   * repository_files} would be the list of files {@code repository_version} would be the version of
-   * the repository In this way, we do not really need to associate the scopes with the requirement
-   * object.
-   */
+  /// **IMPORTANT**: It looks like the core-data/api.yaml file already contains the enhanced scope
+  /// information. For the moment we are keeping the same logic that was used in the python version
+  /// of the code, but perhaps we should automatically instantiate the Scope object from the first
+  /// pass over the core-data repository. To load the scopes automatically from the yaml file, we
+  /// would need to update the [Scope] class to extend the [V1Scope] class and add the following
+  /// fields:
+  ///
+  /// - `repository_url`
+  /// - `repository_files`
+  /// - `repository_version`
+  ///
+  /// `repository_url` would be the URL of the core scope repository ```
+  ///
+  /// repository_files ``` would be the list of files `repository_version` would be the version of
+  /// the repository In this way, we do not really need to associate the scopes with the requirement
+  /// object.
   void associateScopesWithRequirements(
       ScopesRepository scopeRepository, AudRequirementsRepository repository) {
     Log.debugf("Associating scopes with core-requirements...");
@@ -286,16 +276,15 @@ public class ScopeBlobService extends DataProcessingService
               return repository.getData();
             })
         .requirements()
-        .forEach(
-            (Requirement requirement) -> {
-              String uniqueId = AbstractBase.generateUniqueId(requirement.getScope());
-              Scope scope = scopeMap.get(uniqueId);
-              if (scope != null) {
-                scope.setRequirement(requirement);
-              } else {
-                Log.warnf("Scope %s not found in core-data repository", uniqueId);
-              }
-            });
+        .forEach((Requirement requirement) -> {
+          String uniqueId = AbstractBase.generateUniqueId(requirement.getScope());
+          Scope scope = scopeMap.get(uniqueId);
+          if (scope != null) {
+            scope.setRequirement(requirement);
+          } else {
+            Log.warnf("Scope %s not found in core-data repository", uniqueId);
+          }
+        });
     Log.debugf("Completed associating Scopes with core-requirements");
   }
 }

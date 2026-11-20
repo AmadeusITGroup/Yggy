@@ -194,7 +194,7 @@ public class SecurityGroupMap {
 
       ProtocolServiceTagKey key = new ProtocolServiceTagKey(protocol, serviceTag);
 
-      groupedRules.computeIfAbsent(key, k -> new ArrayList<>()).add(rule);
+      groupedRules.computeIfAbsent(key, _ -> new ArrayList<>()).add(rule);
     }
 
     return groupedRules;
@@ -218,7 +218,7 @@ public class SecurityGroupMap {
                 new DimensionsKey(null, rule.getDstCidrRangeSet(), rule.getCidrRangeSet());
           };
 
-      groupMap.computeIfAbsent(key, k -> new ArrayList<>()).add(rule);
+      groupMap.computeIfAbsent(key, _ -> new ArrayList<>()).add(rule);
     }
 
     // Merge rules within each group

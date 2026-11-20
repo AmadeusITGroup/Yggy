@@ -1,10 +1,14 @@
 package com.amadeus.aud.libraries.yaml.models.utils;
 
 import com.amadeus.aud.libraries.yaml.models.JacksonProperty;
+import com.fasterxml.jackson.core.JsonPointer;
 import com.fasterxml.jackson.databind.BeanDescription;
 import com.fasterxml.jackson.databind.JavaType;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyName;
+import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMember;
 import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
 import com.google.common.base.CaseFormat;
@@ -35,6 +39,25 @@ public class JacksonPropertyUtils {
 
   public JacksonPropertyUtils(ObjectMapper objectMapper) {
     this.objectMapper = objectMapper;
+  }
+
+  /// Reports absent fields without binding internals and retains other diagnostics with their path.
+  public static String inputMismatchMessage(MismatchedInputException exception, JsonNode input) {
+    JsonPointer path = JsonPointer.empty();
+    for (JsonMappingException.Reference reference : exception.getPath()) {
+      @Nullable String fieldName = reference.getFieldName();
+      if (fieldName != null) {
+        path = path.appendProperty(fieldName);
+      } else if (reference.getIndex() >= 0) {
+        path = path.appendIndex(reference.getIndex());
+      }
+    }
+    if (!path.matches() && input.at(path).isMissingNode()) {
+      return "Missing required field: `" + path + "`";
+    }
+    return path.matches()
+        ? exception.getOriginalMessage()
+        : path + ": " + exception.getOriginalMessage();
   }
 
   public @Nullable Map<String, JacksonProperty> getFieldMapping(Class<?> targetClass) {

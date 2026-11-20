@@ -56,13 +56,13 @@ public class VersionsResource {
                             }),
                     example =
                         """
-            {
-              "data": [
-                {"version":"1.0.27821","timestamp":"2025-05-07T16:29:23Z", "links": 10},
-                {"version":"1.0.27820","timestamp":"2025-05-07T16:06:12Z", "links": 0}
-              ]
-            }
-          """)),
+                          {
+                            "data": [
+                              {"version":"1.0.27821","timestamp":"2025-05-07T16:29:23Z", "links": 10},
+                              {"version":"1.0.27820","timestamp":"2025-05-07T16:06:12Z", "links": 0}
+                            ]
+                          }
+                        """)),
         @APIResponse(responseCode = "401", ref = "#/components/responses/UnauthorizedError"),
         @APIResponse(responseCode = "403", ref = "#/components/responses/ForbiddenError"),
         @APIResponse(responseCode = "500", ref = "#/components/responses/InternalError")

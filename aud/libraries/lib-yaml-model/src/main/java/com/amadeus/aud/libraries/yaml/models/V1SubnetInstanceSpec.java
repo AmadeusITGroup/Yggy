@@ -4,12 +4,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.annotation.Nullable;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** SubnetInstance specification */
+/// SubnetInstance specification
 @Schema(description = "SubnetInstance specification")
 @JsonPropertyOrder({
   V1SubnetInstanceSpec.JSON_PROPERTY_VLAN,
@@ -21,10 +20,11 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
   V1SubnetInstanceSpec.JSON_PROPERTY_PARENT,
   V1SubnetInstanceSpec.JSON_PROPERTY_CIDR,
   V1SubnetInstanceSpec.JSON_PROPERTY_DEPRECATED_STATUS,
-  V1SubnetInstanceSpec.JSON_PROPERTY_DEPRECATED_MESSAGE
+  V1SubnetInstanceSpec.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  V1SubnetInstanceSpec.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM
 })
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class V1SubnetInstanceSpec {
+public class V1SubnetInstanceSpec extends DeprecationSpec {
   public static final String JSON_PROPERTY_VLAN = "vlan";
   @Nullable private String vlan;
 
@@ -49,12 +49,6 @@ public class V1SubnetInstanceSpec {
   public static final String JSON_PROPERTY_CIDR = "cidr";
   private String cidr;
 
-  public static final String JSON_PROPERTY_DEPRECATED_STATUS = "deprecatedStatus";
-  @Nullable private DeprecatedStatus deprecatedStatus = DeprecatedStatus.NONE;
-
-  public static final String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecatedMessage";
-  @Nullable private String deprecatedMessage;
-
   public V1SubnetInstanceSpec() {}
 
   public V1SubnetInstanceSpec vlan(@Nullable String vlan) {
@@ -62,11 +56,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * The vlan that correspond to the subnet
-   *
-   * @return vlan
-   */
+  /// The vlan that correspond to the subnet
+  ///
+  /// @return vlan
   @Schema(description = "The vlan that correspond to the subnet")
   @JsonProperty(value = JSON_PROPERTY_VLAN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -85,11 +77,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * is it shared between different workload?
-   *
-   * @return isShared
-   */
+  /// is it shared between different workload?
+  ///
+  /// @return isShared
   @NotNull
   @Schema(required = true, description = "is it shared between different workload?")
   @JsonProperty(value = JSON_PROPERTY_IS_SHARED, required = true)
@@ -109,11 +99,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * is it a group of subnet?
-   *
-   * @return isGroup
-   */
+  /// is it a group of subnet?
+  ///
+  /// @return isGroup
   @Schema(description = "is it a group of subnet?")
   @JsonProperty(value = JSON_PROPERTY_IS_GROUP)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -132,11 +120,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * is the subnet for network team private usage?
-   *
-   * @return isNetworkPrivate
-   */
+  /// is the subnet for network team private usage?
+  ///
+  /// @return isNetworkPrivate
   @Schema(description = "is the subnet for network team private usage?")
   @JsonProperty(value = JSON_PROPERTY_IS_NETWORK_PRIVATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -155,11 +141,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of subnet Type
-   *
-   * @return subnetType
-   */
+  /// Name of subnet Type
+  ///
+  /// @return subnetType
   @NotNull
   @Schema(required = true, description = "Name of subnet Type")
   @JsonProperty(value = JSON_PROPERTY_SUBNET_TYPE, required = true)
@@ -179,11 +163,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of zone instances or implementation zone.
-   *
-   * @return zoneInstance
-   */
+  /// Name of zone instances or implementation zone.
+  ///
+  /// @return zoneInstance
   @NotNull
   @Schema(required = true, description = "Name of zone instances or implementation zone.")
   @JsonProperty(value = JSON_PROPERTY_ZONE_INSTANCE, required = true)
@@ -203,11 +185,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of parent in case of grouping
-   *
-   * @return parent
-   */
+  /// Name of parent in case of grouping
+  ///
+  /// @return parent
   @Schema(description = "Name of parent in case of grouping")
   @JsonProperty(value = JSON_PROPERTY_PARENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -226,11 +206,9 @@ public class V1SubnetInstanceSpec {
     return this;
   }
 
-  /**
-   * cidr
-   *
-   * @return cidr
-   */
+  /// cidr
+  ///
+  /// @return cidr
   @NotNull
   @Schema(required = true, description = "cidr")
   @JsonProperty(value = JSON_PROPERTY_CIDR, required = true)
@@ -245,57 +223,26 @@ public class V1SubnetInstanceSpec {
     this.cidr = cidr;
   }
 
+  @Override
   public V1SubnetInstanceSpec deprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
+    super.deprecatedStatus(deprecatedStatus);
     return this;
   }
 
-  /**
-   * Get deprecatedStatus
-   *
-   * @return deprecatedStatus
-   */
-  @Valid
-  @Schema(description = "Deprecated status of the subnet instance.")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable DeprecatedStatus getDeprecatedStatus() {
-    return deprecatedStatus;
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
-  }
-
+  @Override
   public V1SubnetInstanceSpec deprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
+    super.deprecatedMessage(deprecatedMessage);
     return this;
   }
 
-  /**
-   * Additional info on the deprecated component (e.g. replacement information/ owner contact
-   * details)
-   *
-   * @return deprecatedMessage
-   */
-  @Schema(
-      description =
-          "Additional info on the deprecated component (e.g. replacement information/ owner contact details)")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable String getDeprecatedMessage() {
-    return deprecatedMessage;
+  @Override
+  public V1SubnetInstanceSpec deprecationBlockingFrom(
+      @Nullable java.time.LocalDate deprecationBlockingFrom) {
+    super.deprecationBlockingFrom(deprecationBlockingFrom);
+    return this;
   }
 
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
-  }
-
-  /** Return true if this v1.SubnetInstanceSpec object is equal to o. */
+  /// Return true if this v1.SubnetInstanceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -313,8 +260,7 @@ public class V1SubnetInstanceSpec {
         && Objects.equals(this.zoneInstance, v1SubnetInstanceSpec.zoneInstance)
         && Objects.equals(this.parent, v1SubnetInstanceSpec.parent)
         && Objects.equals(this.cidr, v1SubnetInstanceSpec.cidr)
-        && Objects.equals(this.deprecatedStatus, v1SubnetInstanceSpec.deprecatedStatus)
-        && Objects.equals(this.deprecatedMessage, v1SubnetInstanceSpec.deprecatedMessage);
+        && hasSameDeprecationFields(v1SubnetInstanceSpec);
   }
 
   @Override
@@ -328,8 +274,9 @@ public class V1SubnetInstanceSpec {
         zoneInstance,
         parent,
         cidr,
-        deprecatedStatus,
-        deprecatedMessage);
+        getDeprecatedStatus(),
+        getDeprecatedMessage(),
+        getDeprecationBlockingFrom());
   }
 
   @Override
@@ -344,15 +291,21 @@ public class V1SubnetInstanceSpec {
     sb.append("    zoneInstance: ").append(toIndentedString(zoneInstance)).append("\n");
     sb.append("    parent: ").append(toIndentedString(parent)).append("\n");
     sb.append("    cidr: ").append(toIndentedString(cidr)).append("\n");
-    sb.append("    deprecatedStatus: ").append(toIndentedString(deprecatedStatus)).append("\n");
-    sb.append("    deprecatedMessage: ").append(toIndentedString(deprecatedMessage)).append("\n");
+    sb.append("    deprecatedStatus: ")
+        .append(toIndentedString(getDeprecatedStatus()))
+        .append("\n");
+    sb.append("    deprecatedMessage: ")
+        .append(toIndentedString(getDeprecatedMessage()))
+        .append("\n");
+    sb.append("    deprecationBlockingFrom: ")
+        .append(toIndentedString(getDeprecationBlockingFrom()))
+        .append("\n");
     sb.append("}");
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

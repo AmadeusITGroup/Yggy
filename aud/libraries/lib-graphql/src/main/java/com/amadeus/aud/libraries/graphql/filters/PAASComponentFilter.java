@@ -36,7 +36,7 @@ public class PAASComponentFilter {
         if (!matchesLabels(identifierMap, identifier)) {
           return false;
         }
-      } catch (ClassCastException e) {
+      } catch (ClassCastException _) {
         return false;
       }
     }

@@ -13,8 +13,8 @@ import com.amadeus.aud.libraries.engine.data.services.external.storage.StorageAc
 import com.amadeus.aud.libraries.models.parsing.JsonService;
 import com.amadeus.aud.libraries.models.parsing.ObjectMapperFactory;
 import com.amadeus.aud.libraries.models.parsing.YamlService;
+import com.amadeus.aud.libraries.yaml.models.BaseResource;
 import com.amadeus.aud.libraries.yaml.models.ModelElement;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
 import com.amadeus.aud.libraries.yaml.models.deserializers.KindBasedDeserializer;
 import com.amadeus.aud.libraries.yaml.models.utils.DefaultKindMapper;
 import com.azure.storage.blob.BlobServiceAsyncClient;
@@ -34,16 +34,13 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Service to load the core-data from the Azure Storage Account.
- *
- * <p>It uses the StorageAccountService to get either the latest tag or the specified tag from the
- * configuration property. After that, it is dumping the yaml file to the file system if the
- * dumpYaml flag is set to true. Finally, it imports the yaml file into a list of objects.
- *
- * <p>This service is blocking the Quarkus Startup event until the asynchronous process is
- * completed.
- */
+/// Service to load the core-data from the Azure Storage Account.
+///
+/// It uses the StorageAccountService to get either the latest tag or the specified tag from the
+/// configuration property. After that, it is dumping the yaml file to the file system if the
+/// dumpYaml flag is set to true. Finally, it imports the yaml file into a list of objects.
+///
+/// This service is blocking the Quarkus Startup event until the asynchronous process is completed.
 @StorageAccountQualifier
 @Singleton
 public final class AudDataStorageAccountService
@@ -85,12 +82,10 @@ public final class AudDataStorageAccountService
     this.yamlService.getMapper().registerModule(module);
   }
 
-  /**
-   * Initialize objects from a specific version or the latest version.
-   *
-   * @param version The version to load, or null for the latest
-   * @return A Uni emitting the repository with the loaded data
-   */
+  /// Initialize objects from a specific version or the latest version.
+  ///
+  /// @param version The version to load, or null for the latest
+  /// @return A Uni emitting the repository with the loaded data
   @Override
   public Uni<AudDataRepository> initObjects(String version, boolean jsonPreferred) {
     return storageAccountService.initObjects(
@@ -150,22 +145,21 @@ public final class AudDataStorageAccountService
         .emitOn(Infrastructure.getDefaultExecutor())
         .onItem()
         .transform(
-            Unchecked.function(
-                (BufferedReader[] readers) -> {
-                  try {
-                    return processResponses(version, readers, jsonPreferred);
-                  } finally {
-                    for (BufferedReader reader : readers) {
-                      if (reader != null) {
-                        try {
-                          reader.close();
-                        } catch (IOException e) {
-                          Log.warn("Failed to close reader", e);
-                        }
-                      }
+            Unchecked.function((BufferedReader[] readers) -> {
+              try {
+                return processResponses(version, readers, jsonPreferred);
+              } finally {
+                for (BufferedReader reader : readers) {
+                  if (reader != null) {
+                    try {
+                      reader.close();
+                    } catch (IOException e) {
+                      Log.warn("Failed to close reader", e);
                     }
                   }
-                }));
+                }
+              }
+            }));
   }
 
   public AudDataRepository processResponses(
@@ -179,9 +173,9 @@ public final class AudDataStorageAccountService
       processResponse(data, reader, jsonPreferred);
     }
 
-    for (Class<? extends V1Base> clazz : new DefaultKindMapper().mappings().values()) {
+    for (Class<? extends BaseResource<?>> clazz : new DefaultKindMapper().mappings().values()) {
       if (ModelElement.class.isAssignableFrom(clazz)) {
-        data.computeIfAbsent(clazz, k -> new ArrayList<>());
+        data.computeIfAbsent(clazz, _ -> new ArrayList<>());
       }
     }
 
@@ -221,17 +215,15 @@ public final class AudDataStorageAccountService
         version, audDataConfig.cloudStorage().dataContainerName(), content, blobName, true);
   }
 
-  /**
-   * Save all three core data files (API, release, and metadata) for a specific version. This method
-   * saves the files in parallel for better performance.
-   *
-   * @param version The version to save under
-   * @param apiContent The API content (JSON or YAML)
-   * @param releaseContent The release metadata content (YAML)
-   * @param metadataContent The general metadata content (YAML)
-   * @param jsonPreferred Whether to save API content as JSON or YAML
-   * @return A Uni emitting an array of saved blob items
-   */
+  /// Save all three core data files (API, release, and metadata) for a specific version. This
+  /// method saves the files in parallel for better performance.
+  ///
+  /// @param version The version to save under
+  /// @param apiContent The API content (JSON or YAML)
+  /// @param releaseContent The release metadata content (YAML)
+  /// @param metadataContent The general metadata content (YAML)
+  /// @param jsonPreferred Whether to save API content as JSON or YAML
+  /// @return A Uni emitting an array of saved blob items
   public Uni<BlockBlobItem[]> saveAllFiles(
       String version,
       String apiContent,
@@ -250,14 +242,12 @@ public final class AudDataStorageAccountService
     return Uni.combine()
         .all()
         .unis(apiBlobUni, releaseBlobUni, metadataBlobUni)
-        .with(
-            (BlockBlobItem apiBlob, BlockBlobItem releaseBlob, BlockBlobItem metadataBlob) ->
-                new BlockBlobItem[] {apiBlob, releaseBlob, metadataBlob})
+        .with((BlockBlobItem apiBlob, BlockBlobItem releaseBlob, BlockBlobItem metadataBlob) ->
+            new BlockBlobItem[] {apiBlob, releaseBlob, metadataBlob})
         .onFailure()
-        .invoke(
-            e ->
-                Log.errorf(
-                    "Failed to save one or more files to Storage Account for version %s. Error: %s",
-                    version, e));
+        .invoke(e ->
+            Log.errorf(
+                "Failed to save one or more files to Storage Account for version %s. Error: %s",
+                version, e));
   }
 }

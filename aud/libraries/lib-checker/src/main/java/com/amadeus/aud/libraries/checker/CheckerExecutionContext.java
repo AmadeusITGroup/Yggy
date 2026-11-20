@@ -4,13 +4,11 @@ import java.nio.file.Path;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Execution-scoped settings used by checks that produce auxiliary artifacts.
- *
- * <p>The checker currently executes its checks on worker threads and some check contracts do not
- * carry an execution context. The service therefore serializes complete runs while this holder is
- * active.
- */
+/// Execution-scoped settings used by checks that produce auxiliary artifacts.
+///
+/// The checker currently executes its checks on worker threads and some check contracts do not
+/// carry an execution context. The service therefore serializes complete runs while this holder is
+/// active.
 public final class CheckerExecutionContext implements AutoCloseable {
   private static final Path DEFAULT_ARTIFACT_DIRECTORY =
       Path.of("/tmp").toAbsolutePath().normalize();

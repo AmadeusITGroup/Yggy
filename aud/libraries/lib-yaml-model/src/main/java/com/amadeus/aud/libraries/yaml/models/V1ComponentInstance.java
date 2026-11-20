@@ -8,10 +8,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/**
- * Definition of a ComponentInstance. Component instance is the real deployment of your component
- * for a given purpose.
- */
+/// Definition of a ComponentInstance. Component instance is the real deployment of your component
+/// for a given purpose.
 @Schema(
     description =
         "Definition of a ComponentInstance. Component instance is the real deployment of your component for a given purpose.")
@@ -28,11 +26,9 @@ public class V1ComponentInstance extends V1BaseInstance {
     return this;
   }
 
-  /**
-   * Get spec
-   *
-   * @return spec
-   */
+  /// Get spec
+  ///
+  /// @return spec
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -60,7 +56,7 @@ public class V1ComponentInstance extends V1BaseInstance {
     return this;
   }
 
-  /** Return true if this v1.ComponentInstance object is equal to o. */
+  /// Return true if this v1.ComponentInstance object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -88,9 +84,8 @@ public class V1ComponentInstance extends V1BaseInstance {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

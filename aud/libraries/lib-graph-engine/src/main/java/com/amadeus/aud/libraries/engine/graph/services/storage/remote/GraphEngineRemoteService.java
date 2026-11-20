@@ -17,6 +17,7 @@ import jakarta.ws.rs.core.Response;
 import java.time.Duration;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeoutException;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
@@ -27,9 +28,6 @@ public class GraphEngineRemoteService implements GraphEngineService {
   private static final Duration MAX_WAIT = Duration.ofMinutes(10);
   private static final String GET_GRAPH_EDGES = "get graph edges";
   private static final String GET_GRAPH_NODES = "get graph nodes";
-
-  /** Maximum page size used when retrieving all edges for a scope (target, platform, etc.). */
-  public static final int MAX_EDGE_PAGE_SIZE = 4_000_000;
 
   record RetryConfig(int maxRetries, Duration initialBackoff, Duration maxBackoff) {
     static final RetryConfig DEFAULT =
@@ -60,7 +58,7 @@ public class GraphEngineRemoteService implements GraphEngineService {
   }
 
   private static void validateInitResponse(Response response) {
-    try {
+    try (response) {
       int status = response.getStatus();
       if (status == Response.Status.OK.getStatusCode()
           || status == Response.Status.ACCEPTED.getStatusCode()) {
@@ -68,8 +66,6 @@ public class GraphEngineRemoteService implements GraphEngineService {
       }
       throw new IllegalStateException(
           "Unexpected graph init status from connectivity engine: " + status);
-    } finally {
-      response.close();
     }
   }
 
@@ -84,11 +80,10 @@ public class GraphEngineRemoteService implements GraphEngineService {
   @Override
   public boolean isReady(String versionNumber) {
     try {
-      Response response =
+      try (Response response =
           withStrategy("get graph init status", graphEngineClient.getGraphInitStatus(versionNumber))
               .await()
-              .indefinitely();
-      try {
+              .indefinitely()) {
         int status = response.getStatus();
         if (status == Response.Status.OK.getStatusCode()) {
           return true;
@@ -101,8 +96,6 @@ public class GraphEngineRemoteService implements GraphEngineService {
             "Unexpected graph init status %s for version %s; treating as not ready",
             status, versionNumber);
         return false;
-      } finally {
-        response.close();
       }
     } catch (Exception e) {
       Log.debugf(e, "Graph version %s is not ready yet", versionNumber);
@@ -205,6 +198,14 @@ public class GraphEngineRemoteService implements GraphEngineService {
   public Uni<GraphStatistics> getGraphStatistics(String versionString) {
     return withStrategy(
         "get graph statistics", graphEngineClient.getGraphStatistics(versionString));
+  }
+
+  @Override
+  public Uni<Map<String, Long>> getDependencyInstanceLinkCounts(
+      String versionString, String scope) {
+    return withStrategy(
+        "get dependency instance link counts",
+        graphEngineClient.getDependencyInstanceLinkCounts(versionString, scope));
   }
 
   public Uni<List<String>> getAvailableVersions() {

@@ -63,7 +63,7 @@ public class IpReportService implements IpReportPort {
       relatedSubnets = findRelatedSubnets(ipAddress, subnetRepo);
       relatedComponents = findRelatedComponents(ipAddress, compRepo);
       relatedIPAddresses = findRelatedIPAddresses(ipAddress, ipRepo);
-    } catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException _) {
       return Uni.createFrom()
           .item(
               new IpResponse()
@@ -165,7 +165,7 @@ public class IpReportService implements IpReportPort {
       } else {
         return ipAddress.equals(endpointStr);
       }
-    } catch (Exception e) {
+    } catch (Exception _) {
       return false;
     }
   }

@@ -10,6 +10,7 @@ import com.amadeus.aud.libraries.engine.data.services.VersionPostInitHook;
 import com.amadeus.aud.libraries.engine.data.services.VersionPreInitHook;
 import com.amadeus.aud.libraries.engine.data.services.VersionService;
 import com.amadeus.aud.libraries.engine.data.services.external.storage.DataProcessor;
+import com.amadeus.aud.libraries.models.parsing.JsonSchemaHandler;
 import org.eclipse.microprofile.context.ManagedExecutor;
 
 public final class CoreDbServiceTestGraph {
@@ -42,8 +43,6 @@ public final class CoreDbServiceTestGraph {
         configure(new ApplicationPhaseService()),
         configure(new BlockedPortService()),
         configure(new BlacklistService()),
-        configure(new BlackListedURLService()),
-        configure(new BlackListedCIDRService()),
         componentInstanceService,
         configure(new ComponentService()),
         configure(new ConnectionApprovalComponentSkipService()),
@@ -51,6 +50,7 @@ public final class CoreDbServiceTestGraph {
         configure(new ConnectionPhaseService()),
         configure(new ConnectionService()),
         configure(new ContinentService()),
+        configure(new CustomResourceDefinitionService(new JsonSchemaHandler())),
         configure(new DependencyInstanceService()),
         configure(new DependencyService()),
         configure(new FirewallGroupService()),

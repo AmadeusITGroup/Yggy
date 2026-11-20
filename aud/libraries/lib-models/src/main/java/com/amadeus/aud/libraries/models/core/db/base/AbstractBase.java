@@ -35,7 +35,7 @@ public abstract class AbstractBase<T extends ModelElement> extends AbstractModel
     implements BomElement {
   private static final ObjectMapper mapper = new ObjectMapper();
 
-  /** The scope that the security area belongs to */
+  /// The scope that the security area belongs to
   @ManyToOne(targetEntity = Scope.class, cascade = CascadeType.ALL)
   @JoinColumn(name = "scope_id")
   private Scope scope;
@@ -59,10 +59,8 @@ public abstract class AbstractBase<T extends ModelElement> extends AbstractModel
   @Column(length = Constants.DB_STRING_LENGTH)
   private String securityJustification;
 
-  /**
-   * Metadata property can be either a V1Metadata object or a V1MetadataInstance object. It is a
-   * transient field that is not persisted in the database.
-   */
+  /// Metadata property can be either a V1Metadata object or a V1MetadataInstance object. It is a
+  /// transient field that is not persisted in the database.
   @Transient private V1Metadata metadata;
 
   private long version;
@@ -129,9 +127,7 @@ public abstract class AbstractBase<T extends ModelElement> extends AbstractModel
     return scope;
   }
 
-  /**
-   * @param data
-   */
+  /// @param data
   @Override
   public void setData(T data) {
     super.setData(data);
@@ -324,9 +320,7 @@ public abstract class AbstractBase<T extends ModelElement> extends AbstractModel
     return metadata;
   }
 
-  /**
-   * @see AbstractModelEntity
-   */
+  /// @see AbstractModelEntity
   @Override
   public String generateInstanceUniqueId() {
     return getName();

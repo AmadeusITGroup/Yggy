@@ -21,10 +21,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/**
- * \@Unremovable, because used programmatically, and quarkus is eager to remove if from the jar
- * otherwise.
- */
+/// \@Unremovable, because used programmatically, and quarkus is eager to remove if from the jar
+/// otherwise.
 @Singleton
 @Unremovable
 public class BomFromAudRepository implements Bom {
@@ -37,12 +35,10 @@ public class BomFromAudRepository implements Bom {
     this.versionBuilder = versionBuilder;
   }
 
-  /**
-   * Builds the {@link Version} for this BOM and indexes its elements by scope.
-   *
-   * <p>A built version is a snapshot: it must not be modified afterwards. Scoped {@link #list}
-   * results reflect the version as it was when this method returned.
-   */
+  /// Builds the [Version] for this BOM and indexes its elements by scope.
+  ///
+  /// A built version is a snapshot: it must not be modified afterwards. Scoped [#list] results
+  /// reflect the version as it was when this method returned.
   public void initWithAudDataRepository(AudDataRepository audDataRepository) {
     this.version = this.versionBuilder.buildVersion("999.999.999", audDataRepository);
     this.versionIndex = this.version == null ? null : VersionIndex.of(this.version);
@@ -61,13 +57,11 @@ public class BomFromAudRepository implements Bom {
     return output;
   }
 
-  /**
-   * Lists the elements of a type, optionally restricted to a domain.
-   *
-   * <p>Scoped results come from an index built by {@link #initWithAudDataRepository}, so they
-   * reflect the {@link Version} as built: changes made to it afterwards are not seen. If the index
-   * does not cover the current version or repository, the repository is scanned instead.
-   */
+  /// Lists the elements of a type, optionally restricted to a domain.
+  ///
+  /// Scoped results come from an index built by [#initWithAudDataRepository], so they reflect the
+  /// [Version] as built: changes made to it afterwards are not seen. If the index does not cover
+  /// the current version or repository, the repository is scanned instead.
   @Override
   public <T extends BomElement> Collection<T> list(Class<T> type, @Nullable CharSequence domain) {
     ConcurrentRepository<T> repository = this.version.getRepository(type);
@@ -112,17 +106,15 @@ public class BomFromAudRepository implements Bom {
     return output;
   }
 
-  /** Model entities that are not {@link AbstractBase} are returned for every domain. */
+  /// Model entities that are not [AbstractBase] are returned for every domain.
   private static boolean isAlwaysIncluded(BomElement element) {
     return element instanceof AbstractModelEntity<?> && !(element instanceof AbstractBase<?>);
   }
 
-  /**
-   * Scope indexes of every repository of one {@link Version}, built once the version is built.
-   *
-   * @param version the version the index was built from, compared by identity
-   * @param byRepository index per repository, keyed by repository identity
-   */
+  /// Scope indexes of every repository of one [Version], built once the version is built.
+  ///
+  /// @param version the version the index was built from, compared by identity
+  /// @param byRepository index per repository, keyed by repository identity
   private record VersionIndex(
       Version version, Map<ConcurrentRepository<?>, ScopeIndex<?>> byRepository) {
     static VersionIndex of(Version version) {
@@ -137,12 +129,10 @@ public class BomFromAudRepository implements Bom {
     }
   }
 
-  /**
-   * Elements of one repository grouped by scope name. Immutable.
-   *
-   * @param byScope elements per scope name
-   * @param alwaysIncluded elements returned for every domain, see {@link #isAlwaysIncluded}
-   */
+  /// Elements of one repository grouped by scope name. Immutable.
+  ///
+  /// @param byScope elements per scope name
+  /// @param alwaysIncluded elements returned for every domain, see [#isAlwaysIncluded]
   private record ScopeIndex<T extends BomElement>(
       Map<String, List<T>> byScope, List<T> alwaysIncluded) {
     static <T extends BomElement> ScopeIndex<T> of(Collection<T> elements) {
@@ -153,7 +143,7 @@ public class BomFromAudRepository implements Bom {
           alwaysIncluded.add(element);
         } else if (element.getScope() != null && element.getScope().getName() != null) {
           byScope
-              .computeIfAbsent(element.getScope().getName(), (String scope) -> new ArrayList<>())
+              .computeIfAbsent(element.getScope().getName(), (String _) -> new ArrayList<>())
               .add(element);
         }
       }

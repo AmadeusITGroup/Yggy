@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Map;
 import java.util.Objects;
 
-/** Abstract class for oneOf,anyOf schemas defined in OpenAPI spec */
+/// Abstract class for oneOf,anyOf schemas defined in OpenAPI spec
 public abstract class AbstractOpenApiSchema {
 
   // store the actual instance of the schema/object
@@ -21,38 +21,30 @@ public abstract class AbstractOpenApiSchema {
     this.isNullable = isNullable;
   }
 
-  /**
-   * Get the list of oneOf/anyOf composed schemas allowed to be stored in this object
-   *
-   * @return an instance of the actual schema/object
-   */
+  /// Get the list of oneOf/anyOf composed schemas allowed to be stored in this object
+  ///
+  /// @return an instance of the actual schema/object
   public abstract Map<String, Class<?>> getSchemas();
 
-  /**
-   * Get the actual instance
-   *
-   * @return an instance of the actual schema/object
-   */
+  /// Get the actual instance
+  ///
+  /// @return an instance of the actual schema/object
   @JsonValue
   public Object getActualInstance() {
     return instance;
   }
 
-  /**
-   * Set the actual instance
-   *
-   * @param instance the actual instance of the schema/object
-   */
+  /// Set the actual instance
+  ///
+  /// @param instance the actual instance of the schema/object
   public void setActualInstance(Object instance) {
     this.instance = instance;
   }
 
-  /**
-   * Get the instant recursively when the schemas defined in oneOf/anyof happen to be oneOf/anyOf
-   * schema as well
-   *
-   * @return an instance of the actual schema/object
-   */
+  /// Get the instant recursively when the schemas defined in oneOf/anyof happen to be oneOf/anyOf
+  /// schema as well
+  ///
+  /// @return an instance of the actual schema/object
   public Object getActualInstanceRecursively() {
     return getActualInstanceRecursively(this);
   }
@@ -67,11 +59,9 @@ public abstract class AbstractOpenApiSchema {
     }
   }
 
-  /**
-   * Get the schema type (e.g. anyOf, oneOf)
-   *
-   * @return the schema type
-   */
+  /// Get the schema type (e.g. anyOf, oneOf)
+  ///
+  /// @return the schema type
   public String getSchemaType() {
     return schemaType;
   }
@@ -87,9 +77,8 @@ public abstract class AbstractOpenApiSchema {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
@@ -112,11 +101,9 @@ public abstract class AbstractOpenApiSchema {
     return Objects.hash(instance, isNullable, schemaType);
   }
 
-  /**
-   * Is nullable
-   *
-   * @return true if it's nullable
-   */
+  /// Is nullable
+  ///
+  /// @return true if it's nullable
   public Boolean isNullable() {
     if (Boolean.TRUE.equals(isNullable)) {
       return Boolean.TRUE;

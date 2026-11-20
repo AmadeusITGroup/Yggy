@@ -94,10 +94,8 @@ public class FirewallObjectGroupFilter {
         && FilterUtils.allLabelsMatch(labels, objectGroup.getLabels());
   }
 
-  /**
-   * All endpoint filters must match at least one endpoint in the object group. If no endpoint
-   * filters are specified, this returns true.
-   */
+  /// All endpoint filters must match at least one endpoint in the object group. If no endpoint
+  /// filters are specified, this returns true.
   private boolean matchesAllEndpoints(List<Endpoint> objectGroupEndpoints) {
     if (endpoints.isEmpty()) {
       return true;

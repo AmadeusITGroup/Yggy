@@ -26,6 +26,7 @@ import com.amadeus.aud.libraries.models.core.db.Service;
 import com.amadeus.aud.libraries.models.core.db.Target;
 import io.smallrye.mutiny.Uni;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -33,6 +34,97 @@ import org.junit.jupiter.api.Test;
 import org.mockito.invocation.InvocationOnMock;
 
 class InProcessGraphEngineServiceTest {
+
+  @Test
+  void countsLinksByDependencyOwnerIncludingZeroCountsAndIsolatesVersions() {
+    DependencyInstance first = dependencyInstance("lz-a***same-name", "owner");
+    DependencyInstance second = dependencyInstance("lz-b***same-name", "owner");
+    DependencyInstance unused = dependencyInstance("lz-a***unused", "owner");
+    DependencyInstance foreign = dependencyInstance("lz-a***foreign", "source");
+    Version firstVersion = versionWithDependencies("1.0.0", first, second, unused, foreign);
+    Version secondVersion = versionWithDependencies("1.0.1", first, unused);
+
+    ComponentInstance source = new ComponentInstance();
+    source.setUniqueIdFrom("source");
+    source.setName("source");
+    Scope sourceScope = new Scope();
+    sourceScope.setName("source");
+    source.setScope(sourceScope);
+    ComponentInstance destination = new ComponentInstance();
+    destination.setUniqueIdFrom("destination");
+    destination.setName("destination");
+    destination.setScope(sourceScope);
+    Service firstService = new Service();
+    firstService.setName("service-1");
+    Service secondService = new Service();
+    secondService.setName("service-2");
+
+    Map<String, List<Edge>> edgesByVersion =
+        Map.of(
+            "1.0.0",
+            List.of(
+                new Edge(source, destination, first, firstService, true),
+                new Edge(source, destination, first, secondService, false),
+                new Edge(source, destination, second, firstService, true),
+                new Edge(source, destination, foreign, firstService, true)),
+            "1.0.1",
+            List.of(new Edge(source, destination, first, firstService, true)));
+    GraphService graphService = mock(GraphService.class);
+    doAnswer(
+            (InvocationOnMock invocation) -> {
+              GraphBuilder builder = invocation.getArgument(0);
+              Version version = invocation.getArgument(1);
+              builder.putNode(source.id(), source);
+              builder.putNode(destination.id(), destination);
+              for (Edge edge : edgesByVersion.get(version.getVersionNumber())) {
+                builder.putEdge(edge.getId(), edge);
+              }
+              return null;
+            })
+        .when(graphService)
+        .populateGraphFromDependencies(any(GraphBuilder.class), any(Version.class));
+    DataEngine dataEngine = mock(DataEngine.class);
+    doReturn(Uni.createFrom().item(firstVersion)).when(dataEngine).getVersion("1.0.0");
+    doReturn(Uni.createFrom().item(secondVersion)).when(dataEngine).getVersion("latest");
+    AudModelConfig config = mock(AudModelConfig.class);
+    doReturn(Optional.empty()).when(config).caffeineCache();
+    InProcessGraphEngineService sut =
+        new InProcessGraphEngineService(graphService, dataEngine, config);
+
+    assertThat(sut.getDependencyInstanceLinkCounts("1.0.0", "OWNER").await().indefinitely())
+        .containsExactlyInAnyOrderEntriesOf(
+            Map.of(first.id(), 2L, second.id(), 1L, unused.id(), 0L));
+    assertThat(sut.getDependencyInstanceLinkCounts("latest", "owner").await().indefinitely())
+        .containsExactlyInAnyOrderEntriesOf(Map.of(first.id(), 1L, unused.id(), 0L));
+    assertThat(sut.getDependencyInstanceLinkCounts("1.0.0", "source").await().indefinitely())
+        .containsExactlyInAnyOrderEntriesOf(Map.of(foreign.id(), 1L));
+    assertThat(sut.getDependencyInstanceLinkCounts("1.0.0", "empty").await().indefinitely())
+        .isEmpty();
+    verify(graphService, times(1))
+        .populateGraphFromDependencies(any(GraphBuilder.class), eq(firstVersion));
+  }
+
+  private static DependencyInstance dependencyInstance(String id, String scopeName) {
+    Scope scope = new Scope();
+    scope.setName(scopeName);
+    DependencyInstance instance = new DependencyInstance();
+    instance.setUniqueIdFrom(id);
+    instance.setName("same-name");
+    instance.setScope(scope);
+    return instance;
+  }
+
+  private static Version versionWithDependencies(
+      String versionNumber, DependencyInstance... instances) {
+    Version version = new Version();
+    version.setVersionNumber(versionNumber);
+    DependencyInstancesRepository repository = new DependencyInstancesRepository();
+    for (DependencyInstance instance : instances) {
+      repository.put(instance.id(), instance);
+    }
+    version.setDependencyInstancesRepository(repository);
+    return version;
+  }
 
   @Test
   void queryApisAcceptNullFiltersAndReturnUnfilteredData() {
@@ -114,13 +206,16 @@ class InProcessGraphEngineServiceTest {
         .isInstanceOf(RuntimeException.class)
         .hasMessageContaining("boom");
 
-    assertThatThrownBy(
-            () ->
-                sut.getGraphNodesByTargets("bad-version", 0, 10, List.of("target"))
-                    .await()
-                    .indefinitely())
+    assertThatThrownBy(() ->
+            sut.getGraphNodesByTargets("bad-version", 0, 10, List.of("target"))
+                .await()
+                .indefinitely())
         .isInstanceOf(RuntimeException.class)
         .hasMessageContaining("boom");
+
+    assertThatThrownBy(() ->
+            sut.getDependencyInstanceLinkCounts("bad-version", "scope").await().indefinitely())
+        .isSameAs(boom);
   }
 
   private static final class GraphFixture {

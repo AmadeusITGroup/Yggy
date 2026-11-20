@@ -7,7 +7,7 @@ import jakarta.annotation.Nullable;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1ServicetagSpec */
+/// V1ServicetagSpec
 @JsonPropertyOrder({V1ServicetagSpec.JSON_PROPERTY_ANY_NEEDED_IN_NSG})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class V1ServicetagSpec {
@@ -21,11 +21,9 @@ public class V1ServicetagSpec {
     return this;
   }
 
-  /**
-   * is Namespace authorized in other scopes ?
-   *
-   * @return anyNeededInNsg
-   */
+  /// is Namespace authorized in other scopes ?
+  ///
+  /// @return anyNeededInNsg
   @Schema(description = "is Namespace authorized in other scopes ?")
   @JsonProperty(value = JSON_PROPERTY_ANY_NEEDED_IN_NSG)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -39,7 +37,7 @@ public class V1ServicetagSpec {
     this.anyNeededInNsg = anyNeededInNsg;
   }
 
-  /** Return true if this v1.ServicetagSpec object is equal to o. */
+  /// Return true if this v1.ServicetagSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -66,9 +64,8 @@ public class V1ServicetagSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

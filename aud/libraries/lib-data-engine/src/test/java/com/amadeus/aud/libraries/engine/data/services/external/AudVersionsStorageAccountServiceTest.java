@@ -146,10 +146,10 @@ class AudVersionsStorageAccountServiceTest {
           sut.listAllVersions().await().atMost(ExternalServiceTestFixture.TIMEOUT);
 
       assertThat(versions).hasSize(2);
-      assertThat(versions.get(0).version()).isEqualTo("2.0.0");
-      assertThat(versions.get(0).timestamp())
+      assertThat(versions.getFirst().version()).isEqualTo("2.0.0");
+      assertThat(versions.getFirst().timestamp())
           .isEqualTo(OffsetDateTime.parse("2026-04-08T08:43:32Z"));
-      assertThat(versions.get(0).links()).isEqualTo(5);
+      assertThat(versions.getFirst().links()).isEqualTo(5);
       assertThat(versions.get(1).version()).isEqualTo("1.2.3");
       assertThat(versions.get(1).links()).isZero();
       verify(containerClient).getBlobAsyncClient("versions_history.jsonl");

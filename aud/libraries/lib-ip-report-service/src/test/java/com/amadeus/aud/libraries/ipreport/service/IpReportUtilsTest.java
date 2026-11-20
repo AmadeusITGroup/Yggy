@@ -15,6 +15,13 @@ import com.amadeus.aud.libraries.models.core.db.Region;
 import com.amadeus.aud.libraries.models.core.db.SubnetInstance;
 import com.amadeus.aud.libraries.models.core.db.Target;
 import com.amadeus.aud.libraries.models.core.db.ZoneInstance;
+import com.amadeus.aud.libraries.yaml.models.V1LandingZone;
+import com.amadeus.aud.libraries.yaml.models.V1MetadataInstance;
+import com.amadeus.aud.libraries.yaml.models.V1Region;
+import com.amadeus.aud.libraries.yaml.models.V1SubnetInstance;
+import com.amadeus.aud.libraries.yaml.models.V1SubnetInstanceSpec;
+import com.amadeus.aud.libraries.yaml.models.V1Target;
+import com.amadeus.aud.libraries.yaml.models.V1TargetSpec;
 import java.util.Collections;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -96,6 +103,40 @@ class IpReportUtilsTest {
       assertThat(result.getIzUrlHash()).isEqualTo("zoneHash");
       assertThat(result.getAsIncoming()).isNotNull();
       assertThat(result.getAsOutgoing()).isNotNull();
+    }
+
+    @Test
+    void withCloudTargetWithoutFirewallGroups() {
+      // Arrange: real model objects; the target's firewall-group relationship is never set
+      V1Target v1Target =
+          new V1Target()
+              .metadata(new V1MetadataInstance().name("Production"))
+              .spec(new V1TargetSpec().isCloud(true));
+      Target target = new Target(v1Target);
+
+      Region region =
+          new Region(new V1Region().metadata(new V1MetadataInstance().name("eu-west-1")));
+
+      LandingZone landingZone =
+          new LandingZone(
+              new V1LandingZone().metadata(new V1MetadataInstance().name("LandingZoneTest")));
+      landingZone.setTarget(target);
+      landingZone.setRegion(region);
+
+      V1SubnetInstance v1SubnetInstance =
+          new V1SubnetInstance()
+              .spec(new V1SubnetInstanceSpec().subnetType("Private").cidr("10.0.0.0/24"));
+      v1SubnetInstance.metadata(new V1MetadataInstance().name("TestSubnet"));
+      SubnetInstance subnetInstance = new SubnetInstance(v1SubnetInstance);
+      subnetInstance.setLandingZone(landingZone);
+
+      // Act
+      IpReportSubnet result = IpReportUtils.toIpReportSubnet(subnetInstance);
+
+      // Assert
+      assertThat(result).isNotNull();
+      assertThat(result.getTarget()).isEqualTo("Production");
+      assertThat(result.getFirewallgroup()).isEmpty();
     }
 
     @Test

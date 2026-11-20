@@ -45,20 +45,19 @@ class V2EndpointsPathConventionTest {
             .as(
                 """
                 '%s' has path '%s': any 'versions/' segment must use '{version}' as a path\
-                 parameter, not a hard-coded version string""",
+                 parameter, not a hard-coded version string\
+                """,
                 location, path)
             .matches(".*versions/[{]version[}].*");
       }
     }
   }
 
-  /**
-   * Finds all methods annotated with {@link Path} in every class belonging to this package.
-   *
-   * <p>Uses {@link ClassLoader#getResources(String)} (plural) so that both {@code target/classes}
-   * and {@code target/test-classes} are scanned — the two separate output directories that Maven
-   * uses for production and test sources respectively.
-   */
+  /// Finds all methods annotated with [Path] in every class belonging to this package.
+  ///
+  /// Uses [ClassLoader#getResources(String)] (plural) so that both `target/classes` and
+  /// `target/test-classes` are scanned — the two separate output directories that Maven uses for
+  /// production and test sources respectively.
   private List<Method> findPathAnnotatedMethods() throws Exception {
     String packagePath = PACKAGE_NAME.replace('.', '/');
     ClassLoader classLoader = Thread.currentThread().getContextClassLoader();

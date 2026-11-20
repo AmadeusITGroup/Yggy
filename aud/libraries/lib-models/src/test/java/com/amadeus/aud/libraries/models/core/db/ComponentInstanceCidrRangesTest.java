@@ -91,8 +91,8 @@ class ComponentInstanceCidrRangesTest {
     List<ComponentInstance.CidrRange> inList = result.get("in");
     assertThat(inList).hasSize(2);
 
-    assertThat(inList.get(0).value()).isEqualTo("10.0.0.0/24");
-    assertThat(inList.get(0).name()).isEqualTo("in-name");
+    assertThat(inList.getFirst().value()).isEqualTo("10.0.0.0/24");
+    assertThat(inList.getFirst().name()).isEqualTo("in-name");
     assertThat(inList.get(1).value()).isEqualTo("10.0.2.0/24");
     assertThat(inList.get(1).name()).isEqualTo("paas-name");
   }
@@ -310,11 +310,10 @@ class ComponentInstanceCidrRangesTest {
     ci.setDeployComponentInstance(hostingPlatform);
 
     assertThat(ci.getCidrRanges().get("in"))
-        .anySatisfy(
-            (ComponentInstance.CidrRange range) -> {
-              assertThat(range.value()).isEqualTo("10.5.0.42/32");
-              assertThat(range.name()).isEqualTo("hello.example.net");
-            });
+        .anySatisfy((ComponentInstance.CidrRange range) -> {
+          assertThat(range.value()).isEqualTo("10.5.0.42/32");
+          assertThat(range.name()).isEqualTo("hello.example.net");
+        });
   }
 
   @Test

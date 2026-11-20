@@ -88,11 +88,10 @@ void processConfig(AdrConfig config) throws IOException {
         .filter(f -> f.toString().endsWith(".md"))
         .filter(f -> !skippedFiles.contains(f.getFileName().toString()))
         .filter(f -> config.filePattern().matcher(f.getFileName().toString()).matches())
-        .forEach(
-            f -> {
-              System.out.println("  Processing: " + f);
-              parseAdrRow(f, linkPrefix).ifPresent(rows::add);
-            });
+        .forEach(f -> {
+          System.out.println("  Processing: " + f);
+          parseAdrRow(f, linkPrefix).ifPresent(rows::add);
+        });
   }
   System.out.println("  Found " + rows.size() + " ADR entries in " + adrDir);
 

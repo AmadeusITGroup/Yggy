@@ -153,13 +153,12 @@ class RunnerTest {
   private void validateLast(List<Collection<Message>> messages) {
     messages
         .getLast()
-        .forEach(
-            (Message message) -> {
-              assertThat(message.level()).isEqualTo(Level.CONTEXT);
-              assertThat(message.details()).isNull();
-              assertThat(message.links()).isEmpty();
-              assertThat(message.transitional()).isNull();
-            });
+        .forEach((Message message) -> {
+          assertThat(message.level()).isEqualTo(Level.CONTEXT);
+          assertThat(message.details()).isNull();
+          assertThat(message.links()).isEmpty();
+          assertThat(message.transitional()).isNull();
+        });
   }
 
   private static List<Message> firstMessage() {
@@ -178,7 +177,7 @@ class RunnerTest {
   void singleFileChecks() throws Exception {
     URI uri = URI.create("file://hello.yaml");
     Message message = Message.info("FC00012", "File check passed", null, null, List.of(uri));
-    FileCheck fileCheck = (domain, path) -> List.of(message);
+    FileCheck fileCheck = (_, _) -> List.of(message);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(3);
     Runner sut =
         runnerBuilder()
@@ -190,14 +189,13 @@ class RunnerTest {
                       CharSequence name,
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            queue.put(check.call());
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        queue.put(check.call());
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return false;
                   }
 
@@ -223,7 +221,7 @@ class RunnerTest {
   void singleModelsChecks() throws Exception {
     URI uri = URI.create("file://hello.yaml");
     Message message = Message.info("FC00012", "Models check passed", null, null, List.of(uri));
-    ModelsCheck modelsCheck = (domain, models) -> List.of(message);
+    ModelsCheck modelsCheck = (_, _) -> List.of(message);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(3);
     Runner sut =
         runnerBuilder()
@@ -235,14 +233,13 @@ class RunnerTest {
                       CharSequence name,
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            queue.put(check.call());
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        queue.put(check.call());
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return false;
                   }
 
@@ -268,7 +265,7 @@ class RunnerTest {
   void singleBomChecks() throws Exception {
     URI uri = URI.create("file://hello.yaml");
     Message message = Message.info("FC00012", "Bom check passed", null, null, List.of(uri));
-    BomCheck bomCheck = (CharSequence domain, Bom bom) -> List.of(message);
+    BomCheck bomCheck = (CharSequence _, Bom _) -> List.of(message);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(3);
     Runner sut =
         runnerBuilder()
@@ -280,14 +277,13 @@ class RunnerTest {
                       CharSequence name,
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            queue.put(check.call());
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        queue.put(check.call());
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return false;
                   }
 
@@ -313,7 +309,7 @@ class RunnerTest {
   void singleOtherChecks() throws Exception {
     URI uri = URI.create("file://hello.yaml");
     Message message = Message.info("FC00012", "Models check passed", null, null, List.of(uri));
-    OtherCheck otherCheck = (CharSequence domain, Bom bom, List<Link> links) -> List.of(message);
+    OtherCheck otherCheck = (CharSequence _, Bom _, List<Link> _) -> List.of(message);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(3);
     Runner sut =
         runnerBuilder()
@@ -325,14 +321,13 @@ class RunnerTest {
                       CharSequence name,
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            queue.put(check.call());
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        queue.put(check.call());
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return false;
                   }
 
@@ -367,11 +362,10 @@ class RunnerTest {
         Message.warning("D000012", "Domain check not passed", details, transitional, List.of(uri));
     Message otherCheckMessage =
         Message.error("FC00012", "Other check not passed", details, transitional, List.of(uri));
-    FileCheck fileCheck = (domain, path) -> List.of(fileCheckMessage);
-    DomainCheck domainCheck = (domain, models) -> List.of(domainCheckMessages);
-    ModelsCheck modelsCheck = (domain, models) -> List.of(modelsCheckMessage);
-    OtherCheck otherCheck =
-        (CharSequence domain, Bom bom, List<Link> links) -> List.of(otherCheckMessage);
+    FileCheck fileCheck = (_, _) -> List.of(fileCheckMessage);
+    DomainCheck domainCheck = (_, _) -> List.of(domainCheckMessages);
+    ModelsCheck modelsCheck = (_, _) -> List.of(modelsCheckMessage);
+    OtherCheck otherCheck = (CharSequence _, Bom _, List<Link> _) -> List.of(otherCheckMessage);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(6);
     Runner sut =
         runnerBuilder()
@@ -383,14 +377,13 @@ class RunnerTest {
                       CharSequence name,
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            queue.put(check.call());
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        queue.put(check.call());
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return false;
                   }
 
@@ -424,8 +417,8 @@ class RunnerTest {
         Message.error("FC00012", "File check not passed", details, transitional, List.of(uri));
     Message modelsCheckMessage =
         Message.warning("FC00012", "Model check not passed", details, transitional, List.of(uri));
-    FileCheck fileCheck = (domain, path) -> List.of(fileCheckMessage);
-    ModelsCheck modelsCheck = (domain, models) -> List.of(modelsCheckMessage);
+    FileCheck fileCheck = (_, _) -> List.of(fileCheckMessage);
+    ModelsCheck modelsCheck = (_, _) -> List.of(modelsCheckMessage);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(3);
     Runner sut =
         runnerBuilder()
@@ -438,18 +431,17 @@ class RunnerTest {
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
                     AtomicBoolean error = new AtomicBoolean(false);
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            Collection<Message> checkMessages = check.call();
-                            if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
-                              error.set(true);
-                            }
-                            queue.put(checkMessages);
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        Collection<Message> checkMessages = check.call();
+                        if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
+                          error.set(true);
+                        }
+                        queue.put(checkMessages);
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return error.get();
                   }
 
@@ -479,8 +471,8 @@ class RunnerTest {
         Message.warning("FC00012", "File check not passed", details, null, List.of(uri));
     Message domainCheckMessages =
         Message.error("FC00012", "Domain check not passed", details, null, List.of(uri));
-    FileCheck fileCheck = (domain, path) -> List.of(fileCheckMessage);
-    DomainCheck domainCheck = (domain, models) -> List.of(domainCheckMessages);
+    FileCheck fileCheck = (_, _) -> List.of(fileCheckMessage);
+    DomainCheck domainCheck = (_, _) -> List.of(domainCheckMessages);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(4);
     Runner sut =
         runnerBuilder()
@@ -493,18 +485,17 @@ class RunnerTest {
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
                     AtomicBoolean error = new AtomicBoolean(false);
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            Collection<Message> checkMessages = check.call();
-                            if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
-                              error.set(true);
-                            }
-                            queue.put(checkMessages);
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        Collection<Message> checkMessages = check.call();
+                        if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
+                          error.set(true);
+                        }
+                        queue.put(checkMessages);
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return error.get();
                   }
 
@@ -535,8 +526,8 @@ class RunnerTest {
         Message.warning("FC00012", "File check not passed", details, null, List.of(uri));
     Message modelsCheckMessage =
         Message.error("FC00012", "Model check not passed", details, null, List.of(uri));
-    FileCheck fileCheck = (domain, path) -> List.of(fileCheckMessage);
-    ModelsCheck modelsCheck = (domain, models) -> List.of(modelsCheckMessage);
+    FileCheck fileCheck = (_, _) -> List.of(fileCheckMessage);
+    ModelsCheck modelsCheck = (_, _) -> List.of(modelsCheckMessage);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(4);
     Runner sut =
         runnerBuilder()
@@ -549,18 +540,17 @@ class RunnerTest {
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
                     AtomicBoolean error = new AtomicBoolean(false);
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            Collection<Message> checkMessages = check.call();
-                            if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
-                              error.set(true);
-                            }
-                            queue.put(checkMessages);
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        Collection<Message> checkMessages = check.call();
+                        if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
+                          error.set(true);
+                        }
+                        queue.put(checkMessages);
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return error.get();
                   }
 
@@ -593,9 +583,9 @@ class RunnerTest {
         Message.warning("FC00012", "Model check not passed", details, null, List.of(uri));
     Message bomCheckMessage =
         Message.error("FC00012", "Model check not passed", details, null, List.of(uri));
-    FileCheck fileCheck = (domain, path) -> List.of(fileCheckMessage);
-    ModelsCheck modelsCheck = (domain, models) -> List.of(modelsCheckMessage);
-    BomCheck bomCheck = (domain, bom) -> List.of(bomCheckMessage);
+    FileCheck fileCheck = (_, _) -> List.of(fileCheckMessage);
+    ModelsCheck modelsCheck = (_, _) -> List.of(modelsCheckMessage);
+    BomCheck bomCheck = (_, _) -> List.of(bomCheckMessage);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(5);
     Runner sut =
         runnerBuilder()
@@ -608,18 +598,17 @@ class RunnerTest {
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
                     AtomicBoolean error = new AtomicBoolean(false);
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            Collection<Message> checkMessages = check.call();
-                            if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
-                              error.set(true);
-                            }
-                            queue.put(checkMessages);
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        Collection<Message> checkMessages = check.call();
+                        if (checkMessages.stream().anyMatch(m -> m.level() == Level.ERROR)) {
+                          error.set(true);
+                        }
+                        queue.put(checkMessages);
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return error.get();
                   }
 
@@ -655,7 +644,7 @@ class RunnerTest {
             null,
             null,
             List.of());
-    OtherCheck otherCheck = (CharSequence domain, Bom bom, List<Link> links) -> List.of(message);
+    OtherCheck otherCheck = (CharSequence _, Bom _, List<Link> _) -> List.of(message);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(3);
     Runner sut =
         runnerBuilder()
@@ -669,14 +658,13 @@ class RunnerTest {
                       CharSequence name,
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            queue.put(check.call());
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        queue.put(check.call());
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return false;
                   }
 
@@ -703,7 +691,7 @@ class RunnerTest {
     URI uri = URI.create("file://hello.yaml");
     Message message = Message.info("FC00012", "Global check passed", null, null, List.of(uri));
     GlobalCheck globalCheck =
-        (Collection<String> domains, Models models, Bom bom, List<Link> links) -> List.of(message);
+        (Collection<String> _, Models _, Bom _, List<Link> _) -> List.of(message);
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(3);
     Runner sut =
         runnerBuilder()
@@ -715,14 +703,13 @@ class RunnerTest {
                       CharSequence name,
                       Collection<WrappedCaller> checks,
                       BlockingQueue<Collection<Message>> queue) {
-                    checks.forEach(
-                        (Callable<Collection<Message>> check) -> {
-                          try {
-                            queue.put(check.call());
-                          } catch (Exception e) {
-                            throw new RuntimeException(e);
-                          }
-                        });
+                    checks.forEach((Callable<Collection<Message>> check) -> {
+                      try {
+                        queue.put(check.call());
+                      } catch (Exception e) {
+                        throw new RuntimeException(e);
+                      }
+                    });
                     return false;
                   }
 
@@ -747,7 +734,7 @@ class RunnerTest {
   @DisplayName("Optional.empty() path skips FileChecks")
   void emptyPathBypassesFileChecks() throws Exception {
     FileCheck fileCheck =
-        (CharSequence domain, Path path) -> {
+        (CharSequence _, Path _) -> {
           throw new AssertionError(
               "FileCheck should not be invoked when running with Optional.empty() path");
         };
@@ -764,7 +751,7 @@ class RunnerTest {
   }
 
   private Runner modelsCheckRunner(Models modelsMock) {
-    ModelsCheck modelsCheck = (domain, models) -> List.of();
+    ModelsCheck modelsCheck = (_, _) -> List.of();
     CheckRunner checkRunner = Mockito.mock(CheckRunner.class);
     return runnerBuilder()
         .withCdiSupplier(cdiSupplier(modelsMock))
@@ -803,20 +790,19 @@ class RunnerTest {
   void multiDomainOtherChecks() throws Exception {
     List<String> executedDomains = new ArrayList<>();
     OtherCheck otherCheck =
-        (CharSequence domain, Bom bom, List<Link> links) -> {
+        (CharSequence domain, Bom _, List<Link> _) -> {
           executedDomains.add(domain.toString());
           return List.of();
         };
     CheckRunner checkRunner = Mockito.mock(CheckRunner.class);
     Mockito.when(checkRunner.runChecks(Mockito.any(), Mockito.any(), Mockito.any()))
-        .thenAnswer(
-            (InvocationOnMock inv) -> {
-              Collection<WrappedCaller> callers = inv.getArgument(1);
-              for (WrappedCaller caller : callers) {
-                caller.call();
-              }
-              return false;
-            });
+        .thenAnswer((InvocationOnMock inv) -> {
+          Collection<WrappedCaller> callers = inv.getArgument(1);
+          for (WrappedCaller caller : callers) {
+            caller.call();
+          }
+          return false;
+        });
 
     Runner sut =
         runnerBuilder().withChecks(List.of(otherCheck)).withCheckRunner(checkRunner).build();
@@ -857,14 +843,12 @@ class RunnerTest {
         Message.error(
             TestErrorCode.GC00001.name(), "Global check failed", details, null, List.of(uri));
 
-    FileCheck fileCheck = (domain, path) -> List.of(fileCheckError);
-    ModelsCheck modelsCheck = (domain, models) -> List.of(modelsCheckError);
-    BomCheck bomCheck = (domain, bom) -> List.of(bomCheckError);
-    OtherCheck otherCheck =
-        (CharSequence domain, Bom bom, List<Link> links) -> List.of(otherCheckError);
+    FileCheck fileCheck = (_, _) -> List.of(fileCheckError);
+    ModelsCheck modelsCheck = (_, _) -> List.of(modelsCheckError);
+    BomCheck bomCheck = (_, _) -> List.of(bomCheckError);
+    OtherCheck otherCheck = (CharSequence _, Bom _, List<Link> _) -> List.of(otherCheckError);
     GlobalCheck globalCheck =
-        (Collection<String> domains, Models models, Bom bom, List<Link> links) ->
-            List.of(globalCheckError);
+        (Collection<String> _, Models _, Bom _, List<Link> _) -> List.of(globalCheckError);
 
     BlockingQueue<Collection<Message>> queue = new ArrayBlockingQueue<>(10);
     Runner sut =

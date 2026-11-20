@@ -39,7 +39,12 @@ public class CloudProtectedTargetsResource {
   @Produces(MediaType.APPLICATION_JSON)
   @Operation(
       summary = "Get Cloud Protected Targets for specific version",
-      description = "Retrieves the cloud protected targets for specific version.")
+      description =
+          """
+          Retrieves the cloud protected targets for specific version.
+
+          A Cloud Protected Target is a cloud target that has a non empty list of firewall groups associated to it.\
+          """)
   @Tags(value = @Tag(name = "api"))
   @APIResponses(
       value = {

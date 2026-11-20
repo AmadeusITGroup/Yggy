@@ -79,8 +79,7 @@ class LocalFileServiceTest {
       Files.writeString(temporaryDirectory.resolve("1.9.9").resolve("api.yml"), "older-content");
       Files.writeString(latestDirectory.resolve("api.yml"), "latest-content");
       LocalFileDataProcessor<String> processor =
-          (String version, String[] responses, boolean jsonPreferred) ->
-              version + ":" + responses[0];
+          (String version, String[] responses, boolean _) -> version + ":" + responses[0];
 
       String result =
           sut.initObjects(requestedVersion, new String[] {"api.yml"}, processor, false)
@@ -93,7 +92,7 @@ class LocalFileServiceTest {
     @Test
     void emptyFileListStillInvokesProcessor() {
       LocalFileDataProcessor<Integer> processor =
-          (String version, String[] responses, boolean jsonPreferred) -> responses.length;
+          (String _, String[] responses, boolean _) -> responses.length;
 
       Integer responseCount =
           sut.initObjects("3.4.5", new String[0], processor, true).await().atMost(TIMEOUT);
@@ -106,15 +105,14 @@ class LocalFileServiceTest {
       Path versionDirectory = Files.createDirectories(temporaryDirectory.resolve("1.0.0"));
       Files.writeString(versionDirectory.resolve("api.yml"), "content");
       LocalFileDataProcessor<String> processor =
-          (String version, String[] responses, boolean jsonPreferred) -> {
+          (String _, String[] _, boolean _) -> {
             throw new IOException("processor failed");
           };
 
-      assertThatThrownBy(
-              () ->
-                  sut.initObjects("1.0.0", new String[] {"api.yml"}, processor, false)
-                      .await()
-                      .atMost(TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.initObjects("1.0.0", new String[] {"api.yml"}, processor, false)
+                  .await()
+                  .atMost(TIMEOUT))
           .hasRootCauseMessage("processor failed");
     }
 
@@ -122,13 +120,12 @@ class LocalFileServiceTest {
     void missingFileIsPropagated() throws IOException {
       Files.createDirectories(temporaryDirectory.resolve("1.0.0"));
       LocalFileDataProcessor<String> processor =
-          (String version, String[] responses, boolean jsonPreferred) -> responses[0];
+          (String _, String[] responses, boolean _) -> responses[0];
 
-      assertThatThrownBy(
-              () ->
-                  sut.initObjects("1.0.0", new String[] {"missing.yml"}, processor, false)
-                      .await()
-                      .atMost(TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.initObjects("1.0.0", new String[] {"missing.yml"}, processor, false)
+                  .await()
+                  .atMost(TIMEOUT))
           .hasRootCauseInstanceOf(java.nio.file.NoSuchFileException.class);
     }
 
@@ -137,13 +134,12 @@ class LocalFileServiceTest {
       Path versionDirectory = Files.createDirectories(temporaryDirectory.resolve("1.0.0"));
       Files.writeString(versionDirectory.resolve("api.yml.gz"), "not-gzip");
       LocalFileDataProcessor<String> processor =
-          (String version, String[] responses, boolean jsonPreferred) -> responses[0];
+          (String _, String[] responses, boolean _) -> responses[0];
 
-      assertThatThrownBy(
-              () ->
-                  sut.initObjects("1.0.0", new String[] {"api.yml"}, processor, false)
-                      .await()
-                      .atMost(TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.initObjects("1.0.0", new String[] {"api.yml"}, processor, false)
+                  .await()
+                  .atMost(TIMEOUT))
           .hasRootCauseInstanceOf(java.util.zip.ZipException.class);
     }
   }

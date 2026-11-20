@@ -12,8 +12,8 @@
   <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <unittests.instruction.coverage>0.32</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.00</unittests.branch.coverage>
+    <unittests.instruction.coverage>0.59</unittests.instruction.coverage>
+    <unittests.branch.coverage>0.85</unittests.branch.coverage>
     <!--
       This module is a library consumed by service-http-apis, not a runnable
       service, so it has no quarkus-maven-plugin `build` goal on purpose.
@@ -22,6 +22,21 @@
   </properties>
 
   <dependencies>
+    <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-aud-service</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-data-engine-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-v2-objects-service</artifactId>
+      <version>${project.version}</version>
+    </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-jackson</artifactId>
@@ -42,23 +57,7 @@
     <dependency>
       <groupId>org.junit.platform</groupId>
       <artifactId>junit-platform-launcher</artifactId>
-      <version>${junit.version}</version>
       <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-data-engine-api</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-v2-objects-service</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-aud-service</artifactId>
-      <version>${project.version}</version>
     </dependency>
   </dependencies>
 

@@ -51,13 +51,13 @@ public class VersionResource {
                     schema = @Schema(implementation = Version.class),
                     example =
                         """
-                                {
-                                  "requirements_version": "1.0.20069",
-                                  "api_version": "53.7.2",
-                                  "requirements_md5": "5e14b238dbd698a3a09c818463e7c720",
-                                  "platform": "local"
-                                }
-                                """)),
+                        {
+                          "requirements_version": "1.0.20069",
+                          "api_version": "53.7.2",
+                          "requirements_md5": "5e14b238dbd698a3a09c818463e7c720",
+                          "platform": "local"
+                        }
+                        """)),
         @APIResponse(responseCode = "401", ref = "#/components/responses/UnauthorizedError"),
         @APIResponse(responseCode = "404", ref = "#/components/responses/NotFoundError"),
         @APIResponse(responseCode = "500", ref = "#/components/responses/InternalError")
@@ -82,13 +82,13 @@ public class VersionResource {
                     mediaType = MediaType.APPLICATION_JSON,
                     example =
                         """
-                                {
-                                  "requirements_version": "1.0.12345",
-                                  "api_version": "1.0.0",
-                                  "requirements_md5": "abcdef1234567890",
-                                  "platform": "local"
-                                }
-                                """)),
+                        {
+                          "requirements_version": "1.0.12345",
+                          "api_version": "1.0.0",
+                          "requirements_md5": "abcdef1234567890",
+                          "platform": "local"
+                        }
+                        """)),
         @APIResponse(responseCode = "401", ref = "#/components/responses/UnauthorizedError"),
         @APIResponse(responseCode = "404", ref = "#/components/responses/NotFoundError"),
         @APIResponse(responseCode = "500", ref = "#/components/responses/InternalError")
@@ -114,15 +114,15 @@ public class VersionResource {
                     schema = @Schema(type = SchemaType.ARRAY, implementation = Version.class),
                     example =
                         """
-                                    [
-                                      {
-                                        "requirements_version": "1.0.12345",
-                                        "api_version": "1.0.0",
-                                        "requirements_md5": "abcdef1234567890",
-                                        "platform": "local"
-                                      }
-                                    ]
-                                    """)),
+                        [
+                          {
+                            "requirements_version": "1.0.12345",
+                            "api_version": "1.0.0",
+                            "requirements_md5": "abcdef1234567890",
+                            "platform": "local"
+                          }
+                        ]
+                        """)),
         @APIResponse(responseCode = "500", ref = "#/components/responses/InternalError")
       })
   public Uni<Response> getLoadedVersions() {

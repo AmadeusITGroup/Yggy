@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Allow clause may contain list of access rights */
+/// Allow clause may contain list of access rights
 @Schema(description = "Allow clause may contain list of access rights")
 @JsonPropertyOrder({AccessControlAllow.JSON_PROPERTY_ACCESS_RIGHTS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -33,11 +33,9 @@ public class AccessControlAllow {
     return this;
   }
 
-  /**
-   * the section specifying access rights to allow
-   *
-   * @return accessRights
-   */
+  /// the section specifying access rights to allow
+  ///
+  /// @return accessRights
   @NotNull
   @Schema(required = true, description = "the section specifying access rights to allow")
   @JsonProperty(value = JSON_PROPERTY_ACCESS_RIGHTS, required = true)
@@ -52,7 +50,7 @@ public class AccessControlAllow {
     this.accessRights = accessRights;
   }
 
-  /** Return true if this AccessControlAllow object is equal to o. */
+  /// Return true if this AccessControlAllow object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -79,9 +77,8 @@ public class AccessControlAllow {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

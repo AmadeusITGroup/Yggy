@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** PaaS Component */
+/// PaaS Component
 @Schema(description = "PaaS Component")
 @JsonPropertyOrder({
   PAASComponent.JSON_PROPERTY_NAME,
@@ -42,11 +42,9 @@ public class PAASComponent extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -66,11 +64,9 @@ public class PAASComponent extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get namespace
-   *
-   * @return namespace
-   */
+  /// Get namespace
+  ///
+  /// @return namespace
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAMESPACE, required = true)
@@ -90,11 +86,9 @@ public class PAASComponent extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get identifier
-   *
-   * @return identifier
-   */
+  /// Get identifier
+  ///
+  /// @return identifier
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_IDENTIFIER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -113,11 +107,9 @@ public class PAASComponent extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get inNetwork
-   *
-   * @return inNetwork
-   */
+  /// Get inNetwork
+  ///
+  /// @return inNetwork
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_IN_NETWORK)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -136,11 +128,9 @@ public class PAASComponent extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get outNetwork
-   *
-   * @return outNetwork
-   */
+  /// Get outNetwork
+  ///
+  /// @return outNetwork
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_OUT_NETWORK)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -160,7 +150,7 @@ public class PAASComponent extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this PAASComponent object is equal to o. */
+  /// Return true if this PAASComponent object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -197,9 +187,8 @@ public class PAASComponent extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

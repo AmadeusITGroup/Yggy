@@ -70,12 +70,11 @@ public class StatisticsResource {
     return this.audService
         .getVersion(versionId)
         .onItem()
-        .transformToUni(
-            version ->
-                statisticsService.getStatistics(
-                    version,
-                    UrlUtils.getUrl(uriInfo),
-                    UrlUtils.getVersionedUrl(uriInfo, version.getVersionNumber())))
+        .transformToUni(version ->
+            statisticsService.getStatistics(
+                version,
+                UrlUtils.getUrl(uriInfo),
+                UrlUtils.getVersionedUrl(uriInfo, version.getVersionNumber())))
         .onItem()
         .transform(statistics -> Response.ok(statistics).build());
   }

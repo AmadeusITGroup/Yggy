@@ -90,7 +90,7 @@ final class JsonServiceTest {
       assertThat(result).containsOnlyKeys(V1ScopeVersionMapping.class);
       List<ModelElement> elements = result.get(V1ScopeVersionMapping.class);
       assertThat(elements).hasSize(1);
-      V1ScopeVersionMapping mapping = (V1ScopeVersionMapping) elements.get(0);
+      V1ScopeVersionMapping mapping = (V1ScopeVersionMapping) elements.getFirst();
       assertThat(mapping.getApiVersion()).isEqualTo("v1");
       assertThat(mapping.getMetadata().getName()).isEqualTo("single");
       assertThat(mapping.getMetadata().getScope()).isEqualTo("unit");
@@ -116,11 +116,11 @@ final class JsonServiceTest {
       assertThat(mappings)
           .extracting(element -> element.getMetadata().getName())
           .containsExactly("duplicate", "duplicate");
-      assertThat(mappings.get(0)).isNotSameAs(mappings.get(1));
+      assertThat(mappings).first().isNotSameAs(mappings.get(1));
 
       List<ModelElement> releaseNotes = result.get(V1ScopeReleaseNote.class);
       assertThat(releaseNotes).hasSize(1);
-      V1ScopeReleaseNote releaseNote = (V1ScopeReleaseNote) releaseNotes.get(0);
+      V1ScopeReleaseNote releaseNote = (V1ScopeReleaseNote) releaseNotes.getFirst();
       assertThat(releaseNote.getMetadata().getName()).isEqualTo("release");
       assertThat(releaseNote.getSpec()).isNotNull();
       assertThat(releaseNote.getSpec().getPrs()).containsExactly("17");
@@ -149,7 +149,7 @@ final class JsonServiceTest {
           sut.importFromString(content);
 
       // Assert
-      ModelElement element = result.get(V1ScopeVersionMapping.class).get(0);
+      ModelElement element = result.get(V1ScopeVersionMapping.class).getFirst();
       assertThat(element.getMetadata().getName()).isEqualTo("last");
     }
 

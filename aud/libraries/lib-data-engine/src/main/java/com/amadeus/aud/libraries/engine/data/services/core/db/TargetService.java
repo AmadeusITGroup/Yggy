@@ -170,29 +170,27 @@ public class TargetService extends BaseService<Target, V1Target> {
 
   private void initPops(ConcurrentRepository<Target> targetsRepository) {
     ConcurrentMap<String, Target> targetsMap = targetsRepository.getData();
-    targetsMap.forEach(
-        (String id, Target target) -> {
-          String popPrimaryName = target.getData().getSpec().getPopPrimary();
-          if (popPrimaryName != null) {
-            Target popPrimary = targetsRepository.get(popPrimaryName);
-            if (popPrimary == null) {
-              logModelWarning("PopPrimary %s not found for target %s", popPrimaryName, target.id());
-            } else {
-              target.setPopPrimary(popPrimary);
-            }
-          }
+    targetsMap.forEach((String id, Target target) -> {
+      String popPrimaryName = target.getData().getSpec().getPopPrimary();
+      if (popPrimaryName != null) {
+        Target popPrimary = targetsRepository.get(popPrimaryName);
+        if (popPrimary == null) {
+          logModelWarning("PopPrimary %s not found for target %s", popPrimaryName, target.id());
+        } else {
+          target.setPopPrimary(popPrimary);
+        }
+      }
 
-          String popSecondaryName = target.getData().getSpec().getPopSecondary();
-          if (popSecondaryName != null) {
-            Target popSecondary = targetsRepository.get(popSecondaryName);
-            if (popSecondary == null) {
-              logModelWarning(
-                  "PopSecondary %s not found for target %s", popSecondaryName, target.id());
-            } else {
-              target.setPopSecondary(popSecondary);
-            }
-          }
-        });
+      String popSecondaryName = target.getData().getSpec().getPopSecondary();
+      if (popSecondaryName != null) {
+        Target popSecondary = targetsRepository.get(popSecondaryName);
+        if (popSecondary == null) {
+          logModelWarning("PopSecondary %s not found for target %s", popSecondaryName, target.id());
+        } else {
+          target.setPopSecondary(popSecondary);
+        }
+      }
+    });
   }
 
   public void initInternals(Version version) {

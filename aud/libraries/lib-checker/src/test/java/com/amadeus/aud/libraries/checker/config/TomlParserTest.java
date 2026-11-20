@@ -14,24 +14,24 @@ class TomlParserTest {
   void nominal() throws Exception {
     String data =
         """
-            # Example of config file used by the checker to control when
-            # errors are reported
+        # Example of config file used by the checker to control when
+        # errors are reported
 
-            [defaults]
-            # all ERRORS are reported by default as WARNING before this date
-            limit_date = "2027-02-01"
-            # users get a `transitional` message 6 months before
-            notice_period_months = 6
+        [defaults]
+        # all ERRORS are reported by default as WARNING before this date
+        limit_date = "2027-02-01"
+        # users get a `transitional` message 6 months before
+        notice_period_months = 6
 
 
-            # override parameters for specific errors
-            [INV012345]
-            limit_date = "2026-09-01"
-            notice_period_months = 2
-            link = "https://example.com/additional-link"
-            exceptional_domains_regexp = "^(scope1|scope2)$"
-            exceptional_domains_limit_date = "2026-10-01"
-            """;
+        # override parameters for specific errors
+        [INV012345]
+        limit_date = "2026-09-01"
+        notice_period_months = 2
+        link = "https://example.com/additional-link"
+        exceptional_domains_regexp = "^(scope1|scope2)$"
+        exceptional_domains_limit_date = "2026-10-01"
+        """;
 
     Configuration config = TomlParser.parse(data.getBytes(StandardCharsets.UTF_8));
 
@@ -62,8 +62,8 @@ class TomlParserTest {
   void ifDefaultsIsNotAMapItShouldBeInvalid() {
     String data =
         """
-          defaults = "hello"
-          """;
+        defaults = "hello"
+        """;
 
     assertThatThrownBy(() -> TomlParser.parse(data.getBytes(StandardCharsets.UTF_8)))
         .isInstanceOf(MismatchedInputException.class)
@@ -75,8 +75,8 @@ class TomlParserTest {
   void errorSectionNotBeingAMapShouldBeInvalid() {
     String data =
         """
-          defaults = "hello"
-          """;
+        defaults = "hello"
+        """;
     assertThatThrownBy(() -> TomlParser.parse(data.getBytes(StandardCharsets.UTF_8)))
         .isInstanceOf(MismatchedInputException.class)
         .hasMessageStartingWith(
@@ -87,15 +87,15 @@ class TomlParserTest {
   void onlyDefaultSectionIsValid() throws Exception {
     String data =
         """
-            # Example of config file used by the checker to control when
-            # errors are reported
+        # Example of config file used by the checker to control when
+        # errors are reported
 
-            [defaults]
-            # all ERRORS are reported by default as WARNING before this date
-            limit_date = "2027-02-01"
-            # users get a `transitional` message 6 months before
-            notice_period_months = 6
-            """;
+        [defaults]
+        # all ERRORS are reported by default as WARNING before this date
+        limit_date = "2027-02-01"
+        # users get a `transitional` message 6 months before
+        notice_period_months = 6
+        """;
 
     Configuration config = TomlParser.parse(data.getBytes(StandardCharsets.UTF_8));
 
@@ -109,19 +109,19 @@ class TomlParserTest {
   void specificErrorWithOnlyLimitDate() throws Exception {
     String data =
         """
-            # Example of config file used by the checker to control when
-            # errors are reported
+        # Example of config file used by the checker to control when
+        # errors are reported
 
-            [defaults]
-            # all ERRORS are reported by default as WARNING before this date
-            limit_date = "2027-02-01"
-            # users get a `transitional` message 6 months before
-            notice_period_months = 6
+        [defaults]
+        # all ERRORS are reported by default as WARNING before this date
+        limit_date = "2027-02-01"
+        # users get a `transitional` message 6 months before
+        notice_period_months = 6
 
-            # override parameters for specific errors
-            [INV012345]
-            limit_date = "2026-09-01"
-            """;
+        # override parameters for specific errors
+        [INV012345]
+        limit_date = "2026-09-01"
+        """;
 
     Configuration config = TomlParser.parse(data.getBytes(StandardCharsets.UTF_8));
 
@@ -142,19 +142,19 @@ class TomlParserTest {
   void specificErrorWithOnlyLink() throws Exception {
     String data =
         """
-                # Example of config file used by the checker to control when
-                # errors are reported
+        # Example of config file used by the checker to control when
+        # errors are reported
 
-                [defaults]
-                # all ERRORS are reported by default as WARNING before this date
-                limit_date = "2027-02-01"
-                # users get a `transitional` message 6 months before
-                notice_period_months = 6
+        [defaults]
+        # all ERRORS are reported by default as WARNING before this date
+        limit_date = "2027-02-01"
+        # users get a `transitional` message 6 months before
+        notice_period_months = 6
 
-                # override parameters for specific errors
-                [INV012345]
-                link = "https://example.com/additional-link"
-                """;
+        # override parameters for specific errors
+        [INV012345]
+        link = "https://example.com/additional-link"
+        """;
 
     Configuration config = TomlParser.parse(data.getBytes(StandardCharsets.UTF_8));
 

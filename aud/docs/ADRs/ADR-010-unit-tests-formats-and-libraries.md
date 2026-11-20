@@ -32,11 +32,14 @@ For those, refer to [Quarkus Documentation](https://quarkus.io/guides/getting-st
 Each test function should follow the [Arrange Act Assert (AAA)](https://wiki.c2.com/?ArrangeActAssert) (also known as
 Given-When-Then).
 
-The library to be used for unit-tests is [JUnit 5](https://junit.org/junit5/) for the test framework, and
+The library to be used for unit-tests is [JUnit 6](https://junit.org) for the test framework, and
 [AssertJ](https://assertj.github.io/doc/) for assertions and [jqwik](https://jqwik.net/) for Property-Based Testing
 (PBT), and [Mockito](https://site.mockito.org/) for mocking.
 
 The class being tested MAY be called `sut` (for System Under Test) in the test code, but this is not mandatory.
+
+`@InjectMocks` must not be used, because it makes it unclear whether a field it still used or not. Direct constructor
+call must be used instead.
 
 Here is an example of a simple test:
 

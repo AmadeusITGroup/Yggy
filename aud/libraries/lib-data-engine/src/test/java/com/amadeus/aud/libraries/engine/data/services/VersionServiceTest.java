@@ -66,7 +66,7 @@ class VersionServiceTest {
     VersionCacheProducer versionCacheProducer = mock(VersionCacheProducer.class);
     LoadingCache<String, Version> versionCache =
         com.github.benmanes.caffeine.cache.Caffeine.<String, Version>newBuilder()
-            .build((String ignored) -> postInitializedVersion.get());
+            .build((String _) -> postInitializedVersion.get());
     when(versionCacheProducer.getCache()).thenReturn(versionCache);
     when(audVersionsService.checkNewVersion(VERSION_NUMBER))
         .thenReturn(Uni.createFrom().item("1.0.2"));
@@ -191,8 +191,8 @@ class VersionServiceTest {
     when(audVersionsService.checkNewVersion()).thenReturn(Uni.createFrom().item("1.0.1"));
     VersionService sut =
         createVersionService(
-            (Version version, boolean associateWithRequirements) -> Uni.createFrom().voidItem(),
-            (Version version) -> {},
+            (Version _, boolean _) -> Uni.createFrom().voidItem(),
+            (Version _) -> {},
             unusedRequirementsProcessor(),
             unusedDataProcessor(),
             audVersionsService,
@@ -231,34 +231,32 @@ class VersionServiceTest {
     return (Version version, boolean shouldAssociateWithRequirements) ->
         Uni.createFrom()
             .voidItem()
-            .invoke(
-                () -> {
-                  ScopesRepository scopesRepository = new ScopesRepository();
-                  scopesRepository.autoCreateScope();
-                  for (List<? extends ModelElement> models : dataRepository.getData().values()) {
-                    for (ModelElement model : models) {
-                      String scopeName = model.getMetadata().getScope();
-                      if (scopeName != null && !scopeName.isBlank()) {
-                        scopesRepository.get(scopeName);
-                      }
-                    }
+            .invoke(() -> {
+              ScopesRepository scopesRepository = new ScopesRepository();
+              scopesRepository.autoCreateScope();
+              for (List<? extends ModelElement> models : dataRepository.getData().values()) {
+                for (ModelElement model : models) {
+                  String scopeName = model.getMetadata().getScope();
+                  if (scopeName != null && !scopeName.isBlank()) {
+                    scopesRepository.get(scopeName);
                   }
-                  scopesRepository.get("Governance");
-                  version.setScopesRepository(scopesRepository);
-                  associatedWithRequirements.set(shouldAssociateWithRequirements);
-                  scopesInstalled.set(true);
-                });
+                }
+              }
+              scopesRepository.get("Governance");
+              version.setScopesRepository(scopesRepository);
+              associatedWithRequirements.set(shouldAssociateWithRequirements);
+              scopesInstalled.set(true);
+            });
   }
 
   private static ManagedExecutor synchronousManagedExecutor() {
     ManagedExecutor managedExecutor = mock(ManagedExecutor.class);
     when(managedExecutor.runAsync(any(Runnable.class)))
-        .thenAnswer(
-            (InvocationOnMock invocation) -> {
-              Runnable runnable = invocation.getArgument(0, Runnable.class);
-              runnable.run();
-              return CompletableFuture.completedFuture(null);
-            });
+        .thenAnswer((InvocationOnMock invocation) -> {
+          Runnable runnable = invocation.getArgument(0, Runnable.class);
+          runnable.run();
+          return CompletableFuture.completedFuture(null);
+        });
     return managedExecutor;
   }
 }

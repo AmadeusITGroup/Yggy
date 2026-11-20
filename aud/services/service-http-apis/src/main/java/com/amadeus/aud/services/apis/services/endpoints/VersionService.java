@@ -108,13 +108,12 @@ public class VersionService extends BaseService {
     return getVersion(versionToLoad)
         .onItem()
         .transform(
-            Unchecked.function(
-                (Version version) -> {
-                  if (version == null) {
-                    throw new NotFoundException();
-                  }
-                  return Response.ok(version).build();
-                }))
+            Unchecked.function((Version version) -> {
+              if (version == null) {
+                throw new NotFoundException();
+              }
+              return Response.ok(version).build();
+            }))
         .onFailure()
         .invoke((Throwable e) -> Log.warnf("Failed to load version: %s", e.getMessage()));
   }
@@ -149,14 +148,13 @@ public class VersionService extends BaseService {
 
     return Uni.createFrom()
         .item(
-            Unchecked.supplier(
-                () ->
-                    getOkResponse(
-                        new VersionsResponse(
-                            UrlUtils.getUrl(uriInfo),
-                            audApiConfig.version(),
-                            modelsVersions,
-                            graphVersions))))
+            Unchecked.supplier(() ->
+                getOkResponse(
+                    new VersionsResponse(
+                        UrlUtils.getUrl(uriInfo),
+                        audApiConfig.version(),
+                        modelsVersions,
+                        graphVersions))))
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool());
   }

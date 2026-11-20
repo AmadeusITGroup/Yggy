@@ -29,10 +29,11 @@ class JsonReporterTest {
     assertThat(outputStream.toString(StandardCharsets.UTF_8))
         .isEqualToIgnoringWhitespace(
             """
-                    {
-                      "title" : "AUD Report",
-                      "messages" : [ ]
-                    }""");
+            {
+              "title" : "AUD Report",
+              "messages" : [ ]
+            }\
+            """);
   }
 
   @Test
@@ -67,32 +68,33 @@ class JsonReporterTest {
     assertThat(outputStream.toString(StandardCharsets.UTF_8))
         .isEqualToIgnoringWhitespace(
             """
-                   {
-                     "title" : "AUD Report",
-                     "messages" : [ {
-                       "code" : "MSG001",
-                       "level" : "WARNING",
-                       "message" : "This is a warning message",
-                       "details" : {
-                         "objectDomain" : "DOM",
-                         "objectType" : "Component",
-                         "objectName" : "Namy"
-                       },
-                       "transitional" : {
-                         "limitDate" : [ 2020, 1, 4 ]
-                       },
-                       "links" : [ "file://hello/file.yaml:85", "https://viewer.example.com/api/_def/components/schemas/" ]
-                     }, {
-                       "code" : "MSG001",
-                       "level" : "ERROR",
-                       "message" : "This is an error message",
-                       "details" : {
-                         "objectDomain" : "DOM",
-                         "objectType" : "Component",
-                         "objectName" : "Name error"
-                       },
-                       "links" : [ ]
-                     } ]
-                   }""");
+            {
+              "title" : "AUD Report",
+              "messages" : [ {
+                "code" : "MSG001",
+                "level" : "WARNING",
+                "message" : "This is a warning message",
+                "details" : {
+                  "objectDomain" : "DOM",
+                  "objectType" : "Component",
+                  "objectName" : "Namy"
+                },
+                "transitional" : {
+                  "limitDate" : [ 2020, 1, 4 ]
+                },
+                "links" : [ "file://hello/file.yaml:85", "https://viewer.example.com/api/_def/components/schemas/" ]
+              }, {
+                "code" : "MSG001",
+                "level" : "ERROR",
+                "message" : "This is an error message",
+                "details" : {
+                  "objectDomain" : "DOM",
+                  "objectType" : "Component",
+                  "objectName" : "Name error"
+                },
+                "links" : [ ]
+              } ]
+            }\
+            """);
   }
 }

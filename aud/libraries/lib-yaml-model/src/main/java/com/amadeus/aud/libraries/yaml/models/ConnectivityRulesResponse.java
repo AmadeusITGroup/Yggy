@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({ConnectivityRulesResponse.JSON_PROPERTY_CONNECTIVITY_RULES})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -35,11 +35,9 @@ public class ConnectivityRulesResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * List of Connectivity Rules
-   *
-   * @return connectivityRules
-   */
+  /// List of Connectivity Rules
+  ///
+  /// @return connectivityRules
   @NotNull
   @Schema(required = true, description = "List of Connectivity Rules")
   @JsonProperty(value = JSON_PROPERTY_CONNECTIVITY_RULES, required = true)
@@ -78,7 +76,7 @@ public class ConnectivityRulesResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this ConnectivityRulesResponse object is equal to o. */
+  /// Return true if this ConnectivityRulesResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -107,9 +105,8 @@ public class ConnectivityRulesResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

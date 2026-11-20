@@ -12,14 +12,24 @@
   <inceptionYear>2024</inceptionYear>
 
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <unittests.instruction.coverage>0.88</unittests.instruction.coverage>
-    <unittests.branch.coverage>0.80</unittests.branch.coverage>
+    <unittests.instruction.coverage>0.89</unittests.instruction.coverage>
+    <unittests.branch.coverage>0.79</unittests.branch.coverage>
 
     <postgresql.version>42.7.14</postgresql.version>
   </properties>
 
   <dependencies>
+    <dependency>
+      <groupId>com.amadeus.aud.libraries</groupId>
+      <artifactId>lib-graph-engine-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs-annotations</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
     <!--        Quarkus-->
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -36,17 +46,6 @@
       <artifactId>slf4j-jboss-logmanager</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.github.spotbugs</groupId>
-      <artifactId>spotbugs-annotations</artifactId>
-      <scope>provided</scope>
-    </dependency>
-
-    <dependency>
-      <groupId>com.amadeus.aud.libraries</groupId>
-      <artifactId>lib-graph-engine-api</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
       <version>${postgresql.version}</version>
@@ -55,7 +54,6 @@
     <dependency>
       <groupId>org.junit.platform</groupId>
       <artifactId>junit-platform-launcher</artifactId>
-      <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

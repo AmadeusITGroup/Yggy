@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({
   InfobloxSubnet.JSON_PROPERTY_NAME,
@@ -34,11 +34,9 @@ public class InfobloxSubnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -58,11 +56,9 @@ public class InfobloxSubnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get network
-   *
-   * @return network
-   */
+  /// Get network
+  ///
+  /// @return network
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NETWORK, required = true)
@@ -82,11 +78,9 @@ public class InfobloxSubnet extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get netmask
-   *
-   * @return netmask
-   */
+  /// Get netmask
+  ///
+  /// @return netmask
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NETMASK, required = true)
@@ -107,7 +101,7 @@ public class InfobloxSubnet extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this InfobloxSubnet object is equal to o. */
+  /// Return true if this InfobloxSubnet object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -140,9 +134,8 @@ public class InfobloxSubnet extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

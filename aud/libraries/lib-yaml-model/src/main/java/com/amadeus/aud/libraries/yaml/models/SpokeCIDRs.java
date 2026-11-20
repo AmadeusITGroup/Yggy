@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** SpokeCIDRs */
+/// SpokeCIDRs
 @JsonPropertyOrder({
   SpokeCIDRs.JSON_PROPERTY_LANDINGZONE,
   SpokeCIDRs.JSON_PROPERTY_LANDINGZONETYPE,
@@ -35,11 +35,9 @@ public class SpokeCIDRs extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get landingzone
-   *
-   * @return landingzone
-   */
+  /// Get landingzone
+  ///
+  /// @return landingzone
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_LANDINGZONE, required = true)
@@ -59,11 +57,9 @@ public class SpokeCIDRs extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get landingzonetype
-   *
-   * @return landingzonetype
-   */
+  /// Get landingzonetype
+  ///
+  /// @return landingzonetype
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_LANDINGZONETYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -90,11 +86,9 @@ public class SpokeCIDRs extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get cidrs
-   *
-   * @return cidrs
-   */
+  /// Get cidrs
+  ///
+  /// @return cidrs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_CIDRS, required = true)
@@ -115,7 +109,7 @@ public class SpokeCIDRs extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this SpokeCIDRs object is equal to o. */
+  /// Return true if this SpokeCIDRs object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -148,9 +142,8 @@ public class SpokeCIDRs extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

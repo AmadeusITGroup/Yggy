@@ -14,6 +14,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import io.quarkus.jackson.JacksonMixin;
+import jakarta.annotation.Nullable;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -28,6 +30,7 @@ import java.util.Set;
   AbstractBaseMixin.JSON_PROPERTY_PROVIDER_SPECIFIC,
   ComponentMixin.JSON_PROPERTY_DEPRECATED_STATUS,
   ComponentMixin.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  ComponentMixin.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM,
   ComponentMixin.JSON_PROPERTY_PARENTS,
   ComponentMixin.JSON_PROPERTY_SECURITY_ZONES,
   ComponentMixin.JSON_PROPERTY_SERVICE_NOW_IDS,
@@ -49,6 +52,7 @@ public interface ComponentMixin extends AbstractBaseMixin<V1Component> {
   String JSON_PROPERTY_SERVICE_NOW_IDS = "serviceNowIds";
   String JSON_PROPERTY_DEPRECATED_STATUS = "deprecated_status";
   String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecated_message";
+  String JSON_PROPERTY_DEPRECATION_BLOCKING_FROM = "deprecation_blocking_from";
   String JSON_PROPERTY_IS_PUBLIC = "is_public";
   String JSON_PROPERTY_IS_PUBLIC_INHERITANCE = "is_public_inheritance";
   String JSON_PROPERTY_IS_PUBLIC_DEPENDENCY = "is_public_dependency";
@@ -66,6 +70,10 @@ public interface ComponentMixin extends AbstractBaseMixin<V1Component> {
 
   @JsonProperty(JSON_PROPERTY_DEPRECATED_MESSAGE)
   String getDeprecatedMessage();
+
+  @JsonProperty(JSON_PROPERTY_DEPRECATION_BLOCKING_FROM)
+  @Nullable
+  LocalDate getDeprecationBlockingFrom();
 
   @JsonProperty(JSON_PROPERTY_ACCESS_CONTROL)
   Map<String, Object> getAccessControl();

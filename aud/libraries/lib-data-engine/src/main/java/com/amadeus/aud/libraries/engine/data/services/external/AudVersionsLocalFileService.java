@@ -31,17 +31,16 @@ public class AudVersionsLocalFileService implements AudVersionsService {
     return localFileService
         .findLatestVersion()
         .onItem()
-        .transformToUni(
-            (String version) -> {
-              if (lastVersionNumber == null
-                  || VersionUtils.toLong(version) > VersionUtils.toLong(lastVersionNumber)) {
-                Log.infof("New version found: %s", version);
-                return Uni.createFrom().item(version);
-              } else {
-                Log.infof("No new version found. Latest is %s", version);
-                return Uni.createFrom().nullItem();
-              }
-            })
+        .transformToUni((String version) -> {
+          if (lastVersionNumber == null
+              || VersionUtils.toLong(version) > VersionUtils.toLong(lastVersionNumber)) {
+            Log.infof("New version found: %s", version);
+            return Uni.createFrom().item(version);
+          } else {
+            Log.infof("No new version found. Latest is %s", version);
+            return Uni.createFrom().nullItem();
+          }
+        })
         .onFailure()
         .invoke(
             e -> Log.error("Failed to get latest version from the Local File System. Error:", e));

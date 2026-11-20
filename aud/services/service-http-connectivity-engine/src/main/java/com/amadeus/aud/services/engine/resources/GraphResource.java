@@ -8,8 +8,10 @@ import com.amadeus.aud.libraries.engine.graph.models.dto.Node;
 import com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection;
 import com.amadeus.aud.services.engine.resources.models.GraphInitStatusResponse;
 import com.amadeus.aud.services.engine.services.resources.GraphResourceService;
+import jakarta.annotation.Nullable;
 import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
@@ -21,6 +23,7 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import java.util.List;
+import java.util.Map;
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.media.Content;
 import org.eclipse.microprofile.openapi.annotations.media.ExampleObject;
@@ -168,8 +171,9 @@ public class GraphResource {
       summary = "Get nodes for a specific graph version with pagination and optional filtering",
       description =
           """
-        Retrieves nodes from a graph with optional filtering by landing zone. \
-        If no filters are provided, returns all nodes.""")
+          Retrieves nodes from a graph with optional filtering by landing zone. \
+          If no filters are provided, returns all nodes.\
+          """)
   @APIResponses(
       value = {
         @APIResponse(responseCode = "200", description = "Nodes retrieved successfully"),
@@ -219,9 +223,10 @@ public class GraphResource {
       summary = "Get edges for a specific scope",
       description =
           """
-      Optimized endpoint for connectivity queries. \
-      Returns edges where source contains the scope \
-      or destination contains the scope.""")
+          Optimized endpoint for connectivity queries. \
+          Returns edges where source contains the scope \
+          or destination contains the scope.\
+          """)
   @APIResponses(
       value = {
         @APIResponse(responseCode = "200", description = "Edges retrieved successfully"),
@@ -248,9 +253,10 @@ public class GraphResource {
       summary = "Get edges connecting specific source and destination node IDs",
       description =
           """
-                Optimized endpoint for connectivity queries. \
-                Returns edges where source is in sourceNodeIds \
-                and destination is in destinationNodeIds.""")
+          Optimized endpoint for connectivity queries. \
+          Returns edges where source is in sourceNodeIds \
+          and destination is in destinationNodeIds.\
+          """)
   @APIResponses(
       value = {
         @APIResponse(responseCode = "200", description = "Edges retrieved successfully"),
@@ -277,8 +283,9 @@ public class GraphResource {
       summary = "Get pre-computed graph statistics",
       description =
           """
-      Returns statistics (links/nodes counts per scope) computed at graph initialization \
-      time. Since the graph is immutable, these statistics are always up-to-date.""")
+          Returns statistics (links/nodes counts per scope) computed at graph initialization \
+          time. Since the graph is immutable, these statistics are always up-to-date.\
+          """)
   @APIResponses(
       value = {
         @APIResponse(
@@ -296,6 +303,38 @@ public class GraphResource {
       })
   public GraphStatistics getGraphStatistics(@PathParam("version") String versionString) {
     return graphService.getGraphStatistics(versionString);
+  }
+
+  @GET
+  @Path("/versions/{version}/graph/statistics/dependency-instances")
+  @Operation(
+      summary = "Count links per dependency instance owned by a scope",
+      description =
+          """
+          Returns counts keyed by full dependency instance ID, including zero-link instances. \
+          Scope ownership is independent of the source and destination node scopes.\
+          """)
+  @APIResponses(
+      value = {
+        @APIResponse(responseCode = "200", description = "Dependency instance link counts"),
+        @APIResponse(responseCode = "400", description = "Bad request"),
+        @APIResponse(responseCode = "401", description = "Unauthorized"),
+        @APIResponse(responseCode = "403", description = "Forbidden"),
+        @APIResponse(responseCode = "404", description = "Not found"),
+        @APIResponse(responseCode = "503", description = "Model data is not ready"),
+        @APIResponse(responseCode = "500", description = "Internal server error")
+      })
+  public Map<String, Long> getDependencyInstanceLinkCounts(
+      @PathParam("version") String versionString,
+      @Parameter(required = true, description = "Scope owning the dependency instances")
+          @QueryParam("scope")
+          @NotBlank(message = "query parameter 'scope' is required")
+          @Nullable
+          String scope) {
+    if (scope == null || scope.isBlank()) {
+      throw new BadRequestException("query parameter 'scope' is required");
+    }
+    return graphService.getDependencyInstanceLinkCounts(versionString, scope);
   }
 
   @GET

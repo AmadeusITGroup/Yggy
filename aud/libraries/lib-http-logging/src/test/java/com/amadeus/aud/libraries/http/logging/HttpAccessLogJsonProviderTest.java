@@ -169,15 +169,14 @@ class HttpAccessLogJsonProviderTest {
       responseHeaders.put("content-type", null);
     }
 
-    assertThatThrownBy(
-            () ->
-                new HttpAccessLog(
-                    sample.method(),
-                    sample.status(),
-                    sample.uri(),
-                    sample.proto(),
-                    requestHeaders,
-                    responseHeaders))
+    assertThatThrownBy(() ->
+            new HttpAccessLog(
+                sample.method(),
+                sample.status(),
+                sample.uri(),
+                sample.proto(),
+                requestHeaders,
+                responseHeaders))
         .isInstanceOf(NullPointerException.class);
   }
 

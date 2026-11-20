@@ -18,8 +18,10 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 /// All addresses here are synthetic fixtures chosen only for their arithmetic: 10.1.x for the
 /// /22-/23 family, 10.2.x for the /25-/26 split family and 10.3.x for the boundary-overlap family.
-/// They are not, and must not be replaced by, addresses from any real network. Where a test pairs a
-/// decimal `BigInteger` with an expected CIDR string, the two have to be changed together.
+/// The private-address checks use the RFC 1918 range boundaries, the addresses just outside them,
+/// and the RFC 5737 documentation range 203.0.113.0/24 as a public example. They are not, and must
+/// not be replaced by, addresses from any real network. Where a test pairs a decimal `BigInteger`
+/// with an expected CIDR string, the two have to be changed together.
 class IPv4UtilsTest {
 
   @Nested
@@ -211,7 +213,7 @@ class IPv4UtilsTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"10.0.0.256", "192.168.1.0/0", "amadeus.com"})
+    @ValueSource(strings = {"10.0.0.256", "192.168.1.0/0", "example.com"})
     void invalid(String ipAddress) {
 
       assertThat(IPv4Utils.isValidIpAddress(ipAddress)).isFalse();
@@ -395,6 +397,123 @@ class IPv4UtilsTest {
       SubnetUtils.SubnetInfo cidr2 = IPv4Utils.parseCidr("10.3.0.0/25").get();
 
       assertThat(IPv4Utils.cidrsOverlap(cidr1, cidr2)).isTrue();
+    }
+  }
+
+  @Nested
+  class IsCidrPrivate {
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "10.0.0.0/8",
+          "10.20.0.0/16",
+          "10.0.0.0/32",
+          "10.255.255.255/32",
+          "172.16.0.0/12",
+          "172.31.255.0/24",
+          "192.168.0.0/16",
+          "192.168.255.255/32"
+        })
+    void cidrInsidePrivateRangeIsPrivate(String cidr) {
+      boolean result = IPv4Utils.isCidrPrivate(cidr);
+
+      assertThat(result).isTrue();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0.0.0.0/0", "8.0.0.0/6", "172.0.0.0/8", "192.0.0.0/8"})
+    void cidrOverlappingPrivateRangeIsPrivate(String cidr) {
+      boolean result = IPv4Utils.isCidrPrivate(cidr);
+
+      assertThat(result).isTrue();
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "9.0.0.0/8",
+          "11.0.0.0/8",
+          "172.0.0.0/12",
+          "172.32.0.0/11",
+          "192.167.0.0/16",
+          "192.169.0.0/16",
+          "100.64.0.0/10",
+          "127.0.0.0/8",
+          "169.254.0.0/16",
+          "203.0.113.0/24"
+        })
+    void cidrOutsidePrivateRangesIsNotPrivate(String cidr) {
+      boolean result = IPv4Utils.isCidrPrivate(cidr);
+
+      assertThat(result).isFalse();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "not-a-cidr", "10.0.0.1", "10.0.0.0/33", "256.0.0.0/8"})
+    void invalidCidrIsNotPrivate(String cidr) {
+      boolean result = IPv4Utils.isCidrPrivate(cidr);
+
+      assertThat(result).isFalse();
+    }
+
+    @Test
+    void cidrWithHostBitsIsNotPrivate() {
+      // 10.0.1.5/24 lies inside 10.0.0.0/8 but is not a network address, so parseCidr rejects it.
+      boolean result = IPv4Utils.isCidrPrivate("10.0.1.5/24");
+
+      assertThat(result).isFalse();
+    }
+  }
+
+  @Nested
+  class IsIpPrivate {
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "10.0.0.0",
+          "10.20.30.40",
+          "10.255.255.255",
+          "172.16.0.0",
+          "172.20.10.5",
+          "172.31.255.255",
+          "192.168.0.0",
+          "192.168.1.1",
+          "192.168.255.255"
+        })
+    void addressInsidePrivateRangeIsPrivate(String ipAddress) {
+      boolean result = IPv4Utils.isIpPrivate(ipAddress);
+
+      assertThat(result).isTrue();
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "9.255.255.255",
+          "11.0.0.0",
+          "172.15.255.255",
+          "172.32.0.0",
+          "192.167.255.255",
+          "192.169.0.0",
+          "0.0.0.0",
+          "100.64.0.1",
+          "127.0.0.1",
+          "169.254.0.1",
+          "203.0.113.10",
+          "255.255.255.255"
+        })
+    void addressOutsidePrivateRangesIsNotPrivate(String ipAddress) {
+      boolean result = IPv4Utils.isIpPrivate(ipAddress);
+
+      assertThat(result).isFalse();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "not-an-ip", "10.0.0.256", "10.0.0.0/8"})
+    void invalidAddressIsNotPrivate(String ipAddress) {
+      boolean result = IPv4Utils.isIpPrivate(ipAddress);
+
+      assertThat(result).isFalse();
     }
   }
 

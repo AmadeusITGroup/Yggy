@@ -77,9 +77,8 @@ class AudRequirementsStorageAccountServiceTest {
       assertThat(repository.getDataVersion()).isEqualTo("1.2.3");
       assertThat(repository.getData().requirements())
           .singleElement()
-          .satisfies(
-              (Requirement requirement) ->
-                  assertThat(requirement.getName()).isEqualTo("Application"));
+          .satisfies((Requirement requirement) ->
+              assertThat(requirement.getName()).isEqualTo("Application"));
       assertThat(repository.getDataMD5Hash()).hasSize(32);
       verify(blobService).getBlobUni("requirements", "1.2.3/requirements.yml", false);
     }
@@ -138,11 +137,10 @@ class AudRequirementsStorageAccountServiceTest {
       when(blobService.getBlobUni("requirements", "1.2.3/requirements.yml", false))
           .thenReturn(Uni.createFrom().failure(new IOException("requirements unavailable")));
 
-      assertThatThrownBy(
-              () ->
-                  sut.load("1.2.3", "requirements", blobService, false)
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.load("1.2.3", "requirements", blobService, false)
+                  .await()
+                  .atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(java.util.concurrent.CompletionException.class)
           .hasRootCauseInstanceOf(IOException.class)
           .hasRootCauseMessage("requirements unavailable");
@@ -175,15 +173,12 @@ class AudRequirementsStorageAccountServiceTest {
 
       assertThat(yaml.getData().requirements())
           .singleElement()
-          .satisfies(
-              (Requirement requirement) ->
-                  assertThat(requirement.getRepo())
-                      .isEqualTo("projects/AUD/repos/application/raw/"));
+          .satisfies((Requirement requirement) ->
+              assertThat(requirement.getRepo()).isEqualTo("projects/AUD/repos/application/raw/"));
       assertThat(json.getData().requirements())
           .singleElement()
-          .satisfies(
-              (Requirement requirement) ->
-                  assertThat(requirement.getRepo()).isEqualTo("projects/AUD/repos/json/raw/"));
+          .satisfies((Requirement requirement) ->
+              assertThat(requirement.getRepo()).isEqualTo("projects/AUD/repos/json/raw/"));
       assertThat(yaml.getDataMD5Hash()).isNotEqualTo(json.getDataMD5Hash());
       assertThat(yaml.getDataSHA256Hash()).isNotEqualTo(json.getDataSHA256Hash());
     }
@@ -234,11 +229,10 @@ class AudRequirementsStorageAccountServiceTest {
       when(blobClient.upload(any(BinaryData.class), eq(true)))
           .thenReturn(Mono.error(new IllegalStateException("save failed")));
 
-      assertThatThrownBy(
-              () ->
-                  sut.save("3.0.0", "content", "requirements.json.gz")
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.save("3.0.0", "content", "requirements.json.gz")
+                  .await()
+                  .atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(IllegalStateException.class)
           .hasMessage("save failed");
     }

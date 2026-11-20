@@ -248,11 +248,10 @@ class SelectorServicesTest {
       assertThat(fixture.version.getAccessControlEntitiesRepository().getData()).hasSize(2);
       assertThat(fixture.version.getAccessRightsEntryEntitiesRepository().getData()).isEmpty();
       assertThat(fixture.version.getAccessControlEntitiesRepository().getData().values())
-          .anySatisfy(
-              (AccessControlEntity entity) -> {
-                assertThat(entity.getGlobalDenyMessageText()).isEqualTo("globally denied");
-                assertThat(entity.getControlledComponents()).containsExactly(globalComponent);
-              });
+          .anySatisfy((AccessControlEntity entity) -> {
+            assertThat(entity.getGlobalDenyMessageText()).isEqualTo("globally denied");
+            assertThat(entity.getControlledComponents()).containsExactly(globalComponent);
+          });
     }
 
     @Test

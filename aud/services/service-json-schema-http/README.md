@@ -6,9 +6,9 @@ A json schema service useful for linting AUD files with description of fields, a
 
 - `just start-json-schema-dev` — Quarkus dev mode
 
-Once started, the service is on <http://localhost:8080> and exposes:
+Once started, the service is on <http://localhost:8081> and exposes:
 
-- V1 YAML JSON Schema: <http://localhost:8080/v1/yaml-schema>
+- V1 YAML JSON Schema: <http://localhost:8081/v1/yaml-schema>
 
 This schema endpoint can be used with your editor to lint AUDs.
 
@@ -26,7 +26,7 @@ Then update this file: `.vscode/settings.json`:
 ```json
 {
   "yaml.schemas": {
-    "http://localhost:8080/v1/yaml-schema": [
+    "http://localhost:8081/v1/yaml-schema": [
       "*.yaml",
       "*.yml"
     ]
@@ -44,7 +44,7 @@ name = "yaml"
 language-servers = ["yaml-language-server"]
 
 [language-server.yaml-language-server.config.yaml.schemas]
-"http://localhost:8080/v1/yaml-schema" = ["**/*.yaml", "**/*.yml"]
+"http://localhost:8081/v1/yaml-schema" = ["**/*.yaml", "**/*.yml"]
 ```
 
 ### Intellij [BROKEN]

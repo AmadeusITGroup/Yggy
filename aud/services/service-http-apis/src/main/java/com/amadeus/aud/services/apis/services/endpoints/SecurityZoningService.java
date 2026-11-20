@@ -66,15 +66,14 @@ public class SecurityZoningService extends BaseService {
 
     return Uni.createFrom()
         .item(
-            Unchecked.supplier(
-                () ->
-                    getOkResponse(
-                        new SecurityZoningResponse()
-                            .subnets(securityZoningSubnetsMap)
-                            .url(UrlUtils.getUrl(uriInfo))
-                            .urlVersion(UrlUtils.getVersionedUrl(uriInfo, versionNumber))
-                            .version(versionNumber)
-                            .apiVersion(audApiConfig.version()))))
+            Unchecked.supplier(() ->
+                getOkResponse(
+                    new SecurityZoningResponse()
+                        .subnets(securityZoningSubnetsMap)
+                        .url(UrlUtils.getUrl(uriInfo))
+                        .urlVersion(UrlUtils.getVersionedUrl(uriInfo, versionNumber))
+                        .version(versionNumber)
+                        .apiVersion(audApiConfig.version()))))
         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
         .emitOn(Infrastructure.getDefaultWorkerPool());
   }

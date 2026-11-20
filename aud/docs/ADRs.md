@@ -21,6 +21,7 @@ in their respective module `docs/ADRs` directories.
 | [ADR-010](ADRs/ADR-010-unit-tests-formats-and-libraries.md) | Unit-tests formats and libraries                                           | Accepted |
 | [ADR-011](ADRs/ADR-011-http-service-three-layer-split.md)   | HTTP Service Three-Layer Module Split                                      | Accepted |
 | [ADR-012](ADRs/ADR-012-maven-module-split.md)               | Maven Module Split                                                         | Accepted |
+| [ADR-013](ADRs/ADR-013-openapi-annotations.md)              | Handwritten OpenAPI Annotations as the API Contract Source                 | Proposed |
 
 ## Usage
 

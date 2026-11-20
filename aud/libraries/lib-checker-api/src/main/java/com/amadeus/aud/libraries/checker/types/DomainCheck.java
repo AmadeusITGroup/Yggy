@@ -6,10 +6,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Checks regarding only the data parsed from the current domain, but not linked to other domains
- * (unlike ModelsCheck)
- */
+/// Checks regarding only the data parsed from the current domain, but not linked to other domains
+/// (unlike ModelsCheck)
 @FunctionalInterface
 public non-sealed interface DomainCheck extends CheckType {
   Collection<Message> check(

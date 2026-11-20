@@ -7,11 +7,9 @@ import com.amadeus.aud.libraries.engine.graph.models.GraphStatistics;
 import com.amadeus.aud.libraries.models.core.db.ComponentInstance;
 import com.amadeus.aud.libraries.models.core.db.DependencyInstance;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
-/** Computes {@link GraphStatistics} from a {@link Graph} and its associated {@link Version}. */
+/// Computes [GraphStatistics] from a [Graph] and its associated [Version].
 public final class GraphStatisticsComputer {
 
   private GraphStatisticsComputer() {}
@@ -19,7 +17,10 @@ public final class GraphStatisticsComputer {
   public static GraphStatistics compute(Graph graph, Version version) {
     Map<String, Long> scopeNbLink = new HashMap<>();
     Map<String, Long> scopeNbNode = new HashMap<>();
-    Set<String> countedNodes = new HashSet<>();
+
+    for (ComponentInstance node : graph.getNodes().values()) {
+      scopeNbNode.merge(node.getScope().getName(), 1L, Long::sum);
+    }
 
     DependencyInstancesRepository depRepo = version.getDependencyInstancesRepository();
 
@@ -28,17 +29,6 @@ public final class GraphStatisticsComputer {
       DependencyInstance di = depRepo != null ? depRepo.get(depId) : null;
       String linkScopeName = di != null ? di.getScope().getName() : "unknown";
       scopeNbLink.merge(linkScopeName, 1L, Long::sum);
-
-      ComponentInstance src = graph.getNodes().get(edge.getSource().id());
-      ComponentInstance dst = graph.getNodes().get(edge.getDestination().id());
-      if (src != null && countedNodes.add(src.id())) {
-        String nodeScopeName = src.getScope().getName();
-        scopeNbNode.merge(nodeScopeName, 1L, Long::sum);
-      }
-      if (dst != null && countedNodes.add(dst.id())) {
-        String nodeScopeName = dst.getScope().getName();
-        scopeNbNode.merge(nodeScopeName, 1L, Long::sum);
-      }
     }
 
     return new GraphStatistics(

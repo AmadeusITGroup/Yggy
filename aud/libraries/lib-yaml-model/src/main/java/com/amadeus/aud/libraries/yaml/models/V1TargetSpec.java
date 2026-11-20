@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1TargetSpec */
+/// V1TargetSpec
 @JsonPropertyOrder({
   V1TargetSpec.JSON_PROPERTY_PROVIDER,
   V1TargetSpec.JSON_PROPERTY_CIDRS,
@@ -75,11 +75,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * Name of provider
-   *
-   * @return provider
-   */
+  /// Name of provider
+  ///
+  /// @return provider
   @NotNull
   @Schema(required = true, description = "Name of provider")
   @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
@@ -107,11 +105,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * List of vnet
-   *
-   * @return cidrs
-   */
+  /// List of vnet
+  ///
+  /// @return cidrs
   @Schema(description = "List of vnet")
   @JsonProperty(value = JSON_PROPERTY_CIDRS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -130,11 +126,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * is it a cloud target?
-   *
-   * @return isCloud
-   */
+  /// is it a cloud target?
+  ///
+  /// @return isCloud
   @Schema(description = "is it a cloud target?")
   @JsonProperty(value = JSON_PROPERTY_IS_CLOUD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -153,11 +147,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * is is managed by Amadeus?
-   *
-   * @return isAmadeus
-   */
+  /// is is managed by Amadeus?
+  ///
+  /// @return isAmadeus
   @Schema(description = "is is managed by Amadeus?")
   @JsonProperty(value = JSON_PROPERTY_IS_AMADEUS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -176,11 +168,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * is it AUD managed?
-   *
-   * @return isAudManaged
-   */
+  /// is it AUD managed?
+  ///
+  /// @return isAudManaged
   @Schema(description = "is it AUD managed?")
   @JsonProperty(value = JSON_PROPERTY_IS_AUD_MANAGED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -199,11 +189,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * is Office Connectivity enabled?
-   *
-   * @return enableOfficeConnectivity
-   */
+  /// is Office Connectivity enabled?
+  ///
+  /// @return enableOfficeConnectivity
   @Schema(description = "is Office Connectivity enabled?")
   @JsonProperty(value = JSON_PROPERTY_ENABLE_OFFICE_CONNECTIVITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -222,11 +210,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * is Vnet to Vnet enabled?
-   *
-   * @return enableVnetToVnet
-   */
+  /// is Vnet to Vnet enabled?
+  ///
+  /// @return enableVnetToVnet
   @Schema(description = "is Vnet to Vnet enabled?")
   @JsonProperty(value = JSON_PROPERTY_ENABLE_VNET_TO_VNET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -245,11 +231,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * is Jumpserver Connectivity enabled?
-   *
-   * @return enableJumpserverConnectivity
-   */
+  /// is Jumpserver Connectivity enabled?
+  ///
+  /// @return enableJumpserverConnectivity
   @Schema(description = "is Jumpserver Connectivity enabled?")
   @JsonProperty(value = JSON_PROPERTY_ENABLE_JUMPSERVER_CONNECTIVITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -268,11 +252,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * Name of the macro phase
-   *
-   * @return macroPhase
-   */
+  /// Name of the macro phase
+  ///
+  /// @return macroPhase
   @NotNull
   @Schema(required = true, description = "Name of the macro phase")
   @JsonProperty(value = JSON_PROPERTY_MACRO_PHASE, required = true)
@@ -292,11 +274,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * Name of the continent
-   *
-   * @return continent
-   */
+  /// Name of the continent
+  ///
+  /// @return continent
   @Schema(description = "Name of the continent")
   @JsonProperty(value = JSON_PROPERTY_CONTINENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -315,11 +295,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * Type of the Target
-   *
-   * @return targettype
-   */
+  /// Type of the Target
+  ///
+  /// @return targettype
   @Schema(description = "Type of the Target")
   @JsonProperty(value = JSON_PROPERTY_TARGETTYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -338,11 +316,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * Name of the POP target used as primary
-   *
-   * @return popPrimary
-   */
+  /// Name of the POP target used as primary
+  ///
+  /// @return popPrimary
   @Schema(description = "Name of the POP target used as primary")
   @JsonProperty(value = JSON_PROPERTY_POP_PRIMARY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -361,11 +337,9 @@ public class V1TargetSpec {
     return this;
   }
 
-  /**
-   * Name of the POP target used as backup
-   *
-   * @return popSecondary
-   */
+  /// Name of the POP target used as backup
+  ///
+  /// @return popSecondary
   @Schema(description = "Name of the POP target used as backup")
   @JsonProperty(value = JSON_PROPERTY_POP_SECONDARY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -379,7 +353,7 @@ public class V1TargetSpec {
     this.popSecondary = popSecondary;
   }
 
-  /** Return true if this v1.TargetSpec object is equal to o. */
+  /// Return true if this v1.TargetSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -448,9 +422,8 @@ public class V1TargetSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

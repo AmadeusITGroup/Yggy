@@ -26,7 +26,6 @@ public final class IPv4Utils {
   private static final Range<BigInteger> ALL_RANGE;
   public static final RangeSet<BigInteger> ALL_RANGE_SET;
 
-  private static final BigInteger BIG_INTEGER_255 = BigInteger.valueOf(0xFF);
   private static final BigInteger BIG_INTEGER_MAX_IPv4 =
       BigInteger.valueOf(2).pow(32).subtract(BigInteger.ONE);
 
@@ -110,7 +109,7 @@ public final class IPv4Utils {
   private static @Nullable Range<BigInteger> parseRange(String cidr) {
     try {
       return toRange(cidr);
-    } catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException _) {
       return null;
     }
   }
@@ -201,13 +200,11 @@ public final class IPv4Utils {
     return resultList;
   }
 
-  /**
-   * Converts a Range to a single CIDR string representation. Similar to the old createCIDRFromRange
-   * but in IPv4Utils.
-   *
-   * @param ipRange the IP range to convert
-   * @return single CIDR string or "*" for full range
-   */
+  /// Converts a Range to a single CIDR string representation. Similar to the old
+  /// createCIDRFromRange but in IPv4Utils.
+  ///
+  /// @param ipRange the IP range to convert
+  /// @return single CIDR string or "*" for full range
   public static @Nullable String toString(@Nullable Range<BigInteger> ipRange) {
     if (ipRange == null) {
       return null;
@@ -279,18 +276,19 @@ public final class IPv4Utils {
   }
 
   private static String getCidrString(BigInteger startIP, int prefixLength) {
-    final int macIPv4CidrLength = 18;
-    final int blockSize = 8;
-    StringBuilder cidr = new StringBuilder(macIPv4CidrLength);
-    cidr.append(startIP.shiftRight(blockSize * 3).and(BIG_INTEGER_255))
-        .append('.')
-        .append(startIP.shiftRight(blockSize * 2).and(BIG_INTEGER_255))
-        .append('.')
-        .append(startIP.shiftRight(blockSize * 1).and(BIG_INTEGER_255))
-        .append('.')
-        .append(startIP.and(BIG_INTEGER_255));
-    cidr.append('/').append(prefixLength);
-    return cidr.toString();
+    // intValue() keeps the low-order 32 bits, i.e. the IPv4 address in two's complement.
+    int address = startIP.intValue();
+    // String concatenation (StringConcatFactory) sizes the result exactly and allocates it once,
+    // which is faster and allocates less than a StringBuilder followed by toString().
+    return (address >>> 24)
+        + "."
+        + ((address >>> 16) & 0xFF)
+        + "."
+        + ((address >>> 8) & 0xFF)
+        + "."
+        + (address & 0xFF)
+        + "/"
+        + prefixLength;
   }
 
   public static Optional<SubnetUtils.SubnetInfo> parseCidr(@Nullable String cidr) {
@@ -306,7 +304,7 @@ public final class IPv4Utils {
       boolean isValid = parts[0].equals(info.getNetworkAddress());
 
       return isValid ? Optional.of(info) : Optional.empty();
-    } catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException _) {
       return Optional.empty();
     }
   }
@@ -322,7 +320,7 @@ public final class IPv4Utils {
     return parseCidr(cidr).map(IPv4Utils::isCidrPrivate).orElse(false);
   }
 
-  public static boolean isCidrPrivate(SubnetUtils.SubnetInfo cidr) {
+  private static boolean isCidrPrivate(SubnetUtils.SubnetInfo cidr) {
     return cidrsOverlap(Constants.PrivateIpRanges.SUBNET_10, cidr)
         || cidrsOverlap(Constants.PrivateIpRanges.SUBNET_172, cidr)
         || cidrsOverlap(Constants.PrivateIpRanges.SUBNET_192, cidr);

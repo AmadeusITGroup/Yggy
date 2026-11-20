@@ -10,7 +10,7 @@ public record SecurityMatrixMacrophase(
 
   public void addPhaseControl(
       String source, String target, V1ConnectionPhaseSpec.ControlEnum control) {
-    matrix.computeIfAbsent(source, k -> new HashMap<>()).put(target, control);
+    matrix.computeIfAbsent(source, _ -> new HashMap<>()).put(target, control);
   }
 
   @JsonValue

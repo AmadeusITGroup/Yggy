@@ -16,6 +16,7 @@ import static org.mockito.Mockito.verify;
 
 import com.amadeus.aud.libraries.engine.data.DataEngine;
 import com.amadeus.aud.libraries.engine.data.models.core.internals.Version;
+import com.amadeus.aud.libraries.engine.data.repositories.core.db.DependencyInstancesRepository;
 import com.amadeus.aud.libraries.engine.graph.models.Edge;
 import com.amadeus.aud.libraries.engine.graph.models.Graph;
 import com.amadeus.aud.libraries.engine.graph.models.GraphBuilder;
@@ -29,6 +30,7 @@ import com.amadeus.aud.libraries.models.core.db.DependencyInstance;
 import com.amadeus.aud.libraries.models.core.db.Scope;
 import com.amadeus.aud.libraries.models.core.db.Service;
 import io.smallrye.mutiny.Uni;
+import jakarta.ws.rs.NotFoundException;
 import java.time.LocalDateTime;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -192,6 +194,64 @@ class PostgresGraphEngineServiceTest {
     assertThat(sut.getGraphStatistics("latest").await().indefinitely()).isEqualTo(statistics);
 
     verify(graphRepository).findStatisticsByVersion("1.0.0");
+  }
+
+  @Test
+  void countsScopedDependencyInstancesUsingTheResolvedVersionRankAndIncludesZeros() {
+    Scope owner = new Scope();
+    owner.setName("owner");
+    DependencyInstance first = new DependencyInstance();
+    first.setUniqueIdFrom("lz-a***same-name");
+    first.setScope(owner);
+    DependencyInstance second = new DependencyInstance();
+    second.setUniqueIdFrom("lz-b***same-name");
+    second.setScope(owner);
+    DependencyInstance unused = new DependencyInstance();
+    unused.setUniqueIdFrom("lz-a***unused");
+    unused.setScope(owner);
+    Scope otherScope = new Scope();
+    otherScope.setName("other");
+    DependencyInstance foreign = new DependencyInstance();
+    foreign.setUniqueIdFrom("lz-a***foreign");
+    foreign.setScope(otherScope);
+    DependencyInstancesRepository repository = new DependencyInstancesRepository();
+    for (DependencyInstance instance : List.of(first, second, unused, foreign)) {
+      repository.put(instance.id(), instance);
+    }
+    Version version = new Version();
+    version.setVersionNumber("1.0.0");
+    version.setDependencyInstancesRepository(repository);
+    GraphEntity graph = new GraphEntity();
+    graph.setVersion("1.0.0");
+    graph.setVersionRank(7);
+    doReturn(Uni.createFrom().item(version)).when(dataEngine).getVersion("latest");
+    doReturn(Optional.of(graph)).when(graphRepository).findByVersion("1.0.0");
+    Set<String> ids = Set.of(first.id(), second.id(), unused.id());
+    doReturn(Map.of(first.id(), 3_000_000_000L, second.id(), 2L))
+        .when(edgeRepository)
+        .countByDependencyInstances(7, ids);
+
+    Map<String, Long> counts =
+        sut.getDependencyInstanceLinkCounts("latest", "OWNER").await().indefinitely();
+
+    assertThat(counts)
+        .containsExactlyInAnyOrderEntriesOf(
+            Map.of(first.id(), 3_000_000_000L, second.id(), 2L, unused.id(), 0L));
+    verify(edgeRepository).countByDependencyInstances(7, ids);
+    verify(graphRepository, never()).findLatestVersion();
+  }
+
+  @Test
+  void dependencyInstanceCountsRejectMissingGraphVersions() {
+    Version version = new Version();
+    version.setVersionNumber("1.0.0");
+    doReturn(Uni.createFrom().item(version)).when(dataEngine).getVersion("1.0.0");
+
+    assertThatThrownBy(
+            () -> sut.getDependencyInstanceLinkCounts("1.0.0", "scope").await().indefinitely())
+        .isInstanceOf(NotFoundException.class)
+        .hasMessageContaining("1.0.0");
+    verify(edgeRepository, never()).countByDependencyInstances(anyInt(), any());
   }
 
   @Test

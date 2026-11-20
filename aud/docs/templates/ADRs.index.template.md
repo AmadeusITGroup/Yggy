@@ -14,8 +14,7 @@ in their respective module `docs/ADRs` directories.
 
 ## Usage
 
-1. For a new cross-module decision: copy [ADR-Template](./templates/ADR-000-template.md) and use the next sequential
-   number.
+1. For a new cross-module decision: copy [ADR-Template](./ADR-000-template.md) and use the next sequential number.
 2. Draft with `Status: Proposed` until reviewed.
 3. After acceptance, update any superseded ADR header.
 4. Module-local decisions should remain in module scope unless elevated to global relevance.

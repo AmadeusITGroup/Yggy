@@ -8,20 +8,11 @@ recipeList:
       nullableAnnotationClass: "jakarta.annotation.Nullable"
   - org.openrewrite.staticanalysis.AnnotateNullableMethods:
       nullableAnnotationClass: "jakarta.annotation.Nullable"
+  - org.openrewrite.staticanalysis.UnnecessaryPrimitiveAnnotations
   - org.openrewrite.java.migrate.lang.UseTextBlocks
-  - org.openrewrite.java.testing.assertj.StaticImports
-  - org.openrewrite.java.testing.assertj.SimplifyAssertJAssertions
-  - org.openrewrite.java.testing.assertj.SimplifyAssertJInstanceOfAssertion
-  - org.openrewrite.java.testing.assertj.SimplifyAssertJEqualityAssertion
-  - org.openrewrite.java.testing.assertj.SimplifyHasSizeAssertion
-  - org.openrewrite.java.testing.assertj.SimplifyHasSizeFromIsEqualToAssertion
-  - org.openrewrite.java.testing.assertj.SimplifyArrayLengthAssertion
-  - org.openrewrite.java.testing.assertj.SimplifySequencedCollectionAssertions
-  - org.openrewrite.java.testing.assertj.SimplifyRedundantAssertJChains
   - org.openrewrite.staticanalysis.AvoidBoxedBooleanExpressions
   - org.openrewrite.staticanalysis.AbstractClassPublicConstructor
   - org.openrewrite.staticanalysis.CatchClauseOnlyRethrows
-#  - org.openrewrite.staticanalysis.ChainStringBuilderAppendCalls // re-enable if stable
   - org.openrewrite.staticanalysis.EqualsAvoidsNull
   - org.openrewrite.staticanalysis.ExplicitCharsetOnStringGetBytes
   - org.openrewrite.staticanalysis.ExplicitLambdaArgumentTypes
@@ -43,3 +34,26 @@ recipeList:
   - org.openrewrite.staticanalysis.RemoveUnusedLocalVariables
   - org.openrewrite.staticanalysis.RemoveUnusedPrivateFields
   - org.openrewrite.staticanalysis.RemoveUnusedPrivateMethods
+  - org.openrewrite.staticanalysis.RemoveExtraSemicolons
+  - org.openrewrite.java.migrate.RemoveIllegalSemicolons
+  - org.openrewrite.java.migrate.util.SequencedCollection
+  - org.openrewrite.staticanalysis.NoToStringOnStringType
+  - org.openrewrite.staticanalysis.UnnecessaryExplicitTypeArguments
+  - org.openrewrite.staticanalysis.UseDiamondOperator
+  - org.openrewrite.java.migrate.lang.JavadocToMarkdownDocComment
+  - org.openrewrite.java.migrate.lang.ReplaceUnusedVariablesWithUnderscore
+# Tests
+  - org.openrewrite.java.testing.assertj.StaticImports
+  - org.openrewrite.java.testing.assertj.SimplifyAssertJAssertions
+  - org.openrewrite.java.testing.assertj.SimplifyAssertJInstanceOfAssertion
+  - org.openrewrite.java.testing.assertj.SimplifyAssertJEqualityAssertion
+  - org.openrewrite.java.testing.assertj.SimplifyHasSizeAssertion
+  - org.openrewrite.java.testing.assertj.SimplifyHasSizeFromIsEqualToAssertion
+  - org.openrewrite.java.testing.assertj.SimplifyArrayLengthAssertion
+  - org.openrewrite.java.testing.assertj.SimplifySequencedCollectionAssertions
+  - org.openrewrite.java.testing.assertj.SimplifyRedundantAssertJChains
+  - org.openrewrite.java.testing.cleanup.TestsShouldNotBePublic
+  - org.openrewrite.java.testing.cleanup.RemoveTestPrefix
+  - org.openrewrite.java.testing.cleanup.TestMethodsShouldBeVoid
+# Maven
+  - org.openrewrite.maven.BestPractices

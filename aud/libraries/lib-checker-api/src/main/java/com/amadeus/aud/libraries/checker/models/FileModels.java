@@ -3,7 +3,6 @@ package com.amadeus.aud.libraries.checker.models;
 import com.amadeus.aud.libraries.engine.data.configs.YamlValidationConfig;
 import com.amadeus.aud.libraries.models.parsing.YamlService;
 import com.amadeus.aud.libraries.yaml.models.ModelElement;
-import com.amadeus.aud.libraries.yaml.models.V1Base;
 import com.amadeus.aud.libraries.yaml.models.deserializers.KindBasedDeserializer;
 import com.amadeus.aud.libraries.yaml.models.utils.DefaultKindMapper;
 import com.amadeus.aud.libraries.yaml.models.utils.ModelElementMixin;
@@ -95,11 +94,12 @@ public final class FileModels {
       Map<Class<? extends ModelElement>, List<ModelElement>> data) {
     try {
       Log.debugf("Reading file %s", filePath);
-      Map<Class<? extends V1Base>, List<V1Base>> currentData = new HashMap<>();
+      Map<Class<? extends ModelElement>, List<ModelElement>> currentData = new HashMap<>();
       YamlService.importFromFile(yamlFactory, mapper, filePath, currentData);
 
       Log.debugf("Read %s types", currentData.size());
-      for (Map.Entry<Class<? extends V1Base>, List<V1Base>> entry : currentData.entrySet()) {
+      for (Map.Entry<Class<? extends ModelElement>, List<ModelElement>> entry :
+          currentData.entrySet()) {
         Log.debugf("Importing %s", entry.getKey());
         List<ModelElement> newElements = new ArrayList<>(entry.getValue());
         data.merge(

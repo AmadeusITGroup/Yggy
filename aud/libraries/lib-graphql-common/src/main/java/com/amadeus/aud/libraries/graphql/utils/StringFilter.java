@@ -3,10 +3,8 @@ package com.amadeus.aud.libraries.graphql.utils;
 import jakarta.annotation.Nullable;
 import org.eclipse.microprofile.graphql.Input;
 
-/**
- * Filter for string matching with support for partial (like) and exact (eq) matches. Both can be
- * specified for combined filtering (AND logic).
- */
+/// Filter for string matching with support for partial (like) and exact (eq) matches. Both can be
+/// specified for combined filtering (AND logic).
 @Input("StringFilter")
 public class StringFilter {
   private String like;

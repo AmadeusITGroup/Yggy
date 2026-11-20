@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({
   Network.JSON_PROPERTY_CIDRS,
@@ -46,11 +46,9 @@ public class Network extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get cidrs
-   *
-   * @return cidrs
-   */
+  /// Get cidrs
+  ///
+  /// @return cidrs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_CIDRS, required = true)
@@ -70,11 +68,9 @@ public class Network extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get providerSpecific
-   *
-   * @return providerSpecific
-   */
+  /// Get providerSpecific
+  ///
+  /// @return providerSpecific
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_PROVIDER_SPECIFIC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -101,11 +97,9 @@ public class Network extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get tags
-   *
-   * @return tags
-   */
+  /// Get tags
+  ///
+  /// @return tags
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_TAGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -125,7 +119,7 @@ public class Network extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this Network object is equal to o. */
+  /// Return true if this Network object is equal to o.
   @Override
   public boolean equals(@jakarta.annotation.Nullable Object o) {
     if (this == o) {
@@ -158,9 +152,8 @@ public class Network extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

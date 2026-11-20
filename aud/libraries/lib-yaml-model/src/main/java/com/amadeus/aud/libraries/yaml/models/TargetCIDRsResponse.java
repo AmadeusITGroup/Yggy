@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Response object of the UDR webservice */
+/// Response object of the UDR webservice
 @Schema(description = "Response object of the UDR webservice")
 @JsonPropertyOrder({
   TargetCIDRsResponse.JSON_PROPERTY_TARGET_CIDRS,
@@ -40,11 +40,9 @@ public class TargetCIDRsResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get targetCidrs
-   *
-   * @return targetCidrs
-   */
+  /// Get targetCidrs
+  ///
+  /// @return targetCidrs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_TARGET_CIDRS, required = true)
@@ -72,11 +70,9 @@ public class TargetCIDRsResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * Get landingzoneCidrs
-   *
-   * @return landingzoneCidrs
-   */
+  /// Get landingzoneCidrs
+  ///
+  /// @return landingzoneCidrs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_LANDINGZONE_CIDRS, required = true)
@@ -115,7 +111,7 @@ public class TargetCIDRsResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this TargetCIDRsResponse object is equal to o. */
+  /// Return true if this TargetCIDRsResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -146,9 +142,8 @@ public class TargetCIDRsResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

@@ -74,7 +74,10 @@ public class NsgService extends BaseService {
   }
 
   public void addPaasInternalConnectivity(
-      Version version, LandingZone landingZone, Map<String, SecurityGroupMap> nsgMap) {
+      Version version,
+      LandingZone landingZone,
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     Set<ComponentInstance> componentInstances = landingZone.getComponentInstances();
     if (componentInstances == null) {
       return;
@@ -121,7 +124,9 @@ public class NsgService extends BaseService {
                         zoneInstance,
                         null,
                         allService,
-                        null));
+                        null,
+                        "paas internal connectivity",
+                        debug));
           }
         }
       }
@@ -130,7 +135,8 @@ public class NsgService extends BaseService {
 
   public void addTopLevelConnectivity(
       @Nullable DependencyInstancesRepository dependencyInstancesRepository,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     if (dependencyInstancesRepository == null || !dependencyInstancesRepository.isReady()) {
       throw new IllegalStateException("DependencyInstances repository is not available");
     }
@@ -166,13 +172,17 @@ public class NsgService extends BaseService {
                     dependencyInstanceName,
                     protocolString,
                     String.valueOf(Objects.hash(key, dependencyInstanceName, protocolString)));
-            value.addInbound(
+            NetworkRule rule =
                 new NetworkRule(
                     StringUtils.normalize(zoneNsgRuleName),
                     TreeRangeSet.create(IPv4Utils.ALL_RANGE_SET),
                     TreeRangeSet.create(IPv4Utils.ALL_RANGE_SET),
                     ports,
-                    protocolString));
+                    protocolString);
+            if (debug) {
+              rule.setComment("Top-level connectivity: " + dependencyInstanceName);
+            }
+            value.addInbound(rule);
           }
         }
       }
@@ -182,7 +192,8 @@ public class NsgService extends BaseService {
   public void addPaasToPaasConnectivity(
       Version version,
       Set<SubnetInstance> filteredSubnetInstances,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     Service allService = getAllService(version);
     if (allService == null) {
       throw new IllegalStateException(
@@ -203,7 +214,14 @@ public class NsgService extends BaseService {
               .computeIfAbsent(zoneNsgRuleName, _ -> new SecurityGroupMap())
               .addInbound(
                   createSubnetPort(
-                      zoneNsgRuleName, subnetInstance1, zoneInstance, null, allService, null));
+                      zoneNsgRuleName,
+                      subnetInstance1,
+                      zoneInstance,
+                      null,
+                      allService,
+                      null,
+                      "paas to paas connectivity",
+                      debug));
         }
       }
     }
@@ -286,7 +304,8 @@ public class NsgService extends BaseService {
       @Nullable ZoneInstancesRepository zoneInstancesRepository,
       @Nullable Set<ZoneInstance> landingZoneZoneInstances,
       LandingZone landingZone,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     if (landingZoneZoneInstances == null) {
       return;
     }
@@ -327,7 +346,7 @@ public class NsgService extends BaseService {
         SubnetInstance siOut = ci.getOutSubnetInstance();
         ZoneInstance ziOut = (siOut != null) ? siOut.getZoneInstance() : null;
         if (ziOut != null && Objects.equals(ziOut.getZoneTypeName(), "PaaS")) {
-          addOverlayConnectivity(allService, ci, siOut, nsgMap);
+          addOverlayConnectivity(allService, ci, siOut, nsgMap, debug);
         }
       } else {
         processZonedPaasComponent(
@@ -336,7 +355,8 @@ public class NsgService extends BaseService {
             lzSubnetsByName,
             zoneInstancesRepository,
             subnetInstancesRepository,
-            nsgMap);
+            nsgMap,
+            debug);
       }
     }
   }
@@ -347,7 +367,8 @@ public class NsgService extends BaseService {
       Map<String, SubnetInstance> lzSubnetsByName,
       ZoneInstancesRepository ziRepo,
       SubnetInstancesRepository siRepo,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
 
     for (Endpoint endpt :
         Optional.ofNullable(ci.getInternalEndpoints(Direction.OUT)).orElse(Set.of())) {
@@ -357,8 +378,8 @@ public class NsgService extends BaseService {
         continue;
       }
 
-      addOverlayConnectivity(allService, ci, siOut, nsgMap);
-      copyNsgRulesFromSourceZones(ci, siOut, ziRepo, siRepo, nsgMap);
+      addOverlayConnectivity(allService, ci, siOut, nsgMap, debug);
+      copyNsgRulesFromSourceZones(ci, siOut, ziRepo, siRepo, nsgMap, debug);
     }
   }
 
@@ -366,7 +387,8 @@ public class NsgService extends BaseService {
       Service allService,
       ComponentInstance componentInstance,
       SubnetInstance subnetInstanceOut,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     List<String> hostingOverlaySubnets = componentInstance.getHostingOverlaySubnets();
     if (hostingOverlaySubnets == null || hostingOverlaySubnets.isEmpty()) {
       return;
@@ -400,7 +422,9 @@ public class NsgService extends BaseService {
                     zi,
                     dstCidrs,
                     allService,
-                    null));
+                    null,
+                    "overlay connectivity",
+                    debug));
       }
 
       for (String overlay : hostingOverlaySubnets) {
@@ -408,7 +432,14 @@ public class NsgService extends BaseService {
             .computeIfAbsent(zoneNsgRuleName, _ -> new SecurityGroupMap())
             .addInbound(
                 createSubnetPort(
-                    zoneNsgRuleName, List.of(overlay), zi, dstCidrs, allService, null));
+                    zoneNsgRuleName,
+                    List.of(overlay),
+                    zi,
+                    dstCidrs,
+                    allService,
+                    null,
+                    "overlay connectivity",
+                    debug));
       }
     } catch (RuntimeException e) {
       Log.errorf(
@@ -422,7 +453,8 @@ public class NsgService extends BaseService {
       SubnetInstance siTarget,
       ZoneInstancesRepository ziRepo,
       SubnetInstancesRepository siRepo,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
 
     ZoneInstance ziTarget = siTarget.getZoneInstance();
     if (ziTarget == null) {
@@ -480,6 +512,9 @@ public class NsgService extends BaseService {
                 TreeRangeSet.create(PortUtils.ALL_RANGE_SET),
                 Protocol.STAR,
                 sourceRule.getServiceTag());
+        if (debug) {
+          copiedRule.setComment(sourceRule.getComment());
+        }
         targetSgm.addInbound(copiedRule);
       }
     }
@@ -510,7 +545,8 @@ public class NsgService extends BaseService {
   public void addSameZoneConnectivity(
       Version version,
       @Nullable Set<ZoneInstance> landingZoneZoneInstances,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     if (landingZoneZoneInstances == null) {
       return;
     }
@@ -541,7 +577,14 @@ public class NsgService extends BaseService {
             .computeIfAbsent(zoneNsgRuleName, _ -> new SecurityGroupMap())
             .addInbound(
                 createSubnetPort(
-                    zoneNsgRuleName, filteredCidrs, zoneInstance, null, allService, null));
+                    zoneNsgRuleName,
+                    filteredCidrs,
+                    zoneInstance,
+                    null,
+                    allService,
+                    null,
+                    "same zone connectivity",
+                    debug));
       }
     }
   }
@@ -550,7 +593,8 @@ public class NsgService extends BaseService {
       Version version,
       LandingZone landingZone,
       Set<SubnetInstance> filteredSubnetInstances,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     DependencyInstancesRepository dependencyInstancesRepository =
         version.getDependencyInstancesRepository();
     if (dependencyInstancesRepository == null) {
@@ -584,11 +628,12 @@ public class NsgService extends BaseService {
           nsgMap,
           dependencyInstancesRepository,
           componentInstancesRepository,
-          servicesRepository);
+          servicesRepository,
+          debug);
     }
   }
 
-  /** Processes a single edge for NSG rule generation. */
+  /// Processes a single edge for NSG rule generation.
   private void processEdgeForNsg(
       Edge edge,
       LandingZone landingZone,
@@ -596,7 +641,8 @@ public class NsgService extends BaseService {
       Map<String, SecurityGroupMap> nsgMap,
       DependencyInstancesRepository dependencyInstancesRepository,
       ComponentInstancesRepository componentInstancesRepository,
-      ServicesRepository servicesRepository) {
+      ServicesRepository servicesRepository,
+      boolean debug) {
     DependencyInstance dependencyInstance =
         dependencyInstancesRepository.get(edge.getDependencyInstanceId());
     ComponentInstance sourceComponentInstance =
@@ -637,18 +683,20 @@ public class NsgService extends BaseService {
           dependencyInstance,
           service,
           filteredSubnetInstances,
-          nsgMap);
+          nsgMap,
+          debug);
     }
   }
 
-  /** Processes inbound edge endpoints for NSG rule generation. */
+  /// Processes inbound edge endpoints for NSG rule generation.
   private void processInboundEdge(
       ComponentInstance sourceComponentInstance,
       ComponentInstance destinationComponentInstance,
       DependencyInstance dependencyInstance,
       Service service,
       Set<SubnetInstance> filteredSubnetInstances,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     boolean useWideSubnets = dependencyInstance.isUseWideSubnet();
     ServiceTag sourceServiceTag = sourceComponentInstance.getServiceTag();
     ServiceTag destinationServiceTag = destinationComponentInstance.getServiceTag();
@@ -671,7 +719,8 @@ public class NsgService extends BaseService {
             service,
             zoneInstance,
             useWideSubnets,
-            nsgMap);
+            nsgMap,
+            debug);
       }
 
       String zoneNsgRuleName =
@@ -683,7 +732,8 @@ public class NsgService extends BaseService {
             sourceServiceTag,
             zoneInstance,
             zoneNsgRuleName,
-            nsgMap);
+            nsgMap,
+            debug);
       }
     }
   }
@@ -698,7 +748,7 @@ public class NsgService extends BaseService {
     return null;
   }
 
-  /** Adds subnet-based inbound NSG rules, including via-component rules when applicable. */
+  /// Adds subnet-based inbound NSG rules, including via-component rules when applicable.
   private void addSubnetConnectivityRule(
       ComponentInstance sourceComponentInstance,
       ComponentInstance destinationComponentInstance,
@@ -706,7 +756,8 @@ public class NsgService extends BaseService {
       Service service,
       ZoneInstance zoneInstance,
       boolean useWideSubnets,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     String zoneNsgRuleName =
         String.join("-", zoneInstance.getZoneTypeName(), zoneInstance.getName());
     Target sourceLandingZoneTarget = sourceComponentInstance.getLandingZone().getTarget();
@@ -723,26 +774,36 @@ public class NsgService extends BaseService {
                     zoneInstance,
                     null,
                     service,
-                    null));
+                    null,
+                    "subnet connectivity",
+                    debug));
       }
     } else {
       nsgMap
           .computeIfAbsent(zoneNsgRuleName, _ -> new SecurityGroupMap())
           .addInbound(
               createSubnetPort(
-                  zoneNsgRuleName, null, zoneInstance, null, service, sourceComponentInstance));
+                  zoneNsgRuleName,
+                  null,
+                  zoneInstance,
+                  null,
+                  service,
+                  sourceComponentInstance,
+                  "subnet connectivity",
+                  debug));
     }
 
     addViaComponentRule(
-        sourceComponentInstance, destinationComponentInstance, dependencyInstance, nsgMap);
+        sourceComponentInstance, destinationComponentInstance, dependencyInstance, nsgMap, debug);
   }
 
-  /** Adds via-component inbound NSG rule if a via component instance is defined. */
+  /// Adds via-component inbound NSG rule if a via component instance is defined.
   private void addViaComponentRule(
       ComponentInstance sourceComponentInstance,
       ComponentInstance destinationComponentInstance,
       DependencyInstance dependencyInstance,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     ComponentInstance viaComponentInstance = dependencyInstance.getViaComponentInstance();
     if (viaComponentInstance == null) {
       return;
@@ -772,7 +833,9 @@ public class NsgService extends BaseService {
                 viaZoneInstance,
                 dstZoneInstance.getInternalDstCidrRangeSetForNSG(),
                 viaService,
-                sourceComponentInstance));
+                sourceComponentInstance,
+                "via component connectivity",
+                debug));
   }
 
   private static @Nullable ZoneInstance resolveZoneInstance(
@@ -797,14 +860,15 @@ public class NsgService extends BaseService {
     return null;
   }
 
-  /** Adds a service-tag based inbound NSG rule. */
+  /// Adds a service-tag based inbound NSG rule.
   private void addServiceTagRule(
       ComponentInstance sourceComponentInstance,
       Service service,
       ServiceTag sourceServiceTag,
       ZoneInstance zoneInstance,
       String zoneNsgRuleName,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     RangeSet<BigInteger> dstCidrRange = null;
     if (sourceServiceTag.getAnyNeededInNsg()) {
       dstCidrRange = TreeRangeSet.create();
@@ -815,14 +879,20 @@ public class NsgService extends BaseService {
         .computeIfAbsent(zoneNsgRuleName, _ -> new SecurityGroupMap())
         .addInbound(
             createSubnetPortFromServiceTag(
-                zoneNsgRuleName, zoneInstance, dstCidrRange, service, sourceComponentInstance));
+                zoneNsgRuleName,
+                zoneInstance,
+                dstCidrRange,
+                service,
+                sourceComponentInstance,
+                debug));
   }
 
   public void addEastWestConnectivity(
       Version version,
       Target landingZoneTarget,
       @Nullable Set<ZoneInstance> landingZoneZoneInstances,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     if (!landingZoneTarget.isEnableVnetToVnet() || landingZoneZoneInstances == null) {
       return;
     }
@@ -843,7 +913,9 @@ public class NsgService extends BaseService {
         endpoints,
         servicesRepository.getTcpService(),
         servicesRepository.getUdpService(),
-        nsgMap);
+        nsgMap,
+        "East/West Connectivity",
+        debug);
   }
 
   private void addConnectivity(
@@ -851,7 +923,9 @@ public class NsgService extends BaseService {
       Set<Endpoint> endpoints,
       Service tcpService,
       Service udpService,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      String comment,
+      boolean debug) {
     Set<Range<BigInteger>> filteredCidrs = filterCidrsEndpoints(endpoints);
 
     for (ZoneInstance zoneInstance : landingZoneZoneInstances) {
@@ -875,10 +949,24 @@ public class NsgService extends BaseService {
           nsgMap.computeIfAbsent(zoneNsgRuleName, _ -> new SecurityGroupMap());
       securityGroupMap.addInbound(
           createSubnetPort(
-              zoneNsgRuleName, filteredCidrs, zoneInstance, destinationCidrs, tcpService, null));
+              zoneNsgRuleName,
+              filteredCidrs,
+              zoneInstance,
+              destinationCidrs,
+              tcpService,
+              null,
+              comment,
+              debug));
       securityGroupMap.addInbound(
           createSubnetPort(
-              zoneNsgRuleName, filteredCidrs, zoneInstance, destinationCidrs, udpService, null));
+              zoneNsgRuleName,
+              filteredCidrs,
+              zoneInstance,
+              destinationCidrs,
+              udpService,
+              null,
+              comment,
+              debug));
     }
   }
 
@@ -901,7 +989,8 @@ public class NsgService extends BaseService {
       @Nullable ComponentsRepository componentsRepository,
       Target landingZoneTarget,
       @Nullable Set<ZoneInstance> landingZoneZoneInstances,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     if (componentsRepository == null || !componentsRepository.isReady()) {
       throw new IllegalStateException(
           "Components repository is not available for version " + version.getVersionNumber());
@@ -939,7 +1028,14 @@ public class NsgService extends BaseService {
     Service tcpService = servicesRepository.getTcpService();
     Service udpService = servicesRepository.getUdpService();
     for (Set<Endpoint> endpoints : endpointsMap.values()) {
-      addConnectivity(landingZoneZoneInstances, endpoints, tcpService, udpService, nsgMap);
+      addConnectivity(
+          landingZoneZoneInstances,
+          endpoints,
+          tcpService,
+          udpService,
+          nsgMap,
+          "Jump Server Connectivity",
+          debug);
     }
   }
 
@@ -948,7 +1044,8 @@ public class NsgService extends BaseService {
       @Nullable LandingZonesRepository landingZonesRepository,
       Target landingZoneTarget,
       @Nullable Set<ZoneInstance> landingZoneZoneInstances,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     if (landingZonesRepository == null || !landingZonesRepository.isReady()) {
       throw new IllegalStateException(
           "LandingZones repository is not available for version " + version.getVersionNumber());
@@ -969,7 +1066,9 @@ public class NsgService extends BaseService {
           officesLandingZone.getInternalEndpoints(),
           servicesRepository.getTcpService(),
           servicesRepository.getUdpService(),
-          nsgMap);
+          nsgMap,
+          "Office Connectivity",
+          debug);
     }
   }
 
@@ -978,7 +1077,8 @@ public class NsgService extends BaseService {
       String landingZoneMacroPhaseName,
       Set<SubnetInstance> filteredSubnetInstances,
       Set<LandingZone> landingZones,
-      Map<String, SecurityGroupMap> nsgMap) {
+      Map<String, SecurityGroupMap> nsgMap,
+      boolean debug) {
     boolean correctMacroPhase =
         !Objects.equals(landingZoneMacroPhaseName, "INT")
             && !Objects.equals(landingZoneMacroPhaseName, "RND")
@@ -1007,7 +1107,15 @@ public class NsgService extends BaseService {
             nsgMap
                 .computeIfAbsent(zoneNsgRuleName, _ -> new SecurityGroupMap())
                 .addInbound(
-                    createSubnetPort(zoneNsgRuleName, sb, zoneInstance, null, allService, null));
+                    createSubnetPort(
+                        zoneNsgRuleName,
+                        sb,
+                        zoneInstance,
+                        null,
+                        allService,
+                        null,
+                        "technical access",
+                        debug));
           }
         }
       }
@@ -1041,7 +1149,9 @@ public class NsgService extends BaseService {
       ZoneInstance zoneInstance,
       RangeSet<BigInteger> destinationCidrs,
       Service service,
-      ComponentInstance componentInstance) {
+      ComponentInstance componentInstance,
+      String comment,
+      boolean debug) {
     if ((subnetToAdd == null && componentInstance == null) || zoneInstance == null) {
       return null;
     }
@@ -1066,18 +1176,17 @@ public class NsgService extends BaseService {
     Map<String, CidrRangeConfig> cidrRangeConfigMap = audApiConfig.bundleRanges();
     if (cidrRangeConfigMap != null && !cidrRangeConfigMap.isEmpty()) {
       Set<String> configCidrMatched = new HashSet<>();
-      cidrs.removeIf(
-          (Range<BigInteger> cidrRange) -> {
-            for (Map.Entry<String, CidrRangeConfig> entry : cidrRangeConfigMap.entrySet()) {
-              String key = entry.getKey();
-              Range<BigInteger> cidrRangeConfig = entry.getValue().cidr();
-              if (cidrRangeConfig.encloses(cidrRange)) {
-                configCidrMatched.add(key);
-                return true;
-              }
-            }
-            return false;
-          });
+      cidrs.removeIf((Range<BigInteger> cidrRange) -> {
+        for (Map.Entry<String, CidrRangeConfig> entry : cidrRangeConfigMap.entrySet()) {
+          String key = entry.getKey();
+          Range<BigInteger> cidrRangeConfig = entry.getValue().cidr();
+          if (cidrRangeConfig.encloses(cidrRange)) {
+            configCidrMatched.add(key);
+            return true;
+          }
+        }
+        return false;
+      });
 
       for (String configCidr : configCidrMatched) {
         cidrs.add(cidrRangeConfigMap.get(configCidr).cidr());
@@ -1105,12 +1214,17 @@ public class NsgService extends BaseService {
             protocolString,
             String.valueOf(portsRangeSet.hashCode()));
 
-    return new NetworkRule(
-        groupName,
-        TreeRangeSet.create(cidrs),
-        destinationCidrs,
-        portsRangeSet,
-        protocol.toString());
+    NetworkRule output =
+        new NetworkRule(
+            groupName,
+            TreeRangeSet.create(cidrs),
+            destinationCidrs,
+            portsRangeSet,
+            protocol.toString());
+    if (debug) {
+      output.setComment(comment);
+    }
+    return output;
   }
 
   private static RangeSet<BigInteger> getDestinationCidrs(
@@ -1127,7 +1241,8 @@ public class NsgService extends BaseService {
       ZoneInstance zoneInstance,
       RangeSet<BigInteger> destinationCidrs,
       Service service,
-      ComponentInstance componentInstance) {
+      ComponentInstance componentInstance,
+      boolean debug) {
 
     if (componentInstance == null) {
       return null;
@@ -1144,8 +1259,13 @@ public class NsgService extends BaseService {
 
     RangeSet<Integer> portsRangeSet = service.getPortsRange();
 
-    return new NetworkRule(
-        groupName, serviceTagName, destinationCidrs, portsRangeSet, protocol.toString());
+    NetworkRule rule =
+        new NetworkRule(
+            groupName, serviceTagName, destinationCidrs, portsRangeSet, protocol.toString());
+    if (debug) {
+      rule.setComment("Service tag connectivity: " + componentInstance.getName());
+    }
+    return rule;
   }
 
   //  private static List<String> getPorts(

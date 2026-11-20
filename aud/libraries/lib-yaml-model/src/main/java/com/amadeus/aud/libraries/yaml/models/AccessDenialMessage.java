@@ -9,7 +9,7 @@ import jakarta.annotation.Nullable;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** AccessDenialMessage */
+/// AccessDenialMessage
 @JsonPropertyOrder({
   AccessDenialMessage.JSON_PROPERTY_USER_MESSAGE,
   AccessDenialMessage.JSON_PROPERTY_USER_MESSAGE_SEVERITY
@@ -19,7 +19,7 @@ public class AccessDenialMessage {
   public static final String JSON_PROPERTY_USER_MESSAGE = "user_message";
   @Nullable private String userMessage;
 
-  /** The severity of the denial; empty value defaults to ERROR in AUD engine; one of */
+  /// The severity of the denial; empty value defaults to ERROR in AUD engine; one of
   public enum UserMessageSeverityEnum {
     ERROR(String.valueOf("ERROR")),
 
@@ -64,12 +64,10 @@ public class AccessDenialMessage {
     return this;
   }
 
-  /**
-   * Message displayed to user; if null default hardcoded message will be displayed; users can use
-   * two placeholders {edge} and {checked_object} they will be replaced by AUD engine
-   *
-   * @return userMessage
-   */
+  /// Message displayed to user; if null default hardcoded message will be displayed; users can use
+  /// two placeholders {edge} and {checked_object} they will be replaced by AUD engine
+  ///
+  /// @return userMessage
   @Schema(
       description =
           "Message displayed to user; if null default hardcoded message will be displayed; users can use two placeholders {edge} and {checked_object} they will be replaced by AUD engine")
@@ -91,11 +89,9 @@ public class AccessDenialMessage {
     return this;
   }
 
-  /**
-   * The severity of the denial; empty value defaults to ERROR in AUD engine; one of
-   *
-   * @return userMessageSeverity
-   */
+  /// The severity of the denial; empty value defaults to ERROR in AUD engine; one of
+  ///
+  /// @return userMessageSeverity
   @Schema(
       description =
           "The severity of the denial; empty value defaults to ERROR in AUD engine; one of")
@@ -111,7 +107,7 @@ public class AccessDenialMessage {
     this.userMessageSeverity = userMessageSeverity;
   }
 
-  /** Return true if this AccessDenialMessage object is equal to o. */
+  /// Return true if this AccessDenialMessage object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -142,9 +138,8 @@ public class AccessDenialMessage {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

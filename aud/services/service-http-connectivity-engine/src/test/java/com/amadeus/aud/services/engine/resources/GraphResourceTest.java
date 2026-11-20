@@ -1,7 +1,9 @@
 package com.amadeus.aud.services.engine.resources;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.amadeus.aud.libraries.engine.graph.clients.EdgesByNodeIdsRequest;
@@ -11,6 +13,7 @@ import com.amadeus.aud.libraries.engine.graph.models.dto.Graph;
 import com.amadeus.aud.libraries.engine.graph.models.dto.Node;
 import com.amadeus.aud.libraries.engine.graph.models.filters.EdgeDirection;
 import com.amadeus.aud.services.engine.services.resources.GraphResourceService;
+import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.core.Response;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -135,6 +138,23 @@ class GraphResourceTest {
     GraphStatistics actual = graphResource.getGraphStatistics(VERSION);
 
     assertThat(actual).isSameAs(expected);
+  }
+
+  @Test
+  void getDependencyInstanceLinkCountsDelegatesToService() {
+    Map<String, Long> expected = Map.of("lz***dependency", 2L, "lz***unused", 0L);
+    when(graphService.getDependencyInstanceLinkCounts(VERSION, "scope")).thenReturn(expected);
+
+    assertThat(graphResource.getDependencyInstanceLinkCounts(VERSION, "scope")).isSameAs(expected);
+  }
+
+  @Test
+  void dependencyInstanceCountsRejectMissingOrBlankScopes() {
+    assertThatThrownBy(() -> graphResource.getDependencyInstanceLinkCounts(VERSION, null))
+        .isInstanceOf(BadRequestException.class);
+    assertThatThrownBy(() -> graphResource.getDependencyInstanceLinkCounts(VERSION, " \t"))
+        .isInstanceOf(BadRequestException.class);
+    verifyNoInteractions(graphService);
   }
 
   @Test

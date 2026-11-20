@@ -45,12 +45,11 @@ public class ObjectService extends BaseService {
     return audService
         .getVersion(version)
         .onItem()
-        .transformToUni(
-            (Version ver) ->
-                Uni.createFrom()
-                    .item(Unchecked.supplier(() -> getResponse(ver, objectType, name, uriInfo)))
-                    .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
-                    .emitOn(Infrastructure.getDefaultWorkerPool()));
+        .transformToUni((Version ver) ->
+            Uni.createFrom()
+                .item(Unchecked.supplier(() -> getResponse(ver, objectType, name, uriInfo)))
+                .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
+                .emitOn(Infrastructure.getDefaultWorkerPool()));
   }
 
   private Response getResponse(Version version, String objectType, String name, UriInfo uriInfo)

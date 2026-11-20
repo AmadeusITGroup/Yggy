@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1ScopeReleaseNoteSpec */
+/// V1ScopeReleaseNoteSpec
 @JsonPropertyOrder({
   V1ScopeReleaseNoteSpec.JSON_PROPERTY_VERSION_DATETIME,
   V1ScopeReleaseNoteSpec.JSON_PROPERTY_SCOPE_VERSION,
@@ -42,11 +42,9 @@ public class V1ScopeReleaseNoteSpec {
     return this;
   }
 
-  /**
-   * Timestamp of scope version creation
-   *
-   * @return versionDatetime
-   */
+  /// Timestamp of scope version creation
+  ///
+  /// @return versionDatetime
   @Schema(
       examples = {"2025-02-18T15:31:47.430Z"},
       description = "Timestamp of scope version creation")
@@ -67,11 +65,9 @@ public class V1ScopeReleaseNoteSpec {
     return this;
   }
 
-  /**
-   * Version of the scope
-   *
-   * @return scopeVersion
-   */
+  /// Version of the scope
+  ///
+  /// @return scopeVersion
   @Schema(
       examples = {"1.0.116"},
       description = "Version of the scope")
@@ -100,11 +96,9 @@ public class V1ScopeReleaseNoteSpec {
     return this;
   }
 
-  /**
-   * List of commits
-   *
-   * @return commits
-   */
+  /// List of commits
+  ///
+  /// @return commits
   @Schema(description = "List of commits")
   @JsonProperty(value = JSON_PROPERTY_COMMITS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -131,11 +125,9 @@ public class V1ScopeReleaseNoteSpec {
     return this;
   }
 
-  /**
-   * List of PRs
-   *
-   * @return prs
-   */
+  /// List of PRs
+  ///
+  /// @return prs
   @Schema(description = "List of PRs")
   @JsonProperty(value = JSON_PROPERTY_PRS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -162,11 +154,9 @@ public class V1ScopeReleaseNoteSpec {
     return this;
   }
 
-  /**
-   * List of devices
-   *
-   * @return impactedDevices
-   */
+  /// List of devices
+  ///
+  /// @return impactedDevices
   @Schema(description = "List of devices")
   @JsonProperty(value = JSON_PROPERTY_IMPACTED_DEVICES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -180,7 +170,7 @@ public class V1ScopeReleaseNoteSpec {
     this.impactedDevices = impactedDevices;
   }
 
-  /** Return true if this v1.ScopeReleaseNoteSpec object is equal to o. */
+  /// Return true if this v1.ScopeReleaseNoteSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -215,9 +205,8 @@ public class V1ScopeReleaseNoteSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

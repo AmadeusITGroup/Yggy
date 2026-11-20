@@ -96,8 +96,8 @@ class SpokesCidrsServiceTest {
     assertThat(body.getSpokesCidrs()).isNotNull();
 
     assertThat(body.getSpokesCidrs()).hasSize(1);
-    assertThat(body.getSpokesCidrs().get(0).getLandingzone()).isEqualTo("azure-spoke-1");
-    assertThat(body.getSpokesCidrs().get(0).getCidrs())
+    assertThat(body.getSpokesCidrs().getFirst().getLandingzone()).isEqualTo("azure-spoke-1");
+    assertThat(body.getSpokesCidrs().getFirst().getCidrs())
         .containsExactly("10.0.0.0/16", "10.1.0.0/16");
   }
 

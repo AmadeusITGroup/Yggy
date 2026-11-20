@@ -94,16 +94,14 @@ public final class Link {
         + ']';
   }
 
-  /**
-   * A link is based on a source and destination component instance for a given service.
-   *
-   * <p>The DependencyInstance itself is not part of the functional identity of the link.
-   *
-   * <p>This is because component instances names are unique, as well as service (the service is
-   * linked to the target component instance).
-   *
-   * <p>Enforced by NormalizedComponentInstanceNameValid.java check.
-   */
+  /// A link is based on a source and destination component instance for a given service.
+  ///
+  /// The DependencyInstance itself is not part of the functional identity of the link.
+  ///
+  /// This is because component instances names are unique, as well as service (the service is
+  /// linked to the target component instance).
+  ///
+  /// Enforced by NormalizedComponentInstanceNameValid.java check.
   public String functionalName() {
     return new StringBuilder()
         .append("From CI: ")

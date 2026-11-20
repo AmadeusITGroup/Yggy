@@ -13,23 +13,19 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Utility class responsible for creating edges and validating nodes in the connectivity graph.
- *
- * <p>Extracted from {@link DefaultGraphService} to reduce class coupling. Contains all the
- * filtering logic that determines whether a dependency instance should produce an edge, and the
- * node-validation logic that decides whether a component instance qualifies as a graph node.
- */
+/// Utility class responsible for creating edges and validating nodes in the connectivity graph.
+///
+/// Extracted from [DefaultGraphService] to reduce class coupling. Contains all the filtering logic
+/// that determines whether a dependency instance should produce an edge, and the node-validation
+/// logic that decides whether a component instance qualifies as a graph node.
 final class EdgeFactory {
 
   private EdgeFactory() {
     // utility class
   }
 
-  /**
-   * Attempts to add an edge between two component instances to the graph, applying all dependency
-   * instance filtering rules. Both endpoints must pass node validation before the edge is created.
-   */
+  /// Attempts to add an edge between two component instances to the graph, applying all dependency
+  /// instance filtering rules. Both endpoints must pass node validation before the edge is created.
   static void addEdge(
       ComponentInstance sourceComponentInstance,
       ComponentInstance destinationComponentInstance,
@@ -95,7 +91,7 @@ final class EdgeFactory {
         || dependencyInstanceServices.isEmpty();
   }
 
-  /** Checks provider-based cloud/legacy filtering rules. */
+  /// Checks provider-based cloud/legacy filtering rules.
   private static boolean isFilteredByProviderLimits(
       ComponentInstance source, ComponentInstance destination, DependencyInstance dep) {
     LandingZone sourceLz = source.getLandingZone();
@@ -114,7 +110,7 @@ final class EdgeFactory {
         || (dep.isTargetLimitedToCloudOnly() && isDestAmadeus);
   }
 
-  /** Checks source geographic filtering (landing zone, target, continent, macro phase). */
+  /// Checks source geographic filtering (landing zone, target, continent, macro phase).
   private static boolean isFilteredBySourceGeography(
       ComponentInstance source, DependencyInstance dep) {
     LandingZone sourceLz = source.getLandingZone();
@@ -132,7 +128,7 @@ final class EdgeFactory {
             && !Objects.equals(sourceLz.getMacroPhase(), depLz.getMacroPhase()));
   }
 
-  /** Checks target-limited-to-source PaaS filtering. */
+  /// Checks target-limited-to-source PaaS filtering.
   private static boolean isFilteredByTargetPaas(
       ComponentInstance source, ComponentInstance destination, DependencyInstance dep) {
     if (!dep.isTargetLimitedToSourcePaas()) {
@@ -149,7 +145,7 @@ final class EdgeFactory {
         || (isHosting && !Objects.equals(source, destDeploy));
   }
 
-  /** Checks target-limited-to-source namespace filtering. */
+  /// Checks target-limited-to-source namespace filtering.
   private static boolean isFilteredByTargetNamespace(
       ComponentInstance source,
       ComponentInstance destination,
@@ -168,17 +164,15 @@ final class EdgeFactory {
         || !Objects.equals(sourceNs, destination.getNamespaceName());
   }
 
-  /**
-   * Checks target identity and geography constraints (security zone, application phase, landing
-   * zone, target, continent, macro phase).
-   */
+  /// Checks target identity and geography constraints (security zone, application phase, landing
+  /// zone, target, continent, macro phase).
   private static boolean isFilteredByTargetConstraints(
       ComponentInstance source, ComponentInstance destination, DependencyInstance dep) {
     return isFilteredByTargetIdentity(source, destination, dep)
         || isFilteredByTargetGeography(source, destination, dep);
   }
 
-  /** Checks target identity filtering (security zone, application phase, landing zone). */
+  /// Checks target identity filtering (security zone, application phase, landing zone).
   private static boolean isFilteredByTargetIdentity(
       ComponentInstance source, ComponentInstance destination, DependencyInstance dep) {
     if (dep.isTargetLimitedToSourceSecurityZone()
@@ -196,7 +190,7 @@ final class EdgeFactory {
     return dep.isTargetLimitedToSourceLandingZone() && !Objects.equals(sourceLz, destLz);
   }
 
-  /** Checks target geography filtering (target, continent, macro phase). */
+  /// Checks target geography filtering (target, continent, macro phase).
   private static boolean isFilteredByTargetGeography(
       ComponentInstance source, ComponentInstance destination, DependencyInstance dep) {
     LandingZone sourceLz = source.getLandingZone();
@@ -214,7 +208,7 @@ final class EdgeFactory {
         && !Objects.equals(sourceLz.getMacroPhase(), destLz.getMacroPhase());
   }
 
-  /** Checks label-selector filtering. */
+  /// Checks label-selector filtering.
   private static boolean isFilteredBySelectors(
       ComponentInstance source, ComponentInstance destination, DependencyInstance dep) {
     if (dep.isSourceLimitedToSelector()
@@ -235,7 +229,7 @@ final class EdgeFactory {
         && !destination.areLabelsMatching(destSelectors);
   }
 
-  /** Creates edge entries in the graph after all filters have passed. */
+  /// Creates edge entries in the graph after all filters have passed.
   private static void insertEdges(
       ComponentInstance source,
       ComponentInstance destination,
@@ -264,11 +258,9 @@ final class EdgeFactory {
     }
   }
 
-  /**
-   * Validates and adds a component instance as a node in the graph.
-   *
-   * @return {@code true} if the node is valid and was added (or already existed)
-   */
+  /// Validates and adds a component instance as a node in the graph.
+  ///
+  /// @return `true` if the node is valid and was added (or already existed)
   static boolean addNode(ComponentInstance componentInstance, GraphBuilder builder) {
     if (componentInstance == null || builder == null) {
       return false;

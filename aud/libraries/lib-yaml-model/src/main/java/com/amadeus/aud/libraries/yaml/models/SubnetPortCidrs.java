@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Subnet Port with cidrs */
+/// Subnet Port with cidrs
 @Schema(description = "Subnet Port with cidrs")
 @JsonPropertyOrder({
   SubnetPortCidrs.JSON_PROPERTY_NAME,
@@ -43,11 +43,9 @@ public class SubnetPortCidrs {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -75,11 +73,9 @@ public class SubnetPortCidrs {
     return this;
   }
 
-  /**
-   * Get cidrs
-   *
-   * @return cidrs
-   */
+  /// Get cidrs
+  ///
+  /// @return cidrs
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_CIDRS, required = true)
@@ -107,11 +103,9 @@ public class SubnetPortCidrs {
     return this;
   }
 
-  /**
-   * Get dstCidrs
-   *
-   * @return dstCidrs
-   */
+  /// Get dstCidrs
+  ///
+  /// @return dstCidrs
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_DST_CIDRS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -138,11 +132,9 @@ public class SubnetPortCidrs {
     return this;
   }
 
-  /**
-   * Get ports
-   *
-   * @return ports
-   */
+  /// Get ports
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -162,11 +154,9 @@ public class SubnetPortCidrs {
     return this;
   }
 
-  /**
-   * Get protocol
-   *
-   * @return protocol
-   */
+  /// Get protocol
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -181,7 +171,7 @@ public class SubnetPortCidrs {
     this.protocol = protocol;
   }
 
-  /** Return true if this SubnetPortCidrs object is equal to o. */
+  /// Return true if this SubnetPortCidrs object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -216,9 +206,8 @@ public class SubnetPortCidrs {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

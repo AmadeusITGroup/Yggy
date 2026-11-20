@@ -8,11 +8,7 @@ import java.util.concurrent.TimeUnit;
 @ApplicationScoped
 public class WorkerExecutor extends ThreadPoolExecutor {
   public WorkerExecutor() {
-    super(
-        Math.max(1, Runtime.getRuntime().availableProcessors() - 1),
-        Math.max(1, Runtime.getRuntime().availableProcessors() - 1),
-        0L,
-        TimeUnit.MILLISECONDS,
-        new LinkedBlockingQueue<>());
+    int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
+    super(threads, threads, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>());
   }
 }

@@ -48,9 +48,7 @@ public class AccessRightsEntryEntity extends AbstractModelEntity<AccessRightsEnt
     super();
   }
 
-  /**
-   * @param adata - YAML object AccessRightsEntry
-   */
+  /// @param adata - YAML object AccessRightsEntry
   private void initializeProperties(AccessRightsEntry adata) {
 
     this.denyMessageText = null;

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({ServiceGroupsResponse.JSON_PROPERTY_SERVICE_GROUPS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -34,11 +34,9 @@ public class ServiceGroupsResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * List of service groups
-   *
-   * @return serviceGroups
-   */
+  /// List of service groups
+  ///
+  /// @return serviceGroups
   @NotNull
   @Schema(required = true, description = "List of service groups")
   @JsonProperty(value = JSON_PROPERTY_SERVICE_GROUPS, required = true)
@@ -77,7 +75,7 @@ public class ServiceGroupsResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this ServiceGroupsResponse object is equal to o. */
+  /// Return true if this ServiceGroupsResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -106,9 +104,8 @@ public class ServiceGroupsResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

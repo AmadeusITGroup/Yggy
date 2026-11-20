@@ -20,32 +20,30 @@ public class ModelElementsProducerStrategy<
           execution
               .onItem()
               .invoke(
-                  Unchecked.consumer(
-                      (Collection<T> fromBlob) -> {
-                        String extension = context.getBlobFormat().name().toLowerCase();
-                        Path path =
-                            Path.of(
-                                context.getAudScopesConfig().blob().dump().basePath().orElse("."),
-                                context.getModelElementClass().getSimpleName()
-                                    + "."
-                                    + context.getVersion()
-                                    + "."
-                                    + extension);
-                        context.getParsingService().dump(fromBlob.toString(), path);
-                      }));
+                  Unchecked.consumer((Collection<T> fromBlob) -> {
+                    String extension = context.getBlobFormat().name().toLowerCase();
+                    Path path =
+                        Path.of(
+                            context.getAudScopesConfig().blob().dump().basePath().orElse("."),
+                            context.getModelElementClass().getSimpleName()
+                                + "."
+                                + context.getVersion()
+                                + "."
+                                + extension);
+                    context.getParsingService().dump(fromBlob.toString(), path);
+                  }));
     }
     return execution
         .onFailure()
-        .invoke(
-            (Throwable throwable) -> {
-              if (throwable != null) {
-                Log.errorf(
-                    throwable,
-                    "Error receiving data from client "
-                        + context.getModelElementClass().getSimpleName()
-                        + " : "
-                        + throwable.getMessage());
-              }
-            });
+        .invoke((Throwable throwable) -> {
+          if (throwable != null) {
+            Log.errorf(
+                throwable,
+                "Error receiving data from client "
+                    + context.getModelElementClass().getSimpleName()
+                    + " : "
+                    + throwable.getMessage());
+          }
+        });
   }
 }

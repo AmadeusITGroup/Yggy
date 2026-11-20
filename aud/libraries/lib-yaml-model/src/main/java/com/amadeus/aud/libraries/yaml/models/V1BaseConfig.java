@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Base for config definition objects. */
+/// Base for config definition objects.
 @Schema(description = "Base for config definition objects.")
 @JsonPropertyOrder({V1BaseConfig.JSON_PROPERTY_METADATA})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -23,11 +23,9 @@ public class V1BaseConfig extends V1Base {
     return this;
   }
 
-  /**
-   * Get metadata
-   *
-   * @return metadata
-   */
+  /// Get metadata
+  ///
+  /// @return metadata
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -55,7 +53,7 @@ public class V1BaseConfig extends V1Base {
     return this;
   }
 
-  /** Return true if this v1BaseConfig object is equal to o. */
+  /// Return true if this v1BaseConfig object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -83,9 +81,8 @@ public class V1BaseConfig extends V1Base {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

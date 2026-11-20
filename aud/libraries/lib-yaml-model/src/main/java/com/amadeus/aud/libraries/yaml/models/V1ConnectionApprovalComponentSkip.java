@@ -19,7 +19,7 @@ import jakarta.annotation.Nullable;
 import jakarta.validation.Valid;
 import java.util.Objects;
 
-/** Definition of ConnectionApprovalComponentSkip */
+/// Definition of ConnectionApprovalComponentSkip
 @JsonPropertyOrder({V1ConnectionApprovalComponentSkip.JSON_PROPERTY_SPEC})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @jakarta.annotation.Generated(
@@ -37,11 +37,9 @@ public class V1ConnectionApprovalComponentSkip extends V1Base {
     return this;
   }
 
-  /**
-   * Get spec
-   *
-   * @return spec
-   */
+  /// Get spec
+  ///
+  /// @return spec
   @Valid
   @JsonProperty(value = JSON_PROPERTY_SPEC, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -73,7 +71,7 @@ public class V1ConnectionApprovalComponentSkip extends V1Base {
     return this;
   }
 
-  /** Return true if this v1.ConnectionApprovalComponentSkip object is equal to o. */
+  /// Return true if this v1.ConnectionApprovalComponentSkip object is equal to o.
   @Override
   public boolean equals(@Nullable Object o) {
     if (this == o) {
@@ -102,9 +100,8 @@ public class V1ConnectionApprovalComponentSkip extends V1Base {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     if (o == null) {
       return "null";

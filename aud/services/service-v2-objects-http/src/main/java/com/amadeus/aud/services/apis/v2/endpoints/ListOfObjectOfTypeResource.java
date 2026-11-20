@@ -71,11 +71,11 @@ public class ListOfObjectOfTypeResource {
                     schema = @Schema(implementation = Error.class),
                     example =
                         """
-          {
-              "code": 400,
-              "message": "pageNum (5) exceeds last page (3)"
-          }
-          """)),
+                        {
+                            "code": 400,
+                            "message": "pageNum (5) exceeds last page (3)"
+                        }
+                        """)),
         @APIResponse(responseCode = "401", ref = "#/components/responses/UnauthorizedError"),
         @APIResponse(responseCode = "403", ref = "#/components/responses/ForbiddenError"),
         @APIResponse(responseCode = "404", ref = "#/components/responses/NotFoundError"),
@@ -122,11 +122,10 @@ public class ListOfObjectOfTypeResource {
     return audService
         .getVersion(versionId)
         .onItem()
-        .transformToUni(
-            version ->
-                this.listOfObjectsByType
-                    .getObjectTypeResponse(version, objectType, pageNum, pageSize)
-                    .onItem()
-                    .transform(response -> Response.ok(response).build()));
+        .transformToUni(version ->
+            this.listOfObjectsByType
+                .getObjectTypeResponse(version, objectType, pageNum, pageSize)
+                .onItem()
+                .transform(response -> Response.ok(response).build()));
   }
 }

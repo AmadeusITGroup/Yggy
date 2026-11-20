@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** IPAddressInstance specification */
+/// IPAddressInstance specification
 @Schema(description = "IPAddressInstance specification")
 @JsonPropertyOrder({
   V1IPAddressInstanceSpec.JSON_PROPERTY_HOST,
@@ -23,9 +23,7 @@ public class V1IPAddressInstanceSpec {
   public static final String JSON_PROPERTY_HOST = "host";
   @Nullable private String host;
 
-  /**
-   * For POP IPs located in cbz or dmz, Possibility to make them public toward Internet or Extranet
-   */
+  /// For POP IPs located in cbz or dmz, Possibility to make them public toward Internet or Extranet
   public enum AdvertisedToEnum {
     INTERNET(String.valueOf("internet")),
 
@@ -75,11 +73,9 @@ public class V1IPAddressInstanceSpec {
     return this;
   }
 
-  /**
-   * This is not a FQDN, nor is it known to the DNS. This field is informational only.
-   *
-   * @return host
-   */
+  /// This is not a FQDN, nor is it known to the DNS. This field is informational only.
+  ///
+  /// @return host
   @Schema(
       description =
           "This is not a FQDN, nor is it known to the DNS. This field is informational only.")
@@ -100,11 +96,9 @@ public class V1IPAddressInstanceSpec {
     return this;
   }
 
-  /**
-   * For POP IPs located in cbz or dmz, Possibility to make them public toward Internet or Extranet
-   *
-   * @return advertisedTo
-   */
+  /// For POP IPs located in cbz or dmz, Possibility to make them public toward Internet or Extranet
+  ///
+  /// @return advertisedTo
   @Schema(
       description =
           "For POP IPs located in cbz or dmz, Possibility to make them public toward Internet or Extranet")
@@ -125,11 +119,9 @@ public class V1IPAddressInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the component Instance
-   *
-   * @return componentInstance
-   */
+  /// Name of the component Instance
+  ///
+  /// @return componentInstance
   @NotNull
   @Schema(required = true, description = "Name of the component Instance")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT_INSTANCE, required = true)
@@ -149,11 +141,9 @@ public class V1IPAddressInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the component Instance LandingZone (for future use)
-   *
-   * @return componentInstanceLandingZone
-   */
+  /// Name of the component Instance LandingZone (for future use)
+  ///
+  /// @return componentInstanceLandingZone
   @NotNull
   @Schema(
       required = true,
@@ -170,7 +160,7 @@ public class V1IPAddressInstanceSpec {
     this.componentInstanceLandingZone = componentInstanceLandingZone;
   }
 
-  /** Return true if this v1.IPAddressInstanceSpec object is equal to o. */
+  /// Return true if this v1.IPAddressInstanceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -207,9 +197,8 @@ public class V1IPAddressInstanceSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

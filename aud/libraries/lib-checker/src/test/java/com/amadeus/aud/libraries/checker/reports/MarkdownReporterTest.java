@@ -28,20 +28,20 @@ class MarkdownReporterTest {
     assertThat(outputStream)
         .hasToString(
             """
-        # AUD Report
+            # AUD Report
 
-        ## Statistics
+            ## Statistics
 
-        [comment]: <> (- ERROR: 0)
-        [comment]: <> (- Future ERROR: 0)
-        [comment]: <> (- WARNING: 0)
-        [comment]: <> (- INFO: 0)
+            [comment]: <> (- ERROR: 0)
+            [comment]: <> (- Future ERROR: 0)
+            [comment]: <> (- WARNING: 0)
+            [comment]: <> (- INFO: 0)
 
-        | ERROR | Future ERROR | WARNING | INFO |
-        |-------|--------------|---------|------|
-        |      0|             0|        0|     0|
+            | ERROR | Future ERROR | WARNING | INFO |
+            |-------|--------------|---------|------|
+            |      0|             0|        0|     0|
 
-        """);
+            """);
   }
 
   @Test
@@ -60,26 +60,26 @@ class MarkdownReporterTest {
     assertThat(outputStream)
         .hasToString(
             """
-        # AUD Report
+            # AUD Report
 
-        ## Statistics
+            ## Statistics
 
-        [comment]: <> (- ERROR: 0)
-        [comment]: <> (- Future ERROR: 0)
-        [comment]: <> (- WARNING: 1)
-        [comment]: <> (- INFO: 0)
+            [comment]: <> (- ERROR: 0)
+            [comment]: <> (- Future ERROR: 0)
+            [comment]: <> (- WARNING: 1)
+            [comment]: <> (- INFO: 0)
 
-        | ERROR | Future ERROR | WARNING | INFO |
-        |-------|--------------|---------|------|
-        |      0|             0|        1|     0|
+            | ERROR | Future ERROR | WARNING | INFO |
+            |-------|--------------|---------|------|
+            |      0|             0|        1|     0|
 
-        ## ⚠️ WARNING MSG001
+            ## ⚠️ WARNING MSG001
 
-        ```text
-        This is a warning message
-        ```
+            ```text
+            This is a warning message
+            ```
 
-        """);
+            """);
   }
 
   @Test
@@ -104,27 +104,27 @@ class MarkdownReporterTest {
     assertThat(outputStream)
         .hasToString(
             """
-        # AUD Report
+            # AUD Report
 
-        ## Statistics
+            ## Statistics
 
-        [comment]: <> (- ERROR: 0)
-        [comment]: <> (- Future ERROR: 0)
-        [comment]: <> (- WARNING: 1)
-        [comment]: <> (- INFO: 0)
+            [comment]: <> (- ERROR: 0)
+            [comment]: <> (- Future ERROR: 0)
+            [comment]: <> (- WARNING: 1)
+            [comment]: <> (- INFO: 0)
 
-        | ERROR | Future ERROR | WARNING | INFO |
-        |-------|--------------|---------|------|
-        |      0|             0|        1|     0|
+            | ERROR | Future ERROR | WARNING | INFO |
+            |-------|--------------|---------|------|
+            |      0|             0|        1|     0|
 
-        ## ⚠️ WARNING MSG001
+            ## ⚠️ WARNING MSG001
 
-        ```text
-        In DOM, on Component/Namy:
-        This is a warning message
-        ```
+            ```text
+            In DOM, on Component/Namy:
+            This is a warning message
+            ```
 
-        """);
+            """);
   }
 
   @Test
@@ -150,32 +150,32 @@ class MarkdownReporterTest {
     assertThat(outputStream)
         .hasToString(
             """
-        # AUD Report
+            # AUD Report
 
-        ## Statistics
+            ## Statistics
 
-        [comment]: <> (- ERROR: 0)
-        [comment]: <> (- Future ERROR: 1)
-        [comment]: <> (- WARNING: 0)
-        [comment]: <> (- INFO: 0)
+            [comment]: <> (- ERROR: 0)
+            [comment]: <> (- Future ERROR: 1)
+            [comment]: <> (- WARNING: 0)
+            [comment]: <> (- INFO: 0)
 
-        | ERROR | Future ERROR | WARNING | INFO |
-        |-------|--------------|---------|------|
-        |      0|             1|        0|     0|
+            | ERROR | Future ERROR | WARNING | INFO |
+            |-------|--------------|---------|------|
+            |      0|             1|        0|     0|
 
-        ## ⚠️ WARNING MSG001 **‼️** BLOCKING after 2020-01-04
+            ## ⚠️ WARNING MSG001 **‼️** BLOCKING after 2020-01-04
 
-        ```text
-        In DOM, on Component/Namy:
-        This is a warning message
-        ```
+            ```text
+            In DOM, on Component/Namy:
+            This is a warning message
+            ```
 
-        ### Links
+            ### Links
 
-        - file://hello/file.yaml:85
-        - https://viewer.example.com/api/_def/components/schemas/
+            - file://hello/file.yaml:85
+            - https://viewer.example.com/api/_def/components/schemas/
 
-        """);
+            """);
   }
 
   @Test
@@ -201,32 +201,32 @@ class MarkdownReporterTest {
     assertThat(outputStream)
         .hasToString(
             """
-        # AUD Report
+            # AUD Report
 
-        ## Statistics
+            ## Statistics
 
-        [comment]: <> (- ERROR: 0)
-        [comment]: <> (- Future ERROR: 1)
-        [comment]: <> (- WARNING: 0)
-        [comment]: <> (- INFO: 0)
+            [comment]: <> (- ERROR: 0)
+            [comment]: <> (- Future ERROR: 1)
+            [comment]: <> (- WARNING: 0)
+            [comment]: <> (- INFO: 0)
 
-        | ERROR | Future ERROR | WARNING | INFO |
-        |-------|--------------|---------|------|
-        |      0|             1|        0|     0|
+            | ERROR | Future ERROR | WARNING | INFO |
+            |-------|--------------|---------|------|
+            |      0|             1|        0|     0|
 
-        ## ⚠️ WARNING MSG001 **‼️** BLOCKING after 2010-01-04
+            ## ⚠️ WARNING MSG001 **‼️** BLOCKING after 2010-01-04
 
-        ```text
-        In DOM, on Component/Namy:
-        This is a warning message
-        ```
+            ```text
+            In DOM, on Component/Namy:
+            This is a warning message
+            ```
 
-        ### Links
+            ### Links
 
-        - file://hello/file.yaml:85
-        - https://viewer.example.com/api/_def/components/schemas/
+            - file://hello/file.yaml:85
+            - https://viewer.example.com/api/_def/components/schemas/
 
-        """);
+            """);
   }
 
   @Test
@@ -250,31 +250,31 @@ class MarkdownReporterTest {
     assertThat(outputStream)
         .hasToString(
             """
-        # AUD Report
+            # AUD Report
 
-        ## Statistics
+            ## Statistics
 
-        [comment]: <> (- ERROR: 0)
-        [comment]: <> (- Future ERROR: 0)
-        [comment]: <> (- WARNING: 1)
-        [comment]: <> (- INFO: 0)
+            [comment]: <> (- ERROR: 0)
+            [comment]: <> (- Future ERROR: 0)
+            [comment]: <> (- WARNING: 1)
+            [comment]: <> (- INFO: 0)
 
-        | ERROR | Future ERROR | WARNING | INFO |
-        |-------|--------------|---------|------|
-        |      0|             0|        1|     0|
+            | ERROR | Future ERROR | WARNING | INFO |
+            |-------|--------------|---------|------|
+            |      0|             0|        1|     0|
 
-        ## ⚠️ WARNING MSG001
+            ## ⚠️ WARNING MSG001
 
-        ```text
-        In DOM, on Component/Namy:
-        This is a warning message
-        ```
+            ```text
+            In DOM, on Component/Namy:
+            This is a warning message
+            ```
 
-        ### Links
+            ### Links
 
-        - file://hello/file.yaml:85
+            - file://hello/file.yaml:85
 
-        """);
+            """);
   }
 
   @Test
@@ -325,53 +325,53 @@ class MarkdownReporterTest {
     assertThat(outputStream)
         .hasToString(
             """
-        # AUD Report
+            # AUD Report
 
-        ## Statistics
+            ## Statistics
 
-        [comment]: <> (- ERROR: 1)
-        [comment]: <> (- Future ERROR: 1)
-        [comment]: <> (- WARNING: 1)
-        [comment]: <> (- INFO: 1)
+            [comment]: <> (- ERROR: 1)
+            [comment]: <> (- Future ERROR: 1)
+            [comment]: <> (- WARNING: 1)
+            [comment]: <> (- INFO: 1)
 
-        | ERROR | Future ERROR | WARNING | INFO |
-        |-------|--------------|---------|------|
-        |      1|             1|        1|     1|
+            | ERROR | Future ERROR | WARNING | INFO |
+            |-------|--------------|---------|------|
+            |      1|             1|        1|     1|
 
-        ## ‼️ ERROR MSG001
+            ## ‼️ ERROR MSG001
 
-        ```text
-        In DOM, on Component/Name error:
-        This is an error message
-        ```
+            ```text
+            In DOM, on Component/Name error:
+            This is an error message
+            ```
 
-        ## ⚠️ WARNING MSG001 **‼️** BLOCKING after 2020-01-01
+            ## ⚠️ WARNING MSG001 **‼️** BLOCKING after 2020-01-01
 
-        ```text
-        In DOM, on Component/Name warning with transitional:
-        This is a warning message
-        ```
+            ```text
+            In DOM, on Component/Name warning with transitional:
+            This is a warning message
+            ```
 
-        ## ⚠️ WARNING MSG001
+            ## ⚠️ WARNING MSG001
 
-        ```text
-        In DOM, on Component/Name warning:
-        This is a warning message
-        ```
+            ```text
+            In DOM, on Component/Name warning:
+            This is a warning message
+            ```
 
-        ## 🪧 INFO MSG001
+            ## 🪧 INFO MSG001
 
-        ```text
-        In DOM, on Component/Name info:
-        This is an info message
-        ```
+            ```text
+            In DOM, on Component/Name info:
+            This is an info message
+            ```
 
-        ## CONTEXT
+            ## CONTEXT
 
-        ```text
-        this is a context message
-        ```
+            ```text
+            this is a context message
+            ```
 
-        """);
+            """);
   }
 }

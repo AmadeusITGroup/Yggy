@@ -19,6 +19,7 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import java.util.List;
+import java.util.Map;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 
 @Path("/api/v1")
@@ -81,6 +82,11 @@ public interface GraphEngineClient {
   @GET
   @Path("/versions/{version}/graph/statistics")
   Uni<GraphStatistics> getGraphStatistics(@PathParam("version") String version);
+
+  @GET
+  @Path("/versions/{version}/graph/statistics/dependency-instances")
+  Uni<Map<String, Long>> getDependencyInstanceLinkCounts(
+      @PathParam("version") String version, @QueryParam("scope") String scope);
 
   @GET
   @Path("/versions")

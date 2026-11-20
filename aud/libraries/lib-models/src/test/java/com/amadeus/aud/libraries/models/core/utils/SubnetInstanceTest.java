@@ -1,8 +1,7 @@
 package com.amadeus.aud.libraries.models.core.utils;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 import com.amadeus.aud.libraries.models.core.db.SubnetInstance;
 import com.amadeus.aud.libraries.yaml.models.V1MetadataInstance;
@@ -24,10 +23,13 @@ class SubnetInstanceTest {
       V1SubnetInstanceSpec v1SubnetInstanceSpec = new V1SubnetInstanceSpec().subnetType("Mixed");
       V1SubnetInstance v1SubnetInstance = new V1SubnetInstance().spec(v1SubnetInstanceSpec);
       v1SubnetInstance.metadata(v1MetadataInstance);
-      SubnetInstance subnetInstance =
-          assertDoesNotThrow(() -> new SubnetInstance(v1SubnetInstance));
-      assertNotNull(subnetInstance);
-      assertThat(subnetInstance.getData().getSpec().getSubnetType()).isEqualTo("Mixed");
+      assertThatCode(
+              () -> {
+                SubnetInstance subnetInstance = new SubnetInstance(v1SubnetInstance);
+                assertThat(subnetInstance).isNotNull();
+                assertThat(subnetInstance.getData().getSpec().getSubnetType()).isEqualTo("Mixed");
+              })
+          .doesNotThrowAnyException();
     }
   }
 }

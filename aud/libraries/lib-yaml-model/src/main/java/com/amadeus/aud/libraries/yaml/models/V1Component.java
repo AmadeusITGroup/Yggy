@@ -8,10 +8,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/**
- * Definition of a component. It is your application, example of high level component will be FML,
- * ULAM, QRadar, etc.
- */
+/// Definition of a component. It is your application, example of high level component will be FML,
+/// ULAM, QRadar, etc.
 @Schema(
     description =
         "Definition of a component. It is your application, example of high level component will be FML, ULAM,  QRadar, etc.")
@@ -28,11 +26,9 @@ public class V1Component extends V1Base {
     return this;
   }
 
-  /**
-   * Get spec
-   *
-   * @return spec
-   */
+  /// Get spec
+  ///
+  /// @return spec
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -66,7 +62,7 @@ public class V1Component extends V1Base {
     return this;
   }
 
-  /** Return true if this v1.Component object is equal to o. */
+  /// Return true if this v1.Component object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -94,9 +90,8 @@ public class V1Component extends V1Base {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

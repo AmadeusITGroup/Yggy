@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import jakarta.annotation.Nullable;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -17,7 +16,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** ComponentInstance specification */
+/// ComponentInstance specification
 @Schema(description = "ComponentInstance specification")
 @JsonPropertyOrder({
   V1ComponentInstanceSpec.JSON_PROPERTY_COMPONENT,
@@ -48,11 +47,12 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
   V1ComponentInstanceSpec.JSON_PROPERTY_IS_ASSOCIATED_PLATFORM_LIMITED_TO_MACROPHASE,
   V1ComponentInstanceSpec.JSON_PROPERTY_DEPRECATED_STATUS,
   V1ComponentInstanceSpec.JSON_PROPERTY_DEPRECATED_MESSAGE,
+  V1ComponentInstanceSpec.JSON_PROPERTY_DEPRECATION_BLOCKING_FROM,
   V1ComponentInstanceSpec.JSON_PROPERTY_ENDPOINTS,
   V1ComponentInstanceSpec.JSON_PROPERTY_SOURCES_SELECTORS
 })
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class V1ComponentInstanceSpec {
+public class V1ComponentInstanceSpec extends DeprecationSpec {
   public static final String JSON_PROPERTY_COMPONENT = "component";
   private String component;
 
@@ -77,7 +77,7 @@ public class V1ComponentInstanceSpec {
   public static final String JSON_PROPERTY_HOSTING_COMPONENT = "hostingComponent";
   @Nullable private String hostingComponent;
 
-  /** Type of the hosting Component, if isHosting. */
+  /// Type of the hosting Component, if isHosting.
   public enum HostingComponentTypeEnum {
     AKS(String.valueOf("AKS")),
 
@@ -113,7 +113,7 @@ public class V1ComponentInstanceSpec {
   public static final String JSON_PROPERTY_HOSTING_COMPONENT_TYPE = "hosting_component_type";
   @Nullable private HostingComponentTypeEnum hostingComponentType;
 
-  /** Type of the hosting Component Security, if isHosting. */
+  /// Type of the hosting Component Security, if isHosting.
   public enum HostingComponentSecurityEnum {
     CALICO(String.valueOf("Calico")),
 
@@ -167,7 +167,7 @@ public class V1ComponentInstanceSpec {
   public static final String JSON_PROPERTY_OVERLAY_SUBNETS = "overlaySubnets";
   @Nullable private List<String> overlaySubnets;
 
-  /** The way to describe the endpoint associated to this instance */
+  /// The way to describe the endpoint associated to this instance
   public enum EndpointTypeEnum {
     CID_RLIST("CIDRlist"),
 
@@ -246,12 +246,6 @@ public class V1ComponentInstanceSpec {
       "isAssociatedPlatformLimitedToMacrophase";
   @Nullable private Boolean isAssociatedPlatformLimitedToMacrophase = false;
 
-  public static final String JSON_PROPERTY_DEPRECATED_STATUS = "deprecatedStatus";
-  @Nullable private DeprecatedStatus deprecatedStatus = DeprecatedStatus.NONE;
-
-  public static final String JSON_PROPERTY_DEPRECATED_MESSAGE = "deprecatedMessage";
-  @Nullable private String deprecatedMessage;
-
   public static final String JSON_PROPERTY_ENDPOINTS = "endpoints";
   @Nullable private List<Object> endpoints;
 
@@ -265,11 +259,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the component
-   *
-   * @return component
-   */
+  /// Name of the component
+  ///
+  /// @return component
   @NotNull
   @Schema(required = true, description = "Name of the component")
   @JsonProperty(value = JSON_PROPERTY_COMPONENT, required = true)
@@ -289,11 +281,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the application phase
-   *
-   * @return applicationPhase
-   */
+  /// Name of the application phase
+  ///
+  /// @return applicationPhase
   @NotNull
   @Schema(required = true, description = "Name of the application phase")
   @JsonProperty(value = JSON_PROPERTY_APPLICATION_PHASE, required = true)
@@ -313,11 +303,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the incoming traffic subnet instance
-   *
-   * @return inSubnetInstance
-   */
+  /// Name of the incoming traffic subnet instance
+  ///
+  /// @return inSubnetInstance
   @Schema(description = "Name of the incoming traffic subnet instance")
   @JsonProperty(value = JSON_PROPERTY_IN_SUBNET_INSTANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -336,11 +324,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the outcoming traffic subnet instance
-   *
-   * @return outSubnetInstance
-   */
+  /// Name of the outcoming traffic subnet instance
+  ///
+  /// @return outSubnetInstance
   @Schema(description = "Name of the outcoming traffic subnet instance")
   @JsonProperty(value = JSON_PROPERTY_OUT_SUBNET_INSTANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -359,11 +345,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the incoming traffic zone instance
-   *
-   * @return inZoneInstance
-   */
+  /// Name of the incoming traffic zone instance
+  ///
+  /// @return inZoneInstance
   @Schema(description = "Name of the incoming traffic zone instance")
   @JsonProperty(value = JSON_PROPERTY_IN_ZONE_INSTANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -382,11 +366,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the outcoming traffic zone instance
-   *
-   * @return outZoneInstance
-   */
+  /// Name of the outcoming traffic zone instance
+  ///
+  /// @return outZoneInstance
   @Schema(description = "Name of the outcoming traffic zone instance")
   @JsonProperty(value = JSON_PROPERTY_OUT_ZONE_INSTANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -405,13 +387,11 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The name of a service tag (string, length &lt;&#x3D; 256) requested by a source of a
-   * dependency; the presence of a service tag allows manipulating (opening) a target of the
-   * dependency; mutually exclusive with inSubnetInstance, outSubnetInstance
-   *
-   * @return servicetag
-   */
+  /// The name of a service tag (string, length <&#x3D; 256) requested by a source of a dependency;
+  /// the presence of a service tag allows manipulating (opening) a target of the dependency;
+  /// mutually exclusive with inSubnetInstance, outSubnetInstance
+  ///
+  /// @return servicetag
   @Schema(
       description =
           "The name of a service tag (string, length <= 256) requested by a source of a dependency; the presence of a service tag allows manipulating (opening) a target of the dependency; mutually exclusive with inSubnetInstance, outSubnetInstance")
@@ -432,11 +412,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the hosting Component, if hosted.
-   *
-   * @return hostingComponent
-   */
+  /// Name of the hosting Component, if hosted.
+  ///
+  /// @return hostingComponent
   @Schema(description = "Name of the hosting Component, if hosted.")
   @JsonProperty(value = JSON_PROPERTY_HOSTING_COMPONENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -456,11 +434,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Type of the hosting Component, if isHosting.
-   *
-   * @return hostingComponentType
-   */
+  /// Type of the hosting Component, if isHosting.
+  ///
+  /// @return hostingComponentType
   @Schema(description = "Type of the hosting Component, if isHosting.")
   @JsonProperty(value = JSON_PROPERTY_HOSTING_COMPONENT_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -480,11 +456,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Type of the hosting Component Security, if isHosting.
-   *
-   * @return hostingComponentSecurity
-   */
+  /// Type of the hosting Component Security, if isHosting.
+  ///
+  /// @return hostingComponentSecurity
   @Schema(description = "Type of the hosting Component Security, if isHosting.")
   @JsonProperty(value = JSON_PROPERTY_HOSTING_COMPONENT_SECURITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -504,11 +478,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the zone type, if hosted
-   *
-   * @return zoneType
-   */
+  /// Name of the zone type, if hosted
+  ///
+  /// @return zoneType
   @Schema(description = "Name of the zone type, if hosted")
   @JsonProperty(value = JSON_PROPERTY_ZONE_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -527,11 +499,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Name of the namespace, if hosted
-   *
-   * @return namespace
-   */
+  /// Name of the namespace, if hosted
+  ///
+  /// @return namespace
   @Schema(description = "Name of the namespace, if hosted")
   @JsonProperty(value = JSON_PROPERTY_NAMESPACE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -550,12 +520,10 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The value of kubernetes&#39; label, if of type Container; 63 chars max,
-   * [a-z0-9A-Z][a-z0-9A-Z\\-\\_\\.]*[a-z0-9A-Z]
-   *
-   * @return k8sIdentifier
-   */
+  /// The value of kubernetes&#39; label, if of type Container; 63 chars max,
+  /// `[a-z0-9A-Z][a-z0-9A-Z\\-\\_\\.]*[a-z0-9A-Z]`
+  ///
+  /// @return k8sIdentifier
   @Schema(
       description =
           "The value of kubernetes' label, if of type Container; 63 chars max, [a-z0-9A-Z][a-z0-9A-Z\\-\\_\\.]*[a-z0-9A-Z]")
@@ -588,12 +556,10 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * To be used only if the k8s_identifier is not fulfilling the need (e.g. kafka and splunk
-   * operators). Override k8s_identifier definition.
-   *
-   * @return k8sSelector
-   */
+  /// To be used only if the k8s_identifier is not fulfilling the need (e.g. kafka and splunk
+  /// operators). Override k8s_identifier definition.
+  ///
+  /// @return k8sSelector
   @Schema(
       description =
           "To be used only if the k8s_identifier is not fulfilling the need (e.g. kafka and splunk operators). Override k8s_identifier definition.")
@@ -622,11 +588,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * List of overlay Subnets if hosting
-   *
-   * @return overlaySubnets
-   */
+  /// List of overlay Subnets if hosting
+  ///
+  /// @return overlaySubnets
   @Schema(description = "List of overlay Subnets if hosting")
   @JsonProperty(value = JSON_PROPERTY_OVERLAY_SUBNETS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -645,11 +609,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The way to describe the endpoint associated to this instance
-   *
-   * @return endpointType
-   */
+  /// The way to describe the endpoint associated to this instance
+  ///
+  /// @return endpointType
   @Schema(description = "The way to describe the endpoint associated to this instance")
   @JsonProperty(value = JSON_PROPERTY_ENDPOINT_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -669,11 +631,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * This instance should be created each time an instance of the implemetationzone exist
-   *
-   * @return associatedImplementationZone
-   */
+  /// This instance should be created each time an instance of the implemetationzone exist
+  ///
+  /// @return associatedImplementationZone
   @Schema(
       description =
           "This instance should be created each time an instance of the implemetationzone exist")
@@ -695,11 +655,10 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * Does this instance should be created each time an instance of the platform component is created
-   *
-   * @return associatedPlatformComponent
-   */
+  /// Does this instance should be created each time an instance of the platform component is
+  /// created
+  ///
+  /// @return associatedPlatformComponent
   @Schema(
       description =
           "Does this instance should be created each time an instance of the platform component is created")
@@ -730,11 +689,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * List of functional type where to instantiate
-   *
-   * @return associatedFunctionalTypes
-   */
+  /// List of functional type where to instantiate
+  ///
+  /// @return associatedFunctionalTypes
   @Schema(description = "List of functional type where to instantiate")
   @JsonProperty(value = JSON_PROPERTY_ASSOCIATED_FUNCTIONAL_TYPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -763,11 +720,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * List of functional type where to exclude from instantiation
-   *
-   * @return excludedFunctionalTypes
-   */
+  /// List of functional type where to exclude from instantiation
+  ///
+  /// @return excludedFunctionalTypes
   @Schema(description = "List of functional type where to exclude from instantiation")
   @JsonProperty(value = JSON_PROPERTY_EXCLUDED_FUNCTIONAL_TYPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -787,11 +742,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The automatic instantiation will only occurs in the Legacy target
-   *
-   * @return isAssociatedPlatformLimitedToLegacyOnly
-   */
+  /// The automatic instantiation will only occurs in the Legacy target
+  ///
+  /// @return isAssociatedPlatformLimitedToLegacyOnly
   @Schema(description = "The automatic instantiation will only occurs in the Legacy target")
   @JsonProperty(
       value = JSON_PROPERTY_IS_ASSOCIATED_PLATFORM_LIMITED_TO_LEGACY_ONLY,
@@ -816,11 +769,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The automatic instantiation will only occurs in the cloud target
-   *
-   * @return isAssociatedPlatformLimitedToCloudOnly
-   */
+  /// The automatic instantiation will only occurs in the cloud target
+  ///
+  /// @return isAssociatedPlatformLimitedToCloudOnly
   @Schema(description = "The automatic instantiation will only occurs in the cloud target")
   @JsonProperty(
       value = JSON_PROPERTY_IS_ASSOCIATED_PLATFORM_LIMITED_TO_CLOUD_ONLY,
@@ -845,11 +796,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The automatic instantiation will only occurs in the landingzone of the generic instance
-   *
-   * @return isAssociatedPlatformLimitedToLandingzone
-   */
+  /// The automatic instantiation will only occurs in the landingzone of the generic instance
+  ///
+  /// @return isAssociatedPlatformLimitedToLandingzone
   @Schema(
       description =
           "The automatic instantiation will only occurs in the landingzone of the generic instance")
@@ -876,11 +825,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The automatic instantiation will only occurs in the target of the generic instance
-   *
-   * @return isAssociatedPlatformLimitedToTarget
-   */
+  /// The automatic instantiation will only occurs in the target of the generic instance
+  ///
+  /// @return isAssociatedPlatformLimitedToTarget
   @Schema(
       description =
           "The automatic instantiation will only occurs in the target of the generic instance")
@@ -903,11 +850,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The automatic instantiation will only occurs in the continent of the generic instance
-   *
-   * @return isAssociatedPlatformLimitedToContinent
-   */
+  /// The automatic instantiation will only occurs in the continent of the generic instance
+  ///
+  /// @return isAssociatedPlatformLimitedToContinent
   @Schema(
       description =
           "The automatic instantiation will only occurs in the continent of the generic instance")
@@ -930,11 +875,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * The automatic instantiation will only occurs in the macrophase of the generic instance
-   *
-   * @return isAssociatedPlatformLimitedToMacrophase
-   */
+  /// The automatic instantiation will only occurs in the macrophase of the generic instance
+  ///
+  /// @return isAssociatedPlatformLimitedToMacrophase
   @Schema(
       description =
           "The automatic instantiation will only occurs in the macrophase of the generic instance")
@@ -955,54 +898,23 @@ public class V1ComponentInstanceSpec {
     this.isAssociatedPlatformLimitedToMacrophase = isAssociatedPlatformLimitedToMacrophase;
   }
 
+  @Override
   public V1ComponentInstanceSpec deprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
+    super.deprecatedStatus(deprecatedStatus);
     return this;
   }
 
-  /**
-   * Get deprecatedStatus
-   *
-   * @return deprecatedStatus
-   */
-  @Valid
-  @Schema(description = "Deprecated status of the component instance.")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable DeprecatedStatus getDeprecatedStatus() {
-    return deprecatedStatus;
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_STATUS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedStatus(@Nullable DeprecatedStatus deprecatedStatus) {
-    this.deprecatedStatus = deprecatedStatus;
-  }
-
+  @Override
   public V1ComponentInstanceSpec deprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
+    super.deprecatedMessage(deprecatedMessage);
     return this;
   }
 
-  /**
-   * Additional info on the deprecated component instance (e.g. replacement information/ owner
-   * contact details)
-   *
-   * @return deprecatedMessage
-   */
-  @Schema(
-      description =
-          "Additional info on the deprecated component instance (e.g. replacement information/ owner contact details)")
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public @Nullable String getDeprecatedMessage() {
-    return deprecatedMessage;
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_DEPRECATED_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeprecatedMessage(@Nullable String deprecatedMessage) {
-    this.deprecatedMessage = deprecatedMessage;
+  @Override
+  public V1ComponentInstanceSpec deprecationBlockingFrom(
+      @Nullable java.time.LocalDate deprecationBlockingFrom) {
+    super.deprecationBlockingFrom(deprecationBlockingFrom);
+    return this;
   }
 
   public V1ComponentInstanceSpec endpoints(@Nullable List<Object> endpoints) {
@@ -1018,11 +930,9 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * List of endpoints. Content depends on the endpoint_type
-   *
-   * @return endpoints
-   */
+  /// List of endpoints. Content depends on the endpoint_type
+  ///
+  /// @return endpoints
   @Schema(description = "List of endpoints. Content depends on the endpoint_type")
   @JsonProperty(value = JSON_PROPERTY_ENDPOINTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1050,12 +960,10 @@ public class V1ComponentInstanceSpec {
     return this;
   }
 
-  /**
-   * List of labels selectors to select component instance that will be able to connect if the
-   * dependency instance is defined with is_source_limited_to_target_selector.
-   *
-   * @return sourcesSelectors
-   */
+  /// List of labels selectors to select component instance that will be able to connect if the
+  /// dependency instance is defined with is_source_limited_to_target_selector.
+  ///
+  /// @return sourcesSelectors
   @Schema(
       description =
           "List of labels selectors to select component instance that will be able to connect if the dependency instance is defined with is_source_limited_to_target_selector.")
@@ -1071,7 +979,7 @@ public class V1ComponentInstanceSpec {
     this.sourcesSelectors = sourcesSelectors;
   }
 
-  /** Return true if this v1.ComponentInstanceSpec object is equal to o. */
+  /// Return true if this v1.ComponentInstanceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1124,8 +1032,7 @@ public class V1ComponentInstanceSpec {
         && Objects.equals(
             this.isAssociatedPlatformLimitedToMacrophase,
             v1ComponentInstanceSpec.isAssociatedPlatformLimitedToMacrophase)
-        && Objects.equals(this.deprecatedStatus, v1ComponentInstanceSpec.deprecatedStatus)
-        && Objects.equals(this.deprecatedMessage, v1ComponentInstanceSpec.deprecatedMessage)
+        && hasSameDeprecationFields(v1ComponentInstanceSpec)
         && Objects.equals(this.endpoints, v1ComponentInstanceSpec.endpoints)
         && Objects.equals(this.sourcesSelectors, v1ComponentInstanceSpec.sourcesSelectors);
   }
@@ -1159,8 +1066,9 @@ public class V1ComponentInstanceSpec {
         isAssociatedPlatformLimitedToTarget,
         isAssociatedPlatformLimitedToContinent,
         isAssociatedPlatformLimitedToMacrophase,
-        deprecatedStatus,
-        deprecatedMessage,
+        getDeprecatedStatus(),
+        getDeprecatedMessage(),
+        getDeprecationBlockingFrom(),
         endpoints,
         sourcesSelectors);
   }
@@ -1219,17 +1127,23 @@ public class V1ComponentInstanceSpec {
     sb.append("    isAssociatedPlatformLimitedToMacrophase: ")
         .append(toIndentedString(isAssociatedPlatformLimitedToMacrophase))
         .append("\n");
-    sb.append("    deprecatedStatus: ").append(toIndentedString(deprecatedStatus)).append("\n");
-    sb.append("    deprecatedMessage: ").append(toIndentedString(deprecatedMessage)).append("\n");
+    sb.append("    deprecatedStatus: ")
+        .append(toIndentedString(getDeprecatedStatus()))
+        .append("\n");
+    sb.append("    deprecatedMessage: ")
+        .append(toIndentedString(getDeprecatedMessage()))
+        .append("\n");
+    sb.append("    deprecationBlockingFrom: ")
+        .append(toIndentedString(getDeprecationBlockingFrom()))
+        .append("\n");
     sb.append("    endpoints: ").append(toIndentedString(endpoints)).append("\n");
     sb.append("    sourcesSelectors: ").append(toIndentedString(sourcesSelectors)).append("\n");
     sb.append("}");
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

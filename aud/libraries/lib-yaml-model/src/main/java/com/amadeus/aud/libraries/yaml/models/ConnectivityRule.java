@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** TBD */
+/// TBD
 @Schema(description = "TBD")
 @JsonPropertyOrder({
   ConnectivityRule.JSON_PROPERTY_NAME,
@@ -61,11 +61,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get name
-   *
-   * @return name
-   */
+  /// Get name
+  ///
+  /// @return name
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
@@ -85,11 +83,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get uid
-   *
-   * @return uid
-   */
+  /// Get uid
+  ///
+  /// @return uid
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_UID, required = true)
@@ -109,11 +105,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get srcObjectGroup
-   *
-   * @return srcObjectGroup
-   */
+  /// Get srcObjectGroup
+  ///
+  /// @return srcObjectGroup
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -134,11 +128,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get dstObjectGroup
-   *
-   * @return dstObjectGroup
-   */
+  /// Get dstObjectGroup
+  ///
+  /// @return dstObjectGroup
   @NotNull
   @Valid
   @Schema(required = true, description = "")
@@ -167,11 +159,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get ports
-   *
-   * @return ports
-   */
+  /// Get ports
+  ///
+  /// @return ports
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PORTS, required = true)
@@ -191,11 +181,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get protocol
-   *
-   * @return protocol
-   */
+  /// Get protocol
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -215,11 +203,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get owner
-   *
-   * @return owner
-   */
+  /// Get owner
+  ///
+  /// @return owner
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_OWNER, required = true)
@@ -239,11 +225,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get scope
-   *
-   * @return scope
-   */
+  /// Get scope
+  ///
+  /// @return scope
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_SCOPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -272,11 +256,9 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /**
-   * Get inTransitFirewallGroups
-   *
-   * @return inTransitFirewallGroups
-   */
+  /// Get inTransitFirewallGroups
+  ///
+  /// @return inTransitFirewallGroups
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_IN_TRANSIT_FIREWALL_GROUPS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -297,7 +279,7 @@ public class ConnectivityRule extends ObjectMetadata {
     return this;
   }
 
-  /** Return true if this ConnectivityRule object is equal to o. */
+  /// Return true if this ConnectivityRule object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -354,9 +336,8 @@ public class ConnectivityRule extends ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

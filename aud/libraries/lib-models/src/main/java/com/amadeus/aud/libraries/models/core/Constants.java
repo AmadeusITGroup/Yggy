@@ -5,10 +5,8 @@ import org.apache.commons.net.util.SubnetUtils;
 public final class Constants {
   public static final int DB_STRING_LENGTH = 8192;
 
-  /**
-   * Source: <a href="https://datatracker.ietf.org/doc/html/rfc1918#autoid-3">Private IPv4
-   * addresses</a>
-   */
+  /// Source: <a href="https://datatracker.ietf.org/doc/html/rfc1918#autoid-3">Private IPv4
+  /// addresses</a>
   public static final class PrivateIpRanges {
     public static final String CIDR_10 = "10.0.0.0/8";
     public static final String CIDR_172 = "172.16.0.0/12";

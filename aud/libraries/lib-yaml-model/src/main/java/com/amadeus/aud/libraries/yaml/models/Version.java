@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Version */
+/// Version
 @JsonPropertyOrder({
   Version.JSON_PROPERTY_REQUIREMENTS_VERSION,
   Version.JSON_PROPERTY_API_VERSION,
@@ -36,11 +36,9 @@ public class Version {
     return this;
   }
 
-  /**
-   * Get requirementsVersion
-   *
-   * @return requirementsVersion
-   */
+  /// Get requirementsVersion
+  ///
+  /// @return requirementsVersion
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_REQUIREMENTS_VERSION, required = true)
@@ -60,11 +58,9 @@ public class Version {
     return this;
   }
 
-  /**
-   * Get apiVersion
-   *
-   * @return apiVersion
-   */
+  /// Get apiVersion
+  ///
+  /// @return apiVersion
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_API_VERSION, required = true)
@@ -84,12 +80,10 @@ public class Version {
     return this;
   }
 
-  /**
-   * Get requirementsMd5
-   *
-   * @return requirementsMd5
-   * @deprecated
-   */
+  /// Get requirementsMd5
+  ///
+  /// @return requirementsMd5
+  /// @deprecated
   @Deprecated
   @Schema(description = "")
   @JsonProperty(value = JSON_PROPERTY_REQUIREMENTS_MD5)
@@ -109,11 +103,9 @@ public class Version {
     return this;
   }
 
-  /**
-   * Get platform
-   *
-   * @return platform
-   */
+  /// Get platform
+  ///
+  /// @return platform
   @NotNull
   @Schema(required = true, description = "")
   @JsonProperty(value = JSON_PROPERTY_PLATFORM, required = true)
@@ -128,7 +120,7 @@ public class Version {
     this.platform = platform;
   }
 
-  /** Return true if this Version object is equal to o. */
+  /// Return true if this Version object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -163,9 +155,8 @@ public class Version {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

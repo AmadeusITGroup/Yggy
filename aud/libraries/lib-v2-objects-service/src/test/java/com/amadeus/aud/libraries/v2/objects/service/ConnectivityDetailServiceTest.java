@@ -186,18 +186,17 @@ class ConnectivityDetailServiceTest {
     Version version = mock(Version.class);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.TARGET,
-                        null,
-                        ConnectivityDetailDirection.BOTH,
-                        1,
-                        10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.TARGET,
+                    null,
+                    ConnectivityDetailDirection.BOTH,
+                    1,
+                    10)
+                .await()
+                .indefinitely());
 
     assertThat(thrown).isNotNull();
     if (thrown == null) {
@@ -224,18 +223,17 @@ class ConnectivityDetailServiceTest {
     stubRepository(version, ConnectivityDetailFilter.TARGET, targetsRepository);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.TARGET,
-                        "missing-target",
-                        ConnectivityDetailDirection.BOTH,
-                        1,
-                        10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.TARGET,
+                    "missing-target",
+                    ConnectivityDetailDirection.BOTH,
+                    1,
+                    10)
+                .await()
+                .indefinitely());
 
     assertThat(thrown).isNotNull();
     if (thrown == null) {
@@ -256,18 +254,17 @@ class ConnectivityDetailServiceTest {
     Version version = mock(Version.class);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.SERVICE,
-                        "service-a-id",
-                        ConnectivityDetailDirection.OUT,
-                        1,
-                        10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.SERVICE,
+                    "service-a-id",
+                    ConnectivityDetailDirection.OUT,
+                    1,
+                    10)
+                .await()
+                .indefinitely());
 
     assertThat(thrown).isNotNull();
     if (thrown == null) {
@@ -288,18 +285,17 @@ class ConnectivityDetailServiceTest {
     Version version = mock(Version.class);
 
     Throwable thrown =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.SERVICE,
-                        "missing-service-id",
-                        ConnectivityDetailDirection.OUT,
-                        1,
-                        10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.SERVICE,
+                    "missing-service-id",
+                    ConnectivityDetailDirection.OUT,
+                    1,
+                    10)
+                .await()
+                .indefinitely());
 
     assertThat(thrown).isNotNull();
     if (thrown == null) {
@@ -597,7 +593,7 @@ class ConnectivityDetailServiceTest {
 
     when(graphEngineService.getAllEdgesByLandingZones(
             eq("latest"), eq(List.of("lz-shared")), eq(EdgeDirection.OUTBOUND)))
-        .thenReturn(List.of(edges.get(0)));
+        .thenReturn(List.of(edges.getFirst()));
     when(graphEngineService.getAllEdgesByLandingZones(
             eq("latest"), eq(List.of("lz-shared")), eq(EdgeDirection.INBOUND)))
         .thenReturn(List.of(edges.get(1)));
@@ -1174,7 +1170,7 @@ class ConnectivityDetailServiceTest {
             .indefinitely();
 
     assertThat(response.data()).hasSize(3);
-    assertThat(response.data().get(0).source().subnet()).isEmpty();
+    assertThat(response.data().getFirst().source().subnet()).isEmpty();
     assertThat(response.data().get(1).source().subnet()).isEmpty();
     assertThat(response.data().get(2).source().subnet()).containsExactly("10.0.0.1", "10.0.0.2");
   }
@@ -1205,57 +1201,53 @@ class ConnectivityDetailServiceTest {
         new EdgeFixture(source, destination, dependencyInstanceWithId("dep-id"), serviceId("svc")));
 
     Throwable zeroSize =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.TARGET,
-                        "target",
-                        ConnectivityDetailDirection.BOTH,
-                        1,
-                        0)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.TARGET,
+                    "target",
+                    ConnectivityDetailDirection.BOTH,
+                    1,
+                    0)
+                .await()
+                .indefinitely());
     Throwable excessiveSize =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.TARGET,
-                        "target",
-                        ConnectivityDetailDirection.BOTH,
-                        1,
-                        10001)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.TARGET,
+                    "target",
+                    ConnectivityDetailDirection.BOTH,
+                    1,
+                    10001)
+                .await()
+                .indefinitely());
     Throwable zeroPage =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.TARGET,
-                        "target",
-                        ConnectivityDetailDirection.BOTH,
-                        0,
-                        1)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.TARGET,
+                    "target",
+                    ConnectivityDetailDirection.BOTH,
+                    0,
+                    1)
+                .await()
+                .indefinitely());
     Throwable overflow =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        version,
-                        ConnectivityDetailFilter.TARGET,
-                        "target",
-                        ConnectivityDetailDirection.BOTH,
-                        2,
-                        1)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    version,
+                    ConnectivityDetailFilter.TARGET,
+                    "target",
+                    ConnectivityDetailDirection.BOTH,
+                    2,
+                    1)
+                .await()
+                .indefinitely());
 
     assertThat(zeroSize).isInstanceOf(BadRequestException.class);
     assertThat(excessiveSize).isInstanceOf(BadRequestException.class);
@@ -1282,44 +1274,41 @@ class ConnectivityDetailServiceTest {
     stubRepository(blankValue, ConnectivityDetailFilter.TARGET, targetsRepository);
 
     Throwable blankId =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        missingRepository,
-                        ConnectivityDetailFilter.TARGET,
-                        " ",
-                        ConnectivityDetailDirection.BOTH,
-                        1,
-                        10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    missingRepository,
+                    ConnectivityDetailFilter.TARGET,
+                    " ",
+                    ConnectivityDetailDirection.BOTH,
+                    1,
+                    10)
+                .await()
+                .indefinitely());
     Throwable missing =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        missingRepository,
-                        ConnectivityDetailFilter.TARGET,
-                        "target",
-                        ConnectivityDetailDirection.BOTH,
-                        1,
-                        10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    missingRepository,
+                    ConnectivityDetailFilter.TARGET,
+                    "target",
+                    ConnectivityDetailDirection.BOTH,
+                    1,
+                    10)
+                .await()
+                .indefinitely());
     Throwable blank =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(
-                        blankValue,
-                        ConnectivityDetailFilter.TARGET,
-                        "blank",
-                        ConnectivityDetailDirection.BOTH,
-                        1,
-                        10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(
+                    blankValue,
+                    ConnectivityDetailFilter.TARGET,
+                    "blank",
+                    ConnectivityDetailDirection.BOTH,
+                    1,
+                    10)
+                .await()
+                .indefinitely());
 
     assertThat(blankId).isInstanceOf(BadRequestException.class);
     assertThat(missing).isInstanceOf(jakarta.ws.rs.ServiceUnavailableException.class);
@@ -1419,19 +1408,17 @@ class ConnectivityDetailServiceTest {
     Version version = mock(Version.class);
 
     Throwable type =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(version, "unknown", "id", "both", 1, 10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(version, "unknown", "id", "both", 1, 10)
+                .await()
+                .indefinitely());
     Throwable direction =
-        catchThrowable(
-            () ->
-                service
-                    .getConnectivityDetailResponse(version, "targets", "id", "sideways", 1, 10)
-                    .await()
-                    .indefinitely());
+        catchThrowable(() ->
+            service
+                .getConnectivityDetailResponse(version, "targets", "id", "sideways", 1, 10)
+                .await()
+                .indefinitely());
 
     assertThat(Objects.requireNonNull(type))
         .isInstanceOf(BadRequestException.class)

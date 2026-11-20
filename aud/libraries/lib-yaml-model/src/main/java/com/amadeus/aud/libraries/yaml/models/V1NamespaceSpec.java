@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** V1NamespaceSpec */
+/// V1NamespaceSpec
 @JsonPropertyOrder({
   V1NamespaceSpec.JSON_PROPERTY_IS_SHARED,
   V1NamespaceSpec.JSON_PROPERTY_AUTHORIZED_SCOPES
@@ -29,11 +29,9 @@ public class V1NamespaceSpec {
     return this;
   }
 
-  /**
-   * is Namespace authorized in other scopes ?
-   *
-   * @return isShared
-   */
+  /// is Namespace authorized in other scopes ?
+  ///
+  /// @return isShared
   @Schema(description = "is Namespace authorized in other scopes ?")
   @JsonProperty(value = JSON_PROPERTY_IS_SHARED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -60,11 +58,9 @@ public class V1NamespaceSpec {
     return this;
   }
 
-  /**
-   * List of scopes allowed to use this namespace
-   *
-   * @return authorizedScopes
-   */
+  /// List of scopes allowed to use this namespace
+  ///
+  /// @return authorizedScopes
   @Schema(description = "List of scopes allowed to use this namespace")
   @JsonProperty(value = JSON_PROPERTY_AUTHORIZED_SCOPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -78,7 +74,7 @@ public class V1NamespaceSpec {
     this.authorizedScopes = authorizedScopes;
   }
 
-  /** Return true if this v1.NamespaceSpec object is equal to o. */
+  /// Return true if this v1.NamespaceSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -107,9 +103,8 @@ public class V1NamespaceSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

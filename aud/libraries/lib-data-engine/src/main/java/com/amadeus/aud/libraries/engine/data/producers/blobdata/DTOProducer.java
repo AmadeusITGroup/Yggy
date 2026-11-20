@@ -64,11 +64,10 @@ public class DTOProducer<
     return baseUnis
         .onItem()
         .transformToUni(
-            Unchecked.function(
-                (Tuple2<Collection<T>, Version> baseElementsAndVersion) -> {
-                  converter.setVersion(baseElementsAndVersion.getItem2());
-                  return converter.from(baseElementsAndVersion.getItem1());
-                }));
+            Unchecked.function((Tuple2<Collection<T>, Version> baseElementsAndVersion) -> {
+              converter.setVersion(baseElementsAndVersion.getItem2());
+              return converter.from(baseElementsAndVersion.getItem1());
+            }));
   }
 
   @Override

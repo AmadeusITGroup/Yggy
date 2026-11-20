@@ -126,7 +126,7 @@ public class LandingZoneNetworkSecurityGraphQLProvider {
       NetworkSecurity networkSecurity =
           landingZoneService.buildNetworkSecurity(version, landingZone, landingZoneTarget);
       return convertToGraphQL(landingZoneName, networkSecurity);
-    } catch (Exception e) {
+    } catch (Exception _) {
       return null;
     }
   }

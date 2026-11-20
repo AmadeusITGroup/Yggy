@@ -47,12 +47,8 @@ class ListOfObjectOfTypeServiceTest {
       Version version = mock(Version.class);
 
       Throwable thrown =
-          catchThrowable(
-              () ->
-                  service
-                      .getObjectTypeResponse(version, "invalid", null, null)
-                      .await()
-                      .indefinitely());
+          catchThrowable(() ->
+              service.getObjectTypeResponse(version, "invalid", null, null).await().indefinitely());
       assertThat(thrown).isInstanceOf(NotFoundException.class);
     }
 
@@ -83,12 +79,8 @@ class ListOfObjectOfTypeServiceTest {
       Version version = createVersionWithUnidentifiedElements(10);
 
       Throwable thrown =
-          catchThrowable(
-              () ->
-                  service
-                      .getObjectTypeResponse(version, "components", 1, 0)
-                      .await()
-                      .indefinitely());
+          catchThrowable(() ->
+              service.getObjectTypeResponse(version, "components", 1, 0).await().indefinitely());
 
       assertThat(thrown).isInstanceOf(BadRequestException.class);
       assertThat(thrown.getMessage()).contains("pageSize must be >= 1");
@@ -100,12 +92,11 @@ class ListOfObjectOfTypeServiceTest {
       Version version = createVersionWithUnidentifiedElements(10);
 
       Throwable thrown =
-          catchThrowable(
-              () ->
-                  service
-                      .getObjectTypeResponse(version, "components", 1, 10001)
-                      .await()
-                      .indefinitely());
+          catchThrowable(() ->
+              service
+                  .getObjectTypeResponse(version, "components", 1, 10001)
+                  .await()
+                  .indefinitely());
 
       assertThat(thrown).isInstanceOf(BadRequestException.class);
       assertThat(thrown.getMessage()).contains("pageSize must be <=");
@@ -117,12 +108,8 @@ class ListOfObjectOfTypeServiceTest {
       Version version = createVersionWithUnidentifiedElements(10);
 
       Throwable thrown =
-          catchThrowable(
-              () ->
-                  service
-                      .getObjectTypeResponse(version, "components", 0, 10)
-                      .await()
-                      .indefinitely());
+          catchThrowable(() ->
+              service.getObjectTypeResponse(version, "components", 0, 10).await().indefinitely());
 
       assertThat(thrown).isInstanceOf(BadRequestException.class);
       assertThat(thrown.getMessage()).contains("pageNum must be >= 1");
@@ -134,12 +121,8 @@ class ListOfObjectOfTypeServiceTest {
       Version version = createVersionWithElements(5);
 
       Throwable thrown =
-          catchThrowable(
-              () ->
-                  service
-                      .getObjectTypeResponse(version, "components", 2, 10)
-                      .await()
-                      .indefinitely());
+          catchThrowable(() ->
+              service.getObjectTypeResponse(version, "components", 2, 10).await().indefinitely());
 
       assertThat(thrown).isInstanceOf(BadRequestException.class);
       assertThat(thrown.getMessage()).contains("pageNum");
@@ -226,12 +209,8 @@ class ListOfObjectOfTypeServiceTest {
       Version version = mock(Version.class);
 
       Throwable thrown =
-          catchThrowable(
-              () ->
-                  service
-                      .getObjectTypeResponse(version, "components", 1, 10)
-                      .await()
-                      .indefinitely());
+          catchThrowable(() ->
+              service.getObjectTypeResponse(version, "components", 1, 10).await().indefinitely());
 
       assertThat(thrown)
           .isInstanceOf(NotFoundException.class)

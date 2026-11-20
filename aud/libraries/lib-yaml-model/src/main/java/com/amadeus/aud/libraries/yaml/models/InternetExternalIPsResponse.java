@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** InternetExternalIPsResponse */
+/// InternetExternalIPsResponse
 @JsonPropertyOrder({InternetExternalIPsResponse.JSON_PROPERTY_INTERNETEXTERNALIPS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class InternetExternalIPsResponse extends ApiMetadata {
@@ -32,11 +32,9 @@ public class InternetExternalIPsResponse extends ApiMetadata {
     return this;
   }
 
-  /**
-   * List of public ips
-   *
-   * @return internetexternalips
-   */
+  /// List of public ips
+  ///
+  /// @return internetexternalips
   @NotNull
   @Schema(required = true, description = "List of public ips")
   @JsonProperty(value = JSON_PROPERTY_INTERNETEXTERNALIPS, required = true)
@@ -75,7 +73,7 @@ public class InternetExternalIPsResponse extends ApiMetadata {
     return this;
   }
 
-  /** Return true if this InternetExternalIPsResponse object is equal to o. */
+  /// Return true if this InternetExternalIPsResponse object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -106,9 +104,8 @@ public class InternetExternalIPsResponse extends ApiMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

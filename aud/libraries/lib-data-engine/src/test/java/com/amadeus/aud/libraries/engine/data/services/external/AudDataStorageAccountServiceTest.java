@@ -148,11 +148,10 @@ class AudDataStorageAccountServiceTest {
       when(blobService.getDecompressedBlobReader("core", "2.0.0/metadata.json.gz"))
           .thenReturn(Uni.createFrom().item(new BufferedReader(new StringReader("[]"))));
 
-      assertThatThrownBy(
-              () ->
-                  sut.load("2.0.0", "core", blobService, true)
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.load("2.0.0", "core", blobService, true)
+                  .await()
+                  .atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(java.util.concurrent.CompletionException.class)
           .hasRootCauseInstanceOf(IOException.class)
           .hasRootCauseMessage("api missing");
@@ -294,11 +293,10 @@ class AudDataStorageAccountServiceTest {
       when(blobClient.upload(any(BinaryData.class), eq(true)))
           .thenReturn(Mono.error(new IllegalStateException("storage unavailable")));
 
-      assertThatThrownBy(
-              () ->
-                  sut.saveAllFiles("3.0.0", "api", "release", "metadata", true)
-                      .await()
-                      .atMost(ExternalServiceTestFixture.TIMEOUT))
+      assertThatThrownBy(() ->
+              sut.saveAllFiles("3.0.0", "api", "release", "metadata", true)
+                  .await()
+                  .atMost(ExternalServiceTestFixture.TIMEOUT))
           .isInstanceOf(IllegalStateException.class)
           .hasMessage("storage unavailable");
     }

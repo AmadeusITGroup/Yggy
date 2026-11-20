@@ -11,6 +11,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Tuple;
 import jakarta.persistence.TypedQuery;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,6 +20,7 @@ import java.sql.SQLException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -34,26 +36,27 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
   // ---------- Version-range WHERE clause ----------
   private static final String EDGE_VERSION_RANGE =
       """
-          e.addedInVersionRank <= :versionRank \
-          AND (e.removedInVersionRank IS NULL OR e.removedInVersionRank > :versionRank)""";
+      e.addedInVersionRank <= :versionRank \
+      AND (e.removedInVersionRank IS NULL OR e.removedInVersionRank > :versionRank)\
+      """;
 
   private static final String PARAM_VERSION_RANK = "versionRank";
 
   // Base query components
   private static final String EDGE_SELECT_CLAUSE =
       """
-          SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Edge(\
-          e.name, e.dependencyInstanceId, e.serviceId, e.governanceActive, \
-          sv.componentInstanceId, dv.componentInstanceId)
-          """;
+      SELECT new com.amadeus.aud.libraries.engine.graph.models.dto.Edge(\
+      e.name, e.dependencyInstanceId, e.serviceId, e.governanceActive, \
+      sv.componentInstanceId, dv.componentInstanceId)
+      """;
 
   private static final String EDGE_FROM_CLAUSE = "FROM EdgeEntity e ";
 
   private static final String JOIN_WITH_NODES_CLAUSE =
       """
-          LEFT JOIN e.sourceNode sv \
-          LEFT JOIN e.destinationNode dv
-          """;
+      LEFT JOIN e.sourceNode sv \
+      LEFT JOIN e.destinationNode dv
+      """;
 
   private static final String EDGE_BASE_WHERE_CLAUSE = "WHERE " + EDGE_VERSION_RANGE + " ";
   private static final String EDGE_ORDER_CLAUSE = "ORDER BY e.id";
@@ -173,6 +176,11 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
   private static final String COUNT_BY_VERSION_RANK_QUERY =
       "SELECT COUNT(e) FROM EdgeEntity e WHERE " + EDGE_VERSION_RANGE;
 
+  private static final String COUNT_BY_DEPENDENCY_INSTANCES_QUERY =
+      "SELECT e.dependencyInstanceId, COUNT(e) FROM EdgeEntity e WHERE "
+          + EDGE_VERSION_RANGE
+          + " AND e.dependencyInstanceId IN :dependencyInstanceIds GROUP BY e.dependencyInstanceId";
+
   private static final String HINT_FETCH_SIZE = "org.hibernate.fetchSize";
 
   private final Instance<EntityManager> entityManagerInstance;
@@ -239,6 +247,26 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
         .setMaxResults(size)
         .setHint(HINT_FETCH_SIZE, Math.min(size, OPTIMAL_BATCH_SIZE))
         .getResultList();
+  }
+
+  public Map<String, Long> countByDependencyInstances(
+      int versionRank, Set<String> dependencyInstanceIds) {
+    if (dependencyInstanceIds.isEmpty()) {
+      return Map.of();
+    }
+
+    List<Tuple> rows =
+        entityManager()
+            .createQuery(COUNT_BY_DEPENDENCY_INSTANCES_QUERY, Tuple.class)
+            .setParameter(PARAM_VERSION_RANK, versionRank)
+            .setParameter("dependencyInstanceIds", dependencyInstanceIds)
+            .setHint("org.hibernate.readOnly", true)
+            .getResultList();
+    Map<String, Long> counts = new HashMap<>();
+    for (Tuple row : rows) {
+      counts.put(row.get(0, String.class), row.get(1, Long.class));
+    }
+    return counts;
   }
 
   public List<Edge> findByVersionRankWithPlatforms(
@@ -370,18 +398,17 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
 
   private static final String EDGE_KEY_SEPARATOR = "***";
 
-  /**
-   * Returns the set of active edge identity keys at the given version rank using native SQL. The
-   * key is reconstructed from columns stored directly on edges (no join to nodes needed):
-   * sourceComponentInstanceId***destinationComponentInstanceId***serviceid***dependencyinstanceid
-   */
+  /// Returns the set of active edge identity keys at the given version rank using native SQL. The
+  /// key is reconstructed from columns stored directly on edges (no join to nodes needed):
+  /// sourceComponentInstanceId***destinationComponentInstanceId***serviceid***dependencyinstanceid
   public Set<String> findActiveEdgeKeys(int versionRank) {
     String sql =
         """
-              SELECT sourcecomponentinstanceid, destinationcomponentinstanceid, serviceid, dependencyinstanceid \
-              FROM edges \
-              WHERE added_in_version_rank <= ? \
-              AND (removed_in_version_rank IS NULL OR removed_in_version_rank > ?)""";
+        SELECT sourcecomponentinstanceid, destinationcomponentinstanceid, serviceid, dependencyinstanceid \
+        FROM edges \
+        WHERE added_in_version_rank <= ? \
+        AND (removed_in_version_rank IS NULL OR removed_in_version_rank > ?)\
+        """;
 
     Set<String> keys = new HashSet<>();
     try (Connection connection = dataSourceInstance.get().getConnection();
@@ -405,7 +432,7 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
     return keys;
   }
 
-  /** Closes the version range for edges matching the given identity keys. */
+  /// Closes the version range for edges matching the given identity keys.
   public void closeEdgeVersionRanges(Set<String> edgeKeys, int newRank) {
     if (edgeKeys.isEmpty()) {
       return;
@@ -417,9 +444,10 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
     // lookup, no join to nodes needed.
     String sql =
         """
-              UPDATE edges SET removed_in_version_rank = ? \
-              WHERE sourcecomponentinstanceid || '***' || destinationcomponentinstanceid || '***' || serviceid || '***' || dependencyinstanceid = ? \
-              AND removed_in_version_rank IS NULL""";
+        UPDATE edges SET removed_in_version_rank = ? \
+        WHERE sourcecomponentinstanceid || '***' || destinationcomponentinstanceid || '***' || serviceid || '***' || dependencyinstanceid = ? \
+        AND removed_in_version_rank IS NULL\
+        """;
 
     try (Connection connection = dataSourceInstance.get().getConnection();
         PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -437,7 +465,7 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
 
   // ==================== HIGH-PERFORMANCE EDGE BATCH WRITE OPERATIONS ====================
 
-  /** Ultra-high-performance batch insert for edges using PostgreSQL COPY with BINARY format */
+  /// Ultra-high-performance batch insert for edges using PostgreSQL COPY with BINARY format
   public void batchInsertEdgesCopyBinary(
       int versionRank,
       Collection<com.amadeus.aud.libraries.engine.graph.models.Edge> edges,
@@ -452,20 +480,19 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
     return new org.postgresql.copy.CopyManager(baseConnection);
   }
 
-  /**
-   * Drops the FK constraints and non-PK indexes on {@code edges}. Intended to be called only around
-   * the very first (full snapshot) load, on a table known to be empty, so the bulk COPY doesn't pay
-   * per-row FK trigger checks and incremental B-tree maintenance.
-   */
+  /// Drops the FK constraints and non-PK indexes on `edges`. Intended to be called only around the
+  /// very first (full snapshot) load, on a table known to be empty, so the bulk COPY doesn't pay
+  /// per-row FK trigger checks and incremental B-tree maintenance.
   public void dropIndexesAndConstraintsForBulkLoad() {
     String sql =
         """
-              ALTER TABLE edges DROP CONSTRAINT IF EXISTS fk_edges_source_node; \
-              ALTER TABLE edges DROP CONSTRAINT IF EXISTS fk_edges_destination_node; \
-              DROP INDEX IF EXISTS idx_edges_version_rank; \
-              DROP INDEX IF EXISTS idx_edges_identity; \
-              DROP INDEX IF EXISTS idx_edges_sourcenode_id; \
-              DROP INDEX IF EXISTS idx_edges_destinationnode_id""";
+        ALTER TABLE edges DROP CONSTRAINT IF EXISTS fk_edges_source_node; \
+        ALTER TABLE edges DROP CONSTRAINT IF EXISTS fk_edges_destination_node; \
+        DROP INDEX IF EXISTS idx_edges_version_rank; \
+        DROP INDEX IF EXISTS idx_edges_identity; \
+        DROP INDEX IF EXISTS idx_edges_sourcenode_id; \
+        DROP INDEX IF EXISTS idx_edges_destinationnode_id\
+        """;
 
     try (Connection connection = dataSourceInstance.get().getConnection();
         java.sql.Statement stmt = connection.createStatement()) {
@@ -476,12 +503,9 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
     }
   }
 
-  /**
-   * Recreates the FK constraints and indexes dropped by {@link
-   * #dropIndexesAndConstraintsForBulkLoad()}, once the bulk COPY has completed. Rebuilding an index
-   * from a full-table scan/sort and validating FKs once is far cheaper than maintaining them
-   * row-by-row during the COPY.
-   */
+  /// Recreates the FK constraints and indexes dropped by [#dropIndexesAndConstraintsForBulkLoad()],
+  /// once the bulk COPY has completed. Rebuilding an index from a full-table scan/sort and
+  /// validating FKs once is far cheaper than maintaining them row-by-row during the COPY.
   public void recreateIndexesAndConstraintsAfterBulkLoad() {
     Instant startTime = Instant.now();
     // idx_edges_identity is an expression index (not a plain composite one): closeEdgeVersionRanges
@@ -490,20 +514,21 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
     // operator, not CONCAT(), which is STABLE (not IMMUTABLE) and rejected in index expressions.
     String sql =
         """
-              CREATE INDEX IF NOT EXISTS idx_edges_version_rank \
-              ON edges (added_in_version_rank, removed_in_version_rank); \
-              CREATE INDEX IF NOT EXISTS idx_edges_identity \
-              ON edges (( \
-                sourcecomponentinstanceid || '***' || destinationcomponentinstanceid || '***' || serviceid || '***' || dependencyinstanceid \
-              )); \
-              CREATE INDEX IF NOT EXISTS idx_edges_sourcenode_id \
-              ON edges (sourcenode_id); \
-              CREATE INDEX IF NOT EXISTS idx_edges_destinationnode_id \
-              ON edges (destinationnode_id); \
-              ALTER TABLE edges ADD CONSTRAINT fk_edges_source_node \
-              FOREIGN KEY (sourcenode_id) REFERENCES nodes (id); \
-              ALTER TABLE edges ADD CONSTRAINT fk_edges_destination_node \
-              FOREIGN KEY (destinationnode_id) REFERENCES nodes (id)""";
+        CREATE INDEX IF NOT EXISTS idx_edges_version_rank \
+        ON edges (added_in_version_rank, removed_in_version_rank); \
+        CREATE INDEX IF NOT EXISTS idx_edges_identity \
+        ON edges (( \
+          sourcecomponentinstanceid || '***' || destinationcomponentinstanceid || '***' || serviceid || '***' || dependencyinstanceid \
+        )); \
+        CREATE INDEX IF NOT EXISTS idx_edges_sourcenode_id \
+        ON edges (sourcenode_id); \
+        CREATE INDEX IF NOT EXISTS idx_edges_destinationnode_id \
+        ON edges (destinationnode_id); \
+        ALTER TABLE edges ADD CONSTRAINT fk_edges_source_node \
+        FOREIGN KEY (sourcenode_id) REFERENCES nodes (id); \
+        ALTER TABLE edges ADD CONSTRAINT fk_edges_destination_node \
+        FOREIGN KEY (destinationnode_id) REFERENCES nodes (id)\
+        """;
 
     try (Connection connection = dataSourceInstance.get().getConnection();
         java.sql.Statement stmt = connection.createStatement()) {
@@ -517,7 +542,7 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
     }
   }
 
-  /** Optimized delete for edges added at a specific version rank */
+  /// Optimized delete for edges added at a specific version rank
   public void clearEdgesForVersionRank(int versionRank) {
     Instant startTime = Instant.now();
     String deleteSQL = "DELETE FROM edges WHERE added_in_version_rank = ?";
@@ -540,7 +565,7 @@ public class PostgresEdgeRepository implements PanacheRepository<EdgeEntity> {
     }
   }
 
-  /** Reopen edges that were closed (removed) at a specific version rank. */
+  /// Reopen edges that were closed (removed) at a specific version rank.
   public void reopenEdgesClosedAtRank(int versionRank) {
     String sql =
         "UPDATE edges SET removed_in_version_rank = NULL WHERE removed_in_version_rank = ?";

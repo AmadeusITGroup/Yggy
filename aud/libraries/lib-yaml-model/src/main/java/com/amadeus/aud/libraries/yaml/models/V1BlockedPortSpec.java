@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-/** Blocked port specification. */
+/// Blocked port specification.
 @Schema(description = "Blocked port specification.")
 @JsonPropertyOrder({V1BlockedPortSpec.JSON_PROPERTY_PORT, V1BlockedPortSpec.JSON_PROPERTY_PROTOCOL})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -17,7 +17,7 @@ public class V1BlockedPortSpec {
   public static final String JSON_PROPERTY_PORT = "port";
   private Integer port;
 
-  /** The protocol e.g. TCP, UDP, Icmp. */
+  /// The protocol e.g. TCP, UDP, Icmp.
   public enum ProtocolEnum {
     TCP("Tcp"),
     UDP("Udp"),
@@ -60,11 +60,9 @@ public class V1BlockedPortSpec {
     return this;
   }
 
-  /**
-   * port number to block
-   *
-   * @return port
-   */
+  /// port number to block
+  ///
+  /// @return port
   @NotNull
   @Schema(required = true, description = "port number to block")
   @JsonProperty(value = JSON_PROPERTY_PORT, required = true)
@@ -84,11 +82,9 @@ public class V1BlockedPortSpec {
     return this;
   }
 
-  /**
-   * The protocol e.g. TCP, UDP, Icmp.
-   *
-   * @return protocol
-   */
+  /// The protocol e.g. TCP, UDP, Icmp.
+  ///
+  /// @return protocol
   @NotNull
   @Schema(required = true, description = "The protocol e.g. TCP, UDP, Icmp.")
   @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
@@ -103,7 +99,7 @@ public class V1BlockedPortSpec {
     this.protocol = protocol;
   }
 
-  /** Return true if this v1.BlockedPortSpec object is equal to o. */
+  /// Return true if this v1.BlockedPortSpec object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -132,9 +128,8 @@ public class V1BlockedPortSpec {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }

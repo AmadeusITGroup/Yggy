@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** ObjectMetadata */
+/// ObjectMetadata
 @JsonPropertyOrder({ObjectMetadata.JSON_PROPERTY_LABELS})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ObjectMetadata {
@@ -30,11 +30,9 @@ public class ObjectMetadata {
     return this;
   }
 
-  /**
-   * labels to further describe the resource.
-   *
-   * @return labels
-   */
+  /// labels to further describe the resource.
+  ///
+  /// @return labels
   @JsonProperty(value = JSON_PROPERTY_LABELS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public @Nullable Map<String, String> getLabels() {
@@ -47,7 +45,7 @@ public class ObjectMetadata {
     this.labels = labels;
   }
 
-  /** Return true if this ObjectMetadata object is equal to o. */
+  /// Return true if this ObjectMetadata object is equal to o.
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -74,9 +72,8 @@ public class ObjectMetadata {
     return sb.toString();
   }
 
-  /**
-   * Convert the given object to string with each line indented by 4 spaces (except the first line).
-   */
+  /// Convert the given object to string with each line indented by 4 spaces (except the first
+  /// line).
   private String toIndentedString(Object o) {
     return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
